@@ -1,0 +1,85 @@
+{
+  "assets": [
+    {
+      "id": "asset_1785709914229_rah6hp5at",
+      "fileName": "logo-512.png",
+      "originalName": "logo-512.png",
+      "description": "MY LOGO  FOR WEBSITE",
+      "fileType": "image/png",
+      "fileSize": 22958,
+      "uploadedAt": "2026-08-02T22:31:54.229Z",
+      "filePath": "/project/public/assets/logo-512.png"
+    },
+    {
+      "id": "asset_1785709937974_hokrzqbhw",
+      "fileName": "favicon.svg",
+      "originalName": "favicon.svg",
+      "description": "favicon FOR SITE",
+      "fileType": "image/svg+xml",
+      "fileSize": 1780,
+      "uploadedAt": "2026-08-02T22:32:17.974Z",
+      "filePath": "/project/public/assets/favicon.svg"
+    },
+    {
+      "id": "asset_1785709964394_7sf2rv08j",
+      "fileName": "vidson-logo-transparent-orange.svg",
+      "originalName": "vidson-logo-transparent-orange.svg",
+      "description": "vidson-logo-transparent-orange",
+      "fileType": "image/svg+xml",
+      "fileSize": 1349,
+      "uploadedAt": "2026-08-02T22:32:44.394Z",
+      "filePath": "/project/public/assets/vidson-logo-transparent-orange.svg"
+    },
+    {
+      "id": "asset_1785709996234_514uza989",
+      "fileName": "profile.jpg",
+      "originalName": "profile.jpg",
+      "description": "my profile photo for avatar",
+      "fileType": "image/jpeg",
+      "fileSize": 203608,
+      "uploadedAt": "2026-08-02T22:33:16.234Z",
+      "filePath": "/project/public/assets/profile.jpg"
+    },
+    {
+      "id": "asset_1785710474717_e1ofm3owy",
+      "fileName": "kelidban_banner_16x9.png",
+      "originalName": "kelidban banner 16x9.png",
+      "description": "بنر نرم افزار کلیدبان پسورد منیجر ویندوز - اخرین پروژه از من",
+      "fileType": "image/png",
+      "fileSize": 1950156,
+      "uploadedAt": "2026-08-02T22:41:14.717Z",
+      "filePath": "/project/public/assets/kelidban_banner_16x9.png"
+    },
+    {
+      "id": "asset_1785710546790_j593mgqh3",
+      "fileName": "KELIDBAN_LOGO.png",
+      "originalName": "KELIDBAN_LOGO.png",
+      "description": "لوگو نرم افزار پسورد منیجر کلیدبان برای ویندوز - پروژه از من",
+      "fileType": "image/png",
+      "fileSize": 627257,
+      "uploadedAt": "2026-08-02T22:42:26.790Z",
+      "filePath": "/project/public/assets/KELIDBAN_LOGO.png"
+    },
+    {
+      "id": "asset_1785710600163_xns5m1c2b",
+      "fileName": "31af338d3ba8ad22ba8b15b51d139ae0__1_.webp",
+      "originalName": "31af338d3ba8ad22ba8b15b51d139ae0 (1).webp",
+      "description": "نمونه کار طراحی کارت محصول",
+      "fileType": "image/webp",
+      "fileSize": 24708,
+      "uploadedAt": "2026-08-02T22:43:20.163Z",
+      "filePath": "/project/public/assets/31af338d3ba8ad22ba8b15b51d139ae0__1_.webp"
+    },
+    {
+      "id": "asset_1785710692838_e0fvdq0tg",
+      "fileName": "original-fe0d937bca5b5fd2a18ff2bfe7cb82a3.png",
+      "originalName": "original-fe0d937bca5b5fd2a18ff2bfe7cb82a3.png",
+      "description": "نمونه کار-طراحی لاگین و ثبت نام",
+      "fileType": "image/png",
+      "fileSize": 1490989,
+      "uploadedAt": "2026-08-02T22:44:52.838Z",
+      "filePath": "/project/public/assets/original-fe0d937bca5b5fd2a18ff2bfe7cb82a3.png"
+    }
+  ],
+  "lastUpdated": "2026-08-02T22:44:52.838Z"
+}
