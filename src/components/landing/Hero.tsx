@@ -90,7 +90,8 @@ function MsCard() {
 function CodeCard() {
   const { t } = useLang();
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e14]">
+    // dir="ltr" keeps the code editor left-to-right even when the page flips to RTL
+    <div dir="ltr" className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e14]">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
         <div className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-full bg-red-500/80" />

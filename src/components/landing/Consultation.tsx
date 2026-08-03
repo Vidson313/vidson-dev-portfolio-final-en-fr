@@ -94,7 +94,10 @@ export default function Consultation() {
               {t("consult.subtitle")}
             </p>
 
-            <div className="mt-8 space-y-4">
+            <h3 className="mt-8 text-sm font-semibold uppercase tracking-[0.15em] text-zinc-500">
+              {t("consult.leftTitle")}
+            </h3>
+            <div className="mt-4 space-y-4">
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
@@ -132,6 +135,7 @@ export default function Consultation() {
                 <Input
                   name="name"
                   placeholder={t("consult.name")}
+                  aria-label={t("consult.name")}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   className={inputClass}
@@ -141,6 +145,7 @@ export default function Consultation() {
                   name="email"
                   type="email"
                   placeholder={t("consult.email")}
+                  aria-label={t("consult.email")}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className={inputClass}
@@ -149,7 +154,10 @@ export default function Consultation() {
               </div>
 
               <Select value={topic} onValueChange={setTopic} disabled={isLoading}>
-                <SelectTrigger className="h-12 rounded-xl border-white/10 bg-white/[0.04] text-white focus-visible:border-orange-500/60 focus-visible:ring-orange-500/20 data-[placeholder]:text-zinc-500">
+                <SelectTrigger
+                  aria-label={t("consult.topic")}
+                  className="h-12 rounded-xl border-white/10 bg-white/[0.04] text-white focus-visible:border-orange-500/60 focus-visible:ring-orange-500/20 data-[placeholder]:text-zinc-500"
+                >
                   <SelectValue placeholder={t("consult.topic")} />
                 </SelectTrigger>
                 <SelectContent className="border-white/10 bg-zinc-950 text-white">
@@ -166,13 +174,17 @@ export default function Consultation() {
                   name="date"
                   type="date"
                   min={minDate}
+                  aria-label={t("consult.date")}
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
                   className={`${inputClass} [color-scheme:dark]`}
                   disabled={isLoading}
                 />
                 <Select value={time} onValueChange={setTime} disabled={isLoading}>
-                  <SelectTrigger className="h-12 rounded-xl border-white/10 bg-white/[0.04] text-white focus-visible:border-orange-500/60 focus-visible:ring-orange-500/20 data-[placeholder]:text-zinc-500">
+                  <SelectTrigger
+                    aria-label={t("consult.time")}
+                    className="h-12 rounded-xl border-white/10 bg-white/[0.04] text-white focus-visible:border-orange-500/60 focus-visible:ring-orange-500/20 data-[placeholder]:text-zinc-500"
+                  >
                     <SelectValue placeholder={t("consult.time")} />
                   </SelectTrigger>
                   <SelectContent className="border-white/10 bg-zinc-950 text-white">
@@ -203,7 +215,7 @@ export default function Consultation() {
                 )}
               </Button>
               <p className="text-center text-xs text-zinc-600">
-                {t("consult.badge")} · 30 min
+                {t("consult.badge")} · {t("consult.duration")}
               </p>
             </form>
           </motion.div>

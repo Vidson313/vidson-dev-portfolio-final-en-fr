@@ -1,5 +1,5 @@
 import { Github, Instagram, Linkedin, Mail, MessageCircle, Send } from "lucide-react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { useLang } from "@/lib/i18n";
 import { Brand } from "./Navbar";
 
@@ -13,9 +13,27 @@ const SOCIALS = [
 export default function Footer() {
   const { t, dict } = useLang();
   const navigate = useNavigate();
+  const location = useLocation();
 
-  const scrollTo = (selector: string) =>
-    document.querySelector(selector)?.scrollIntoView({ behavior: "smooth" });
+  const handleTarget = (target: string) => {
+    if (target === "/") {
+      navigate("/");
+      return;
+    }
+    if (target === "/projects") {
+      navigate("/projects");
+      return;
+    }
+    // Anchor links: scroll directly on the landing page, otherwise navigate
+    // back to the landing page with the hash (Landing handles the scroll).
+    if (location.pathname === "/") {
+      document
+        .querySelector(target)
+        ?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      navigate(`/#${target.slice(1)}`);
+    }
+  };
 
   const columns = [
     {
@@ -70,12 +88,7 @@ export default function Footer() {
                   <li key={link}>
                     <button
                       type="button"
-                      onClick={() => {
-                        const target = col.targets[i];
-                        if (target === "/") navigate("/");
-                        else if (target === "/projects") navigate("/projects");
-                        else scrollTo(target);
-                      }}
+                      onClick={() => handleTarget(col.targets[i])}
                       className="text-sm text-zinc-400 transition-colors hover:text-orange-400"
                     >
                       {link}

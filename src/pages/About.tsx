@@ -27,11 +27,6 @@ const TIMELINE_ICONS = [Briefcase, GraduationCap, Award, Sparkles];
 export default function About() {
   const { t, dict } = useLang();
 
-  const scrollToContact = () =>
-    document
-      .querySelector("#contact")
-      ?.scrollIntoView({ behavior: "smooth" });
-
   return (
     <div className="min-h-screen bg-black text-foreground antialiased">
       <Navbar />
@@ -102,14 +97,13 @@ export default function About() {
                   <ArrowDownToLine className="size-4" />
                   {t("about.resume")}
                 </a>
-                <button
-                  type="button"
-                  onClick={scrollToContact}
+                <Link
+                  to="/#contact"
                   className="inline-flex h-12 items-center gap-2 rounded-full border border-white/20 bg-black/40 px-6 text-sm font-medium text-white backdrop-blur transition-all hover:border-orange-400/50 hover:bg-orange-500/10 hover:text-orange-200"
                 >
                   <Mail className="size-4" />
                   {t("about.contact")}
-                </button>
+                </Link>
               </div>
             </motion.div>
           </div>
