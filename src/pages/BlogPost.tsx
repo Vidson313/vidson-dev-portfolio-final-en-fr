@@ -1,6 +1,7 @@
 import { api } from "@/convex/_generated/api";
 import Footer from "@/components/landing/Footer";
 import Navbar from "@/components/landing/Navbar";
+import Newsletter from "@/components/landing/Newsletter";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "convex/react";
 import { motion } from "framer-motion";
@@ -220,6 +221,11 @@ export default function BlogPost() {
               <ArrowRight className="size-4 rtl:rotate-180" />
             </Button>
           </motion.div>
+
+          {/* Newsletter */}
+          <div className="mt-12">
+            <Newsletter compact source="blog-post" />
+          </div>
         </div>
       </article>
 

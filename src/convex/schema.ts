@@ -92,6 +92,13 @@ const schema = defineSchema(
       .index("by_slug", ["slug"])
       .index("by_publishedAt", ["publishedAt"]),
 
+    // Newsletter subscribers collected from the blog. Deduplicated by email.
+    subscribers: defineTable({
+      email: v.string(), // lowercase, trimmed email
+      source: v.optional(v.string()), // where the signup happened: "blog" | "blog-post"
+      createdAt: v.number(), // epoch ms
+    }).index("by_email", ["email"]),
+
     // tableName: defineTable({
     //   ...
     //   // table fields

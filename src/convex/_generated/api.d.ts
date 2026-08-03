@@ -15,6 +15,7 @@ import type * as http from "../http.js";
 import type * as inquiries from "../inquiries.js";
 import type * as posts from "../posts.js";
 import type * as projects from "../projects.js";
+import type * as subscribers from "../subscribers.js";
 import type * as users from "../users.js";
 
 import type {
@@ -31,6 +32,7 @@ declare const fullApi: ApiFromModules<{
   inquiries: typeof inquiries;
   posts: typeof posts;
   projects: typeof projects;
+  subscribers: typeof subscribers;
   users: typeof users;
 }>;
 

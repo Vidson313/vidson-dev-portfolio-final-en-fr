@@ -1,6 +1,7 @@
 import { api } from "@/convex/_generated/api";
 import Footer from "@/components/landing/Footer";
 import Navbar from "@/components/landing/Navbar";
+import Newsletter from "@/components/landing/Newsletter";
 import { useMutation, useQuery } from "convex/react";
 import { motion } from "framer-motion";
 import { ArrowRight, BookOpen, Clock3, Feather, Loader2 } from "lucide-react";
@@ -217,6 +218,8 @@ export default function Blog() {
           )}
         </div>
       </section>
+
+      <Newsletter />
 
       <Footer />
     </div>
