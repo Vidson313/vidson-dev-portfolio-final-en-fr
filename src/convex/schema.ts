@@ -74,6 +74,24 @@ const schema = defineSchema(
       createdAt: v.number(), // epoch ms
     }).index("by_email", ["email"]),
 
+    // Blog articles shown on the /blog pages. Content is stored in both
+    // languages so the site's EN/FA toggle applies to articles too.
+    posts: defineTable({
+      title: v.string(), // English title
+      titleFa: v.string(), // Farsi title
+      slug: v.string(), // URL slug, e.g. "building-kelidban"
+      excerpt: v.string(), // English summary
+      excerptFa: v.string(), // Farsi summary
+      content: v.string(), // English body (paragraphs split on blank lines)
+      contentFa: v.string(), // Farsi body
+      coverImage: v.optional(v.string()), // URL or /assets/ path
+      tag: v.string(), // category, e.g. "AI / NLP"
+      author: v.string(), // display name of the writer
+      publishedAt: v.number(), // epoch ms
+    })
+      .index("by_slug", ["slug"])
+      .index("by_publishedAt", ["publishedAt"]),
+
     // tableName: defineTable({
     //   ...
     //   // table fields
