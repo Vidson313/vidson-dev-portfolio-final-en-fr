@@ -38,7 +38,7 @@ function formatDate(ms: number) {
 }
 
 export default function Dashboard() {
-  const { t, dict } = useLang();
+  const { dict } = useLang();
   const { user, isLoading, signOut } = useAuth();
   const navigate = useNavigate();
 
