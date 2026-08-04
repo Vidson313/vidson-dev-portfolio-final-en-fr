@@ -1,7 +1,12 @@
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 
-/** Book a free consultation slot from the landing page. */
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/**
+ * Book a free consultation slot from the landing page. Spam-protected: a
+ * hidden `honeypot` field silently swallows bots, and inputs are length-capped.
+ */
 export const create = mutation({
   args: {
     name: v.string(),
@@ -9,22 +14,29 @@ export const create = mutation({
     topic: v.string(),
     date: v.string(),
     time: v.string(),
+    honeypot: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    if (args.honeypot) return null; // bot trap — pretend success, store nothing
+
     const name = args.name.trim();
     const email = args.email.trim().toLowerCase();
     if (!name || !email) {
       throw new Error("Name and email are required.");
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!EMAIL_RE.test(email)) {
       throw new Error("That email address doesn't look right.");
     }
+    if (name.length > 120 || args.topic.length > 200) {
+      throw new Error("Input too long.");
+    }
+
     return await ctx.db.insert("consultations", {
       name,
       email,
-      topic: args.topic.trim() || "General",
-      date: args.date.trim(),
-      time: args.time.trim(),
+      topic: args.topic.trim().slice(0, 200) || "General",
+      date: args.date.trim().slice(0, 20),
+      time: args.time.trim().slice(0, 20),
       status: "pending",
       createdAt: Date.now(),
     });

@@ -10,15 +10,23 @@ export const SERVICES = [
   "Other",
 ] as const;
 
-/** Submit a project brief from the public contact form. */
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/**
+ * Submit a project brief from the public contact form. Spam-protected: a
+ * hidden `honeypot` field silently swallows bots, and inputs are length-capped.
+ */
 export const create = mutation({
   args: {
     name: v.string(),
     email: v.string(),
     service: v.string(),
     message: v.string(),
+    honeypot: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    if (args.honeypot) return null; // bot trap — pretend success, store nothing
+
     const name = args.name.trim();
     const email = args.email.trim().toLowerCase();
     const message = args.message.trim();
@@ -26,14 +34,17 @@ export const create = mutation({
     if (!name || !email || !message) {
       throw new Error("Please fill in every field before sending.");
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!EMAIL_RE.test(email)) {
       throw new Error("That email address doesn't look right.");
+    }
+    if (name.length > 120 || message.length > 5000) {
+      throw new Error("Message too long.");
     }
 
     return await ctx.db.insert("projectInquiries", {
       name,
       email,
-      service: args.service.trim() || "Other",
+      service: args.service.trim().slice(0, 120) || "Other",
       message,
       status: "new",
       createdAt: Date.now(),

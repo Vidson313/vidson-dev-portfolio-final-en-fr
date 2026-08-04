@@ -1,5 +1,6 @@
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
+import { Id } from "./_generated/dataModel";
 
 type SeedProject = {
   title: string;
@@ -34,11 +35,37 @@ const SEED_PROJECTS: SeedProject[] = [
   },
 ];
 
-/** List all projects, newest first. */
+/** List published projects in display order (sortOrder, then newest first). */
 export const list = query({
   args: {},
   handler: async (ctx) => {
-    return await ctx.db.query("projects").order("desc").collect();
+    const all = await ctx.db.query("projects").collect();
+    return all
+      .filter((p) => p.status !== "draft")
+      .sort(
+        (a, b) =>
+          (a.sortOrder ?? 0) - (b.sortOrder ?? 0) ||
+          b._creationTime - a._creationTime,
+      );
+  },
+});
+
+/**
+ * Fetch a single visible project by slug. Falls back to a raw id lookup so
+ * legacy seeded projects (which predate slugs) still open their pages.
+ */
+export const getBySlug = query({
+  args: { slug: v.string() },
+  handler: async (ctx, { slug }) => {
+    let project = await ctx.db
+      .query("projects")
+      .withIndex("by_slug", (q) => q.eq("slug", slug))
+      .first();
+    if (!project && slug.length >= 12) {
+      project = (await ctx.db.get(slug as Id<"projects">)) ?? null;
+    }
+    if (!project || project.status === "draft") return null;
+    return project;
   },
 });
 
@@ -57,6 +84,7 @@ export const create = mutation({
     if (!title || !description) {
       throw new Error("Title and description are required.");
     }
+    const count = await ctx.db.query("projects").collect();
     return await ctx.db.insert("projects", {
       title,
       tag: args.tag.trim() || "General",
@@ -64,6 +92,7 @@ export const create = mutation({
       image: args.image?.trim() || undefined,
       link: args.link?.trim() || undefined,
       featured: false,
+      sortOrder: count.length,
     });
   },
 });
@@ -74,7 +103,8 @@ export const seedIfEmpty = mutation({
   handler: async (ctx) => {
     const existing = await ctx.db.query("projects").first();
     if (existing !== null) return { seeded: false };
-    for (const project of SEED_PROJECTS) {
+    for (let i = 0; i < SEED_PROJECTS.length; i++) {
+      const project = SEED_PROJECTS[i];
       await ctx.db.insert("projects", {
         title: project.title,
         tag: project.tag,
@@ -82,6 +112,7 @@ export const seedIfEmpty = mutation({
         image: project.image,
         link: undefined,
         featured: project.featured ?? false,
+        sortOrder: i,
       });
     }
     return { seeded: true };

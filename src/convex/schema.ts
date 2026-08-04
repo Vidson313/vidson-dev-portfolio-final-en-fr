@@ -16,6 +16,24 @@ export const roleValidator = v.union(
 );
 export type Role = Infer<typeof roleValidator>;
 
+/** Blog post lifecycle — used by the admin panel. */
+export const postStatusValidator = v.union(
+  v.literal("draft"),
+  v.literal("published"),
+  v.literal("scheduled"),
+);
+export type PostStatus = Infer<typeof postStatusValidator>;
+
+/** Shared status vocabulary for site requests (contact / pre-orders). */
+export const requestStatusValidator = v.union(
+  v.literal("new"),
+  v.literal("in_review"),
+  v.literal("answered"),
+  v.literal("closed"),
+  v.literal("completed"),
+);
+export type RequestStatus = Infer<typeof requestStatusValidator>;
+
 const schema = defineSchema(
   {
     // default auth tables using convex auth.
@@ -39,12 +57,9 @@ const schema = defineSchema(
       email: v.string(), // client email (used to surface briefs in the portal)
       service: v.string(), // selected service / package
       message: v.string(), // project description
-      status: v.union(
-        v.literal("new"),
-        v.literal("in_review"),
-        v.literal("completed"),
-      ), // lifecycle status of the brief
+      status: requestStatusValidator, // lifecycle status (admin-managed)
       createdAt: v.number(), // epoch ms
+      updatedAt: v.optional(v.number()), // epoch ms of last status change
     })
       .index("by_email", ["email"])
       .index("by_status", ["status"]),
@@ -52,12 +67,32 @@ const schema = defineSchema(
     // Portfolio projects shown on the /projects page.
     projects: defineTable({
       title: v.string(),
-      tag: v.string(),
-      description: v.string(),
-      image: v.optional(v.string()), // URL or /assets/ path
-      link: v.optional(v.string()), // optional live link
+      tag: v.string(), // category chip shown on cards, e.g. "React / Node.js"
+      description: v.string(), // short card description
+      image: v.optional(v.string()), // cover URL or /assets/ path
+      link: v.optional(v.string()), // optional live / demo link (shown on cards)
       featured: v.optional(v.boolean()),
-    }).index("by_featured", ["featured"]),
+      slug: v.optional(v.string()), // URL slug for /projects/:slug
+      status: v.optional(v.union(v.literal("draft"), v.literal("published"))), // visibility
+      sortOrder: v.optional(v.number()), // display order on the site
+      category: v.optional(v.string()), // project category (UI/UX, e-commerce, ...)
+      technologies: v.optional(v.array(v.string())), // tech stack
+      gallery: v.optional(v.array(v.string())), // screenshot gallery URLs
+      repoUrl: v.optional(v.string()), // GitHub / repo link
+      overview: v.optional(v.string()), // full project introduction
+      goal: v.optional(v.string()), // project goal
+      challenges: v.optional(v.string()), // main challenges & requirements
+      solution: v.optional(v.string()), // the approach taken
+      features: v.optional(v.array(v.string())), // key features
+      results: v.optional(v.string()), // final outcome
+      seoTitle: v.optional(v.string()), // meta title
+      seoDescription: v.optional(v.string()), // meta description
+      ogImage: v.optional(v.string()), // open graph image
+      canonicalUrl: v.optional(v.string()), // canonical URL
+      updatedAt: v.optional(v.number()), // epoch ms of last edit
+    })
+      .index("by_featured", ["featured"])
+      .index("by_slug", ["slug"]),
 
     // Consultation bookings requested from the landing page.
     consultations: defineTable({
@@ -70,8 +105,11 @@ const schema = defineSchema(
         v.literal("pending"),
         v.literal("confirmed"),
         v.literal("done"),
+        v.literal("answered"),
+        v.literal("closed"),
       ),
       createdAt: v.number(), // epoch ms
+      updatedAt: v.optional(v.number()), // epoch ms of last status change
     }).index("by_email", ["email"]),
 
     // Blog articles shown on the /blog pages. Content is stored in both
@@ -88,6 +126,17 @@ const schema = defineSchema(
       tag: v.string(), // category, e.g. "AI / NLP"
       author: v.string(), // display name of the writer
       publishedAt: v.number(), // epoch ms
+      status: v.optional(postStatusValidator), // draft | published | scheduled
+      scheduledAt: v.optional(v.number()), // epoch ms to auto-publish (virtual)
+      tags: v.optional(v.array(v.string())), // extra labels
+      seoTitle: v.optional(v.string()), // meta title
+      seoDescription: v.optional(v.string()), // meta description
+      focusKeyword: v.optional(v.string()), // SEO focus keyword
+      ogTitle: v.optional(v.string()), // open graph title
+      ogDescription: v.optional(v.string()), // open graph description
+      ogImage: v.optional(v.string()), // open graph image
+      canonicalUrl: v.optional(v.string()), // canonical URL
+      updatedAt: v.optional(v.number()), // epoch ms of last edit
     })
       .index("by_slug", ["slug"])
       .index("by_publishedAt", ["publishedAt"]),
@@ -98,6 +147,19 @@ const schema = defineSchema(
       source: v.optional(v.string()), // where the signup happened: "blog" | "blog-post"
       createdAt: v.number(), // epoch ms
     }).index("by_email", ["email"]),
+
+    // One-way emails sent by the admin from the panel (logging only).
+    emailLogs: defineTable({
+      toEmail: v.string(), // recipient
+      toName: v.optional(v.string()), // recipient display name
+      subject: v.string(), // email subject
+      body: v.string(), // email body (plain text)
+      status: v.union(v.literal("sent"), v.literal("failed")),
+      error: v.optional(v.string()), // provider error when failed
+      relatedType: v.optional(v.string()), // e.g. "inquiry" | "consultation" | "subscriber"
+      relatedId: v.optional(v.string()), // id of the request this email relates to
+      sentAt: v.number(), // epoch ms
+    }),
 
     // tableName: defineTable({
     //   ...
