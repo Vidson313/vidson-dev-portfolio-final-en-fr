@@ -4,10 +4,6 @@ import { v } from "convex/values";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** Hardcoded Resend API key — provided by the user. */
-const RESEND_KEY = "re_dShWwk3f_PVkgMoJkE7G6fa59oqZt8FKJ";
-const RESEND_FROM = "onboarding@resend.dev";
-
 /** All newsletter subscribers, newest first. Used by notifyNewPost. */
 export const list = query({
   args: {},
@@ -19,7 +15,8 @@ export const list = query({
 /**
  * Subscribe an email to the blog newsletter. Idempotent — subscribing an
  * existing address returns `{ status: "already" }` instead of a duplicate.
- * A welcome email is scheduled via the sendWelcome action.
+ * A welcome email is scheduled via the sendWelcome action (a no-op until a
+ * RESEND_API_KEY is configured in the Convex environment).
  */
 export const subscribe = mutation({
   args: { email: v.string(), source: v.optional(v.string()) },
@@ -52,10 +49,10 @@ export const subscribe = mutation({
 export const sendWelcome = action({
   args: { email: v.string() },
   handler: async (_ctx, { email }) => {
-    const apiKey = process.env.RESEND_API_KEY ?? RESEND_KEY;
+    const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) return { sent: false, reason: "no_api_key" };
 
-    const from = process.env.RESEND_EMAIL_FROM ?? RESEND_FROM;
+    const from = process.env.RESEND_EMAIL_FROM ?? "onboarding@resend.dev";
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -106,11 +103,11 @@ export const notifyNewPost = action({
     excerpt: v.string(),
   },
   handler: async (ctx, { slug, title, excerpt }) => {
-    const apiKey = process.env.RESEND_API_KEY ?? RESEND_KEY;
+    const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) return { sent: 0, reason: "no_api_key" };
 
     const subscribers = await ctx.runQuery(api.subscribers.list);
-    const from = process.env.RESEND_EMAIL_FROM ?? RESEND_FROM;
+    const from = process.env.RESEND_EMAIL_FROM ?? "onboarding@resend.dev";
     const base = process.env.SITE_URL ?? "https://vidson.dev";
     const link = `${base.replace(/\/$/, "")}/blog/${slug}`;
 
