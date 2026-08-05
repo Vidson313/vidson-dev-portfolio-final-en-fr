@@ -33,7 +33,7 @@ const fadeUp = {
 
 export default function ProjectDetail() {
   const { slug } = useParams();
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const navigate = useNavigate();
 
   const project = useQuery(api.projects.getBySlug, { slug: slug ?? "" });

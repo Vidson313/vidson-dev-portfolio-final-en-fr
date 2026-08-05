@@ -68,7 +68,7 @@ export const backfillSlugs = mutation({
         taken.add(project.slug);
         continue;
       }
-      let base = slugify(project.title) || "project";
+      const base = slugify(project.title) || "project";
       let slug = base;
       let n = 2;
       while (taken.has(slug)) {

@@ -90,7 +90,10 @@ export default function AdminPosts() {
   const updatePost = useMutation(api.adminPosts.update);
   const removePost = useMutation(api.adminPosts.remove);
 
-  type PostFields = Omit<Parameters<typeof updatePost>[0], "id">;
+  type PostFields = Omit<Parameters<typeof updatePost>[0], "id"> & {
+    title: string;
+    titleFa: string;
+  };
 
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);

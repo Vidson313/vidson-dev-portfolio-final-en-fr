@@ -86,7 +86,9 @@ export default function AdminProjects() {
   const moveProject = useMutation(api.adminProjects.move);
   const backfillSlugs = useMutation(api.adminProjects.backfillSlugs);
 
-  type ProjectFields = Omit<Parameters<typeof updateProject>[0], "id">;
+  type ProjectFields = Omit<Parameters<typeof updateProject>[0], "id"> & {
+    title: string;
+  };
 
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
