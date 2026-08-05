@@ -8,9 +8,16 @@
  * @module
  */
 
+import type * as admin from "../admin.js";
+import type * as adminEmail from "../adminEmail.js";
+import type * as adminPosts from "../adminPosts.js";
+import type * as adminProjects from "../adminProjects.js";
+import type * as adminRequests from "../adminRequests.js";
+import type * as adminStats from "../adminStats.js";
 import type * as auth from "../auth.js";
 import type * as auth_emailOtp from "../auth/emailOtp.js";
 import type * as consultations from "../consultations.js";
+import type * as emailLogs from "../emailLogs.js";
 import type * as http from "../http.js";
 import type * as inquiries from "../inquiries.js";
 import type * as posts from "../posts.js";
@@ -25,9 +32,16 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  admin: typeof admin;
+  adminEmail: typeof adminEmail;
+  adminPosts: typeof adminPosts;
+  adminProjects: typeof adminProjects;
+  adminRequests: typeof adminRequests;
+  adminStats: typeof adminStats;
   auth: typeof auth;
   "auth/emailOtp": typeof auth_emailOtp;
   consultations: typeof consultations;
+  emailLogs: typeof emailLogs;
   http: typeof http;
   inquiries: typeof inquiries;
   posts: typeof posts;
