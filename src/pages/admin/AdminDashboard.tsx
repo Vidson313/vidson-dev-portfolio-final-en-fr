@@ -1,4 +1,5 @@
 import { api } from "@/convex/_generated/api";
+import { getAdminToken } from "@/lib/admin-session";
 import { useLang } from "@/lib/i18n";
 import { useQuery } from "convex/react";
 import { motion } from "framer-motion";
@@ -35,9 +36,14 @@ const STATUS_STYLES: Record<string, string> = {
 
 export default function AdminDashboard() {
   const { t, lang } = useLang();
-  const stats = useQuery(api.adminStats.overview);
-  const inquiries = useQuery(api.adminRequests.listInquiries);
-  const consultations = useQuery(api.adminRequests.listConsultations);
+  const adminToken = getAdminToken() ?? undefined;
+  const stats = useQuery(api.adminStats.overview, { token: adminToken });
+  const inquiries = useQuery(api.adminRequests.listInquiries, {
+    token: adminToken,
+  });
+  const consultations = useQuery(api.adminRequests.listConsultations, {
+    token: adminToken,
+  });
 
   const recent = [
     ...(inquiries ?? []).map((i) => ({

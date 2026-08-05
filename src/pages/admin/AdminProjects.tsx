@@ -1,5 +1,6 @@
 import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
+import { getAdminToken } from "@/lib/admin-session";
 import { useLang } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -79,7 +80,8 @@ const STATUS_STYLES: Record<string, string> = {
 
 export default function AdminProjects() {
   const { t } = useLang();
-  const projects = useQuery(api.adminProjects.list);
+  const adminToken = getAdminToken() ?? undefined;
+  const projects = useQuery(api.adminProjects.list, { token: adminToken });
   const createProject = useMutation(api.adminProjects.create);
   const updateProject = useMutation(api.adminProjects.update);
   const removeProject = useMutation(api.adminProjects.remove);
@@ -99,9 +101,9 @@ export default function AdminProjects() {
   // Give legacy seeded projects URL slugs once.
   useEffect(() => {
     if (projects !== undefined) {
-      void backfillSlugs();
+      void backfillSlugs({ token: adminToken });
     }
-  }, [projects, backfillSlugs]);
+  }, [projects, backfillSlugs, adminToken]);
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
@@ -146,6 +148,7 @@ export default function AdminProjects() {
     }
     setSaving(true);
     const payload: ProjectFields = {
+      token: adminToken,
       title: form.title.trim(),
       tag: form.tag.trim(),
       slug: form.slug.trim() || undefined,
@@ -189,7 +192,7 @@ export default function AdminProjects() {
   const handleDelete = async () => {
     if (!deleteTarget) return;
     try {
-      await removeProject({ id: deleteTarget as Id<"projects"> });
+      await removeProject({ id: deleteTarget as Id<"projects">, token: adminToken });
       toast.success(t("admin.common.deleted"));
     } catch (error) {
       console.error("Failed to delete project:", error);
@@ -201,7 +204,11 @@ export default function AdminProjects() {
 
   const handleMove = async (id: string, direction: "up" | "down") => {
     try {
-      await moveProject({ id: id as Id<"projects">, direction });
+      await moveProject({
+        id: id as Id<"projects">,
+        direction,
+        token: adminToken,
+      });
     } catch (error) {
       console.error("Failed to reorder project:", error);
       toast.error(t("admin.common.saved") + " ✗");
