@@ -146,6 +146,26 @@ createRoot(document.getElementById("root")!).render(
                     </RequireAuth>
                   }
                 />
-           
-
-[FILE_TOO_LARGE]: The combined read_files output exceeded the 100,000 character hard limit. This file was truncated after 5,564 characters. Read it separately or use code_search for the relevant section.
+                <Route
+                  path="/admin"
+                  element={
+                    <RequireAdmin>
+                      <AdminLayout />
+                    </RequireAdmin>
+                  }
+                >
+                  <Route index element={<AdminDashboard />} />
+                  <Route path="posts" element={<AdminPosts />} />
+                  <Route path="projects" element={<AdminProjects />} />
+                  <Route path="requests" element={<AdminRequests />} />
+                </Route>
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+          </BrowserRouter>
+          <Toaster />
+        </LanguageProvider>
+      </ConvexAuthProvider>
+    </RootErrorBoundary>
+  </StrictMode>,
+);
