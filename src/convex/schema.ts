@@ -161,14 +161,6 @@ const schema = defineSchema(
       sentAt: v.number(), // epoch ms
     }),
 
-    // Admin password-login sessions (bearer tokens issued by admin.loginWithPassword).
-    adminSessions: defineTable({
-      token: v.string(), // random bearer token
-      username: v.string(), // admin username this session belongs to
-      createdAt: v.number(), // epoch ms
-      expiresAt: v.number(), // epoch ms after which the token is invalid
-    }).index("by_token", ["token"]),
-
     // tableName: defineTable({
     //   ...
     //   // table fields
