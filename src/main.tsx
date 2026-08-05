@@ -160,12 +160,6 @@ createRoot(document.getElementById("root")!).render(
                   <Route path="requests" element={<AdminRequests />} />
                 </Route>
                 <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-          </BrowserRouter>
-          <Toaster />
-        </LanguageProvider>
-      </ConvexAuthProvider>
-    </RootErrorBoundary>
-  </StrictMode>,
-);
+ 
+
+[FILE_TOO_LARGE]: The combined read_files output exceeded the 100,000 character hard limit. This file was truncated after 6,140 characters. Read it separately or use code_search for the relevant section.
