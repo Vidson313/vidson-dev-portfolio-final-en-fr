@@ -1,11 +1,12 @@
 import { query } from "./_generated/server";
 import { api } from "./_generated/api";
+import { v } from "convex/values";
 
 /** One-glance site statistics for the admin dashboard overview. */
 export const overview = query({
-  args: {},
-  handler: async (ctx) => {
-    const me = await ctx.runQuery(api.admin.me);
+  args: { token: v.optional(v.string()) },
+  handler: async (ctx, { token }) => {
+    const me = await ctx.runQuery(api.admin.me, { token: token ?? undefined });
     if (!me.isAdmin) throw new Error("admin_only");
 
     const [posts, projects, subscribers, consultations, inquiries] =

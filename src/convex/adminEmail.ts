@@ -27,6 +27,7 @@ function toHtml(body: string): string {
  */
 export const send = action({
   args: {
+    token: v.optional(v.string()),
     toEmail: v.string(),
     toName: v.optional(v.string()),
     subject: v.string(),
@@ -35,7 +36,9 @@ export const send = action({
     relatedId: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
-    const me = await ctx.runQuery(api.admin.me, {});
+    const me = await ctx.runQuery(api.admin.me, {
+      token: args.token ?? undefined,
+    });
     if (!me.isAdmin) return { sent: false, reason: "admin_only" };
 
     const email = args.toEmail.trim().toLowerCase();
@@ -49,6 +52,7 @@ export const send = action({
 
     const log = (status: "sent" | "failed", error?: string) =>
       ctx.runMutation(api.emailLogs.record, {
+        token: args.token ?? undefined,
         toEmail: email,
         toName: args.toName,
         subject,

@@ -9,8 +9,8 @@ import { v } from "convex/values";
 
 type AdminCtx = QueryCtx | MutationCtx;
 
-async function guard(ctx: AdminCtx) {
-  const me = await ctx.runQuery(api.admin.me);
+async function guard(ctx: AdminCtx, token?: string) {
+  const me = await ctx.runQuery(api.admin.me, { token: token ?? undefined });
   if (!me.isAdmin) throw new Error("admin_only");
 }
 
@@ -34,9 +34,9 @@ async function ensureUniqueSlug(ctx: AdminCtx, slug: string, exceptId?: string) 
 
 /** All projects (including drafts) in display order. Admin only. */
 export const list = query({
-  args: {},
-  handler: async (ctx) => {
-    await guard(ctx);
+  args: { token: v.optional(v.string()) },
+  handler: async (ctx, { token }) => {
+    await guard(ctx, token);
     const all = await ctx.db.query("projects").collect();
     return all.sort(
       (a, b) =>
@@ -48,18 +48,18 @@ export const list = query({
 
 /** Single project by id. Admin only. */
 export const get = query({
-  args: { id: v.id("projects") },
-  handler: async (ctx, { id }) => {
-    await guard(ctx);
+  args: { id: v.id("projects"), token: v.optional(v.string()) },
+  handler: async (ctx, { id, token }) => {
+    await guard(ctx, token);
     return await ctx.db.get(id);
   },
 });
 
 /** Assign URL slugs to legacy projects that predate the slug field. */
 export const backfillSlugs = mutation({
-  args: {},
-  handler: async (ctx) => {
-    await guard(ctx);
+  args: { token: v.optional(v.string()) },
+  handler: async (ctx, { token }) => {
+    await guard(ctx, token);
     const projects = await ctx.db.query("projects").collect();
     const taken = new Set<string>();
     let updated = 0;
@@ -110,9 +110,9 @@ const projectFields = {
 
 /** Create a project. Admin only. */
 export const create = mutation({
-  args: { ...projectFields, title: v.string() },
+  args: { token: v.optional(v.string()), ...projectFields, title: v.string() },
   handler: async (ctx, args) => {
-    await guard(ctx);
+    await guard(ctx, args.token);
     const all = await ctx.db.query("projects").collect();
     const sortOrder = all.length === 0 ? 0 : Math.max(...all.map((p) => p.sortOrder ?? 0)) + 1;
     const slug = args.slug !== undefined ? slugify(args.slug) : undefined;
@@ -149,9 +149,13 @@ export const create = mutation({
 
 /** Update a project. Admin only. */
 export const update = mutation({
-  args: { id: v.id("projects"), ...projectFields },
+  args: {
+    token: v.optional(v.string()),
+    id: v.id("projects"),
+    ...projectFields,
+  },
   handler: async (ctx, args) => {
-    await guard(ctx);
+    await guard(ctx, args.token);
     const existing = await ctx.db.get(args.id);
     if (!existing) throw new Error("not_found");
 
@@ -207,9 +211,9 @@ export const update = mutation({
 
 /** Delete a project. Admin only. */
 export const remove = mutation({
-  args: { id: v.id("projects") },
-  handler: async (ctx, { id }) => {
-    await guard(ctx);
+  args: { id: v.id("projects"), token: v.optional(v.string()) },
+  handler: async (ctx, { id, token }) => {
+    await guard(ctx, token);
     await ctx.db.delete(id);
     return id;
   },
@@ -220,9 +224,10 @@ export const move = mutation({
   args: {
     id: v.id("projects"),
     direction: v.union(v.literal("up"), v.literal("down")),
+    token: v.optional(v.string()),
   },
-  handler: async (ctx, { id, direction }) => {
-    await guard(ctx);
+  handler: async (ctx, { id, direction, token }) => {
+    await guard(ctx, token);
     const all = await ctx.db.query("projects").collect();
     const sorted = all
       .map((p) => ({ project: p, order: p.sortOrder ?? 0 }))
