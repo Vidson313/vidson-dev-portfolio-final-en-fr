@@ -87,6 +87,9 @@ export default function AdminRequests() {
   const setInquiryStatus = useMutation(api.adminRequests.setInquiryStatus);
   const sendEmail = useAction(api.adminEmail.send);
 
+  type ConsultationStatus = Parameters<typeof setConsultationStatus>[0]["status"];
+  type InquiryStatus = Parameters<typeof setInquiryStatus>[0]["status"];
+
   const [emailTarget, setEmailTarget] = useState<EmailTarget | null>(null);
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
@@ -290,7 +293,7 @@ export default function AdminRequests() {
                           value={c.status}
                           onValueChange={async (value) => {
                             try {
-                              await setConsultationStatus({ id: c._id, status: value as any });
+                              await setConsultationStatus({ id: c._id, status: value as ConsultationStatus });
                             } catch (error) {
                               console.error(error);
                             }
@@ -365,7 +368,7 @@ export default function AdminRequests() {
                           value={inq.status}
                           onValueChange={async (value) => {
                             try {
-                              await setInquiryStatus({ id: inq._id, status: value as any });
+                              await setInquiryStatus({ id: inq._id, status: value as InquiryStatus });
                             } catch (error) {
                               console.error(error);
                             }

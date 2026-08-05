@@ -1,4 +1,5 @@
 import { api } from "@/convex/_generated/api";
+import { Id } from "@/convex/_generated/dataModel";
 import { useLang } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -89,6 +90,8 @@ export default function AdminPosts() {
   const updatePost = useMutation(api.adminPosts.update);
   const removePost = useMutation(api.adminPosts.remove);
 
+  type PostFields = Omit<Parameters<typeof updatePost>[0], "id">;
+
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
@@ -104,7 +107,7 @@ export default function AdminPosts() {
     setOpen(true);
   };
 
-  const openEdit = (post: (typeof posts)[number]) => {
+  const openEdit = (post: NonNullable<typeof posts>[number]) => {
     setEditingId(post._id);
     setForm({
       title: post.title,
@@ -132,11 +135,11 @@ export default function AdminPosts() {
 
   const handleSave = async () => {
     if (!form.title.trim() || !form.titleFa.trim()) {
-      toast.error(t("admin.posts.noPosts").replace("No posts yet — create your first one.", "Title is required in both languages."));
+      toast.error("Title is required in both languages.");
       return;
     }
     setSaving(true);
-    const payload = {
+    const payload: PostFields = {
       title: form.title.trim(),
       titleFa: form.titleFa.trim(),
       slug: form.slug.trim(),
@@ -162,10 +165,10 @@ export default function AdminPosts() {
     };
     try {
       if (editingId) {
-        await updatePost({ id: editingId as any, ...payload });
+        await updatePost({ id: editingId as Id<"posts">, ...payload });
         toast.success(t("admin.posts.saved"));
       } else {
-        await createPost(payload as any);
+        await createPost(payload);
         toast.success(t("admin.posts.created"));
       }
       setOpen(false);
@@ -183,7 +186,7 @@ export default function AdminPosts() {
   const handleDelete = async () => {
     if (!deleteTarget) return;
     try {
-      await removePost({ id: deleteTarget as any });
+      await removePost({ id: deleteTarget as Id<"posts"> });
       toast.success(t("admin.common.deleted"));
     } catch (error) {
       console.error("Failed to delete post:", error);

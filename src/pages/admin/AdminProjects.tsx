@@ -1,4 +1,5 @@
 import { api } from "@/convex/_generated/api";
+import { Id } from "@/convex/_generated/dataModel";
 import { useLang } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,7 +37,6 @@ import {
   ChevronUp,
   Eye,
   FolderKanban,
-  ImageIcon,
   Loader2,
   Pencil,
   Plus,
@@ -86,6 +86,8 @@ export default function AdminProjects() {
   const moveProject = useMutation(api.adminProjects.move);
   const backfillSlugs = useMutation(api.adminProjects.backfillSlugs);
 
+  type ProjectFields = Omit<Parameters<typeof updateProject>[0], "id">;
+
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
@@ -108,7 +110,7 @@ export default function AdminProjects() {
     setOpen(true);
   };
 
-  const openEdit = (project: (typeof projects)[number]) => {
+  const openEdit = (project: NonNullable<typeof projects>[number]) => {
     setEditingId(project._id);
     setForm({
       title: project.title,
@@ -137,11 +139,11 @@ export default function AdminProjects() {
 
   const handleSave = async () => {
     if (!form.title.trim()) {
-      toast.error(t("admin.projects.noProjects").replace("No projects yet — create your first one.", "Title is required."));
+      toast.error("Title is required.");
       return;
     }
     setSaving(true);
-    const payload = {
+    const payload: ProjectFields = {
       title: form.title.trim(),
       tag: form.tag.trim(),
       slug: form.slug.trim() || undefined,
@@ -165,10 +167,10 @@ export default function AdminProjects() {
     };
     try {
       if (editingId) {
-        await updateProject({ id: editingId as any, ...payload });
+        await updateProject({ id: editingId as Id<"projects">, ...payload });
         toast.success(t("admin.projects.saved"));
       } else {
-        await createProject(payload as any);
+        await createProject(payload);
         toast.success(t("admin.projects.created"));
       }
       setOpen(false);
@@ -185,7 +187,7 @@ export default function AdminProjects() {
   const handleDelete = async () => {
     if (!deleteTarget) return;
     try {
-      await removeProject({ id: deleteTarget as any });
+      await removeProject({ id: deleteTarget as Id<"projects"> });
       toast.success(t("admin.common.deleted"));
     } catch (error) {
       console.error("Failed to delete project:", error);
@@ -197,7 +199,7 @@ export default function AdminProjects() {
 
   const handleMove = async (id: string, direction: "up" | "down") => {
     try {
-      await moveProject({ id: id as any, direction });
+      await moveProject({ id: id as Id<"projects">, direction });
     } catch (error) {
       console.error("Failed to reorder project:", error);
       toast.error(t("admin.common.saved") + " ✗");
