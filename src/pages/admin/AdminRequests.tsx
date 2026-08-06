@@ -1,5 +1,4 @@
 import { api } from "@/convex/_generated/api";
-import { getAdminToken } from "@/lib/admin-session";
 import { useLang } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -76,17 +75,10 @@ function formatDate(ms: number, lang: "en" | "fa") {
 
 export default function AdminRequests() {
   const { t, lang } = useLang();
-  const adminToken = getAdminToken() ?? undefined;
-  const subscribers = useQuery(api.adminRequests.listSubscribers, {
-    token: adminToken,
-  });
-  const consultations = useQuery(api.adminRequests.listConsultations, {
-    token: adminToken,
-  });
-  const inquiries = useQuery(api.adminRequests.listInquiries, {
-    token: adminToken,
-  });
-  const emailLogs = useQuery(api.emailLogs.list, { token: adminToken });
+  const subscribers = useQuery(api.adminRequests.listSubscribers);
+  const consultations = useQuery(api.adminRequests.listConsultations);
+  const inquiries = useQuery(api.adminRequests.listInquiries);
+  const emailLogs = useQuery(api.emailLogs.list);
 
   const deleteSubscriber = useMutation(api.adminRequests.deleteSubscriber);
   const setConsultationStatus = useMutation(
@@ -122,7 +114,6 @@ export default function AdminRequests() {
     setSending(true);
     try {
       const result = await sendEmail({
-        token: adminToken,
         toEmail: emailTarget.toEmail,
         toName: emailTarget.toName,
         subject: subject.trim(),
@@ -250,10 +241,7 @@ export default function AdminRequests() {
                           type="button"
                           onClick={async () => {
                             try {
-                              await deleteSubscriber({
-                                id: sub._id,
-                                token: adminToken,
-                              });
+                              await deleteSubscriber({ id: sub._id });
                               toast.success(t("admin.common.deleted"));
                             } catch (error) {
                               console.error(error);
@@ -305,11 +293,7 @@ export default function AdminRequests() {
                           value={c.status}
                           onValueChange={async (value) => {
                             try {
-                              await setConsultationStatus({
-                                id: c._id,
-                                status: value as ConsultationStatus,
-                                token: adminToken,
-                              });
+                              await setConsultationStatus({ id: c._id, status: value as ConsultationStatus });
                             } catch (error) {
                               console.error(error);
                             }
@@ -384,11 +368,7 @@ export default function AdminRequests() {
                           value={inq.status}
                           onValueChange={async (value) => {
                             try {
-                              await setInquiryStatus({
-                                id: inq._id,
-                                status: value as InquiryStatus,
-                                token: adminToken,
-                              });
+                              await setInquiryStatus({ id: inq._id, status: value as InquiryStatus });
                             } catch (error) {
                               console.error(error);
                             }

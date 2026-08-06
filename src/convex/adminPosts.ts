@@ -10,8 +10,8 @@ import { v } from "convex/values";
 
 type AdminCtx = QueryCtx | MutationCtx;
 
-async function guard(ctx: AdminCtx, token?: string) {
-  const me = await ctx.runQuery(api.admin.me, { token: token ?? undefined });
+async function guard(ctx: AdminCtx) {
+  const me = await ctx.runQuery(api.admin.me);
   if (!me.isAdmin) throw new Error("admin_only");
 }
 
@@ -35,18 +35,18 @@ async function ensureUniqueSlug(ctx: AdminCtx, slug: string, exceptId?: string) 
 
 /** All posts including drafts, newest first. Admin only. */
 export const list = query({
-  args: { token: v.optional(v.string()) },
-  handler: async (ctx, { token }) => {
-    await guard(ctx, token);
+  args: {},
+  handler: async (ctx) => {
+    await guard(ctx);
     return await ctx.db.query("posts").order("desc").collect();
   },
 });
 
 /** Single post by id. Admin only. */
 export const get = query({
-  args: { id: v.id("posts"), token: v.optional(v.string()) },
-  handler: async (ctx, { id, token }) => {
-    await guard(ctx, token);
+  args: { id: v.id("posts") },
+  handler: async (ctx, { id }) => {
+    await guard(ctx);
     return await ctx.db.get(id);
   },
 });
@@ -75,14 +75,9 @@ const postFields = {
 
 /** Create a blog post. Admin only. Notifies subscribers on publish. */
 export const create = mutation({
-  args: {
-    token: v.optional(v.string()),
-    ...postFields,
-    title: v.string(),
-    titleFa: v.string(),
-  },
+  args: { ...postFields, title: v.string(), titleFa: v.string() },
   handler: async (ctx, args) => {
-    await guard(ctx, args.token);
+    await guard(ctx);
     const slug = slugify(args.slug ?? args.title);
     if (!slug) throw new Error("slug_required");
     await ensureUniqueSlug(ctx, slug);
@@ -131,9 +126,9 @@ export const create = mutation({
 
 /** Update a blog post. Admin only. Notifies subscribers when newly published. */
 export const update = mutation({
-  args: { token: v.optional(v.string()), id: v.id("posts"), ...postFields },
+  args: { id: v.id("posts"), ...postFields },
   handler: async (ctx, args) => {
-    await guard(ctx, args.token);
+    await guard(ctx);
     const existing = await ctx.db.get(args.id);
     if (!existing) throw new Error("not_found");
 
@@ -213,9 +208,9 @@ export const update = mutation({
 
 /** Delete a blog post. Admin only. */
 export const remove = mutation({
-  args: { id: v.id("posts"), token: v.optional(v.string()) },
-  handler: async (ctx, { id, token }) => {
-    await guard(ctx, token);
+  args: { id: v.id("posts") },
+  handler: async (ctx, { id }) => {
+    await guard(ctx);
     await ctx.db.delete(id);
     return id;
   },
@@ -227,10 +222,9 @@ export const setStatus = mutation({
     id: v.id("posts"),
     status: postStatusValidator,
     scheduledAt: v.optional(v.number()),
-    token: v.optional(v.string()),
   },
-  handler: async (ctx, { id, status, scheduledAt, token }) => {
-    await guard(ctx, token);
+  handler: async (ctx, { id, status, scheduledAt }) => {
+    await guard(ctx);
     const post = await ctx.db.get(id);
     if (!post) throw new Error("not_found");
 

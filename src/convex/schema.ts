@@ -141,18 +141,6 @@ const schema = defineSchema(
       .index("by_slug", ["slug"])
       .index("by_publishedAt", ["publishedAt"]),
 
-    // Server-side bearer sessions for the admin panel's username/password
-    // login. The token is handed to the client and sent with every admin
-    // request; it is verified server-side here instead of trusting the client.
-    adminSessions: defineTable({
-      token: v.string(), // random bearer token handed to the admin client
-      username: v.string(), // admin username that owns this session
-      createdAt: v.number(), // epoch ms
-      expiresAt: v.number(), // epoch ms of expiry (30 days after login)
-    })
-      .index("by_token", ["token"])
-      .index("by_username", ["username"]),
-
     // Newsletter subscribers collected from the blog. Deduplicated by email.
     subscribers: defineTable({
       email: v.string(), // lowercase, trimmed email
