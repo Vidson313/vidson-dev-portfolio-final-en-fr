@@ -1,5 +1,6 @@
 import { api } from "@/convex/_generated/api";
 import { useLang } from "@/lib/i18n";
+import { getAdminToken } from "@/lib/admin-session";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -75,10 +76,11 @@ function formatDate(ms: number, lang: "en" | "fa") {
 
 export default function AdminRequests() {
   const { t, lang } = useLang();
-  const subscribers = useQuery(api.adminRequests.listSubscribers);
-  const consultations = useQuery(api.adminRequests.listConsultations);
-  const inquiries = useQuery(api.adminRequests.listInquiries);
-  const emailLogs = useQuery(api.emailLogs.list);
+  const token = getAdminToken() ?? undefined;
+  const subscribers = useQuery(api.adminRequests.listSubscribers, { token });
+  const consultations = useQuery(api.adminRequests.listConsultations, { token });
+  const inquiries = useQuery(api.adminRequests.listInquiries, { token });
+  const emailLogs = useQuery(api.emailLogs.list, { token });
 
   const deleteSubscriber = useMutation(api.adminRequests.deleteSubscriber);
   const setConsultationStatus = useMutation(
@@ -120,6 +122,7 @@ export default function AdminRequests() {
         body: message.trim(),
         relatedType: emailTarget.relatedType,
         relatedId: emailTarget.relatedId,
+        token: getAdminToken() ?? undefined,
       });
       if (result.sent) {
         toast.success(t("admin.email.sent"));
@@ -241,7 +244,10 @@ export default function AdminRequests() {
                           type="button"
                           onClick={async () => {
                             try {
-                              await deleteSubscriber({ id: sub._id });
+                              await deleteSubscriber({
+                                id: sub._id,
+                                token: getAdminToken() ?? undefined,
+                              });
                               toast.success(t("admin.common.deleted"));
                             } catch (error) {
                               console.error(error);
@@ -293,7 +299,11 @@ export default function AdminRequests() {
                           value={c.status}
                           onValueChange={async (value) => {
                             try {
-                              await setConsultationStatus({ id: c._id, status: value as ConsultationStatus });
+                              await setConsultationStatus({
+                                id: c._id,
+                                status: value as ConsultationStatus,
+                                token: getAdminToken() ?? undefined,
+                              });
                             } catch (error) {
                               console.error(error);
                             }
@@ -368,7 +378,11 @@ export default function AdminRequests() {
                           value={inq.status}
                           onValueChange={async (value) => {
                             try {
-                              await setInquiryStatus({ id: inq._id, status: value as InquiryStatus });
+                              await setInquiryStatus({
+                                id: inq._id,
+                                status: value as InquiryStatus,
+                                token: getAdminToken() ?? undefined,
+                              });
                             } catch (error) {
                               console.error(error);
                             }

@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { api } from "@/convex/_generated/api";
 import { useAuth } from "@/hooks/use-auth";
+import { getAdminToken } from "@/lib/admin-session";
 import { useLang, type Lang } from "@/lib/i18n";
 import { useQuery } from "convex/react";
 import { Menu, Shield, X } from "lucide-react";
@@ -61,7 +62,9 @@ export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
   const { isAuthenticated } = useAuth();
-  const isAdmin = useQuery(api.admin.me)?.isAdmin;
+  const isAdmin = useQuery(api.admin.me, {
+    token: getAdminToken() ?? undefined,
+  })?.isAdmin;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 

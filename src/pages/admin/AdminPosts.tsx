@@ -1,5 +1,6 @@
 import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
+import { getAdminToken } from "@/lib/admin-session";
 import { useLang } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -85,7 +86,9 @@ function formatDate(ms: number) {
 
 export default function AdminPosts() {
   const { t } = useLang();
-  const posts = useQuery(api.adminPosts.list);
+  const posts = useQuery(api.adminPosts.list, {
+    token: getAdminToken() ?? undefined,
+  });
   const createPost = useMutation(api.adminPosts.create);
   const updatePost = useMutation(api.adminPosts.update);
   const removePost = useMutation(api.adminPosts.remove);
@@ -166,12 +169,13 @@ export default function AdminPosts() {
       ogImage: form.ogImage.trim() || undefined,
       canonicalUrl: form.canonicalUrl.trim() || undefined,
     };
+    const token = getAdminToken() ?? undefined;
     try {
       if (editingId) {
-        await updatePost({ id: editingId as Id<"posts">, ...payload });
+        await updatePost({ id: editingId as Id<"posts">, ...payload, token });
         toast.success(t("admin.posts.saved"));
       } else {
-        await createPost(payload);
+        await createPost({ ...payload, token });
         toast.success(t("admin.posts.created"));
       }
       setOpen(false);
@@ -189,7 +193,10 @@ export default function AdminPosts() {
   const handleDelete = async () => {
     if (!deleteTarget) return;
     try {
-      await removePost({ id: deleteTarget as Id<"posts"> });
+      await removePost({
+        id: deleteTarget as Id<"posts">,
+        token: getAdminToken() ?? undefined,
+      });
       toast.success(t("admin.common.deleted"));
     } catch (error) {
       console.error("Failed to delete post:", error);

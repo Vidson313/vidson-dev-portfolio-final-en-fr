@@ -33,9 +33,10 @@ export const send = action({
     body: v.string(),
     relatedType: v.optional(v.string()),
     relatedId: v.optional(v.string()),
+    token: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
-    const me = await ctx.runQuery(api.admin.me, {});
+    const me = await ctx.runQuery(api.admin.me, { token: args.token });
     if (!me.isAdmin) return { sent: false, reason: "admin_only" };
 
     const email = args.toEmail.trim().toLowerCase();
@@ -57,6 +58,7 @@ export const send = action({
         error,
         relatedType: args.relatedType,
         relatedId: args.relatedId,
+        token: args.token,
       });
 
     const apiKey = process.env.RESEND_API_KEY;

@@ -4,8 +4,8 @@ import { v } from "convex/values";
 
 type AdminCtx = QueryCtx | MutationCtx;
 
-async function guard(ctx: AdminCtx) {
-  const me = await ctx.runQuery(api.admin.me);
+async function guard(ctx: AdminCtx, token?: string) {
+  const me = await ctx.runQuery(api.admin.me, { token });
   if (!me.isAdmin) throw new Error("admin_only");
 }
 
@@ -20,9 +20,10 @@ export const record = mutation({
     error: v.optional(v.string()),
     relatedType: v.optional(v.string()),
     relatedId: v.optional(v.string()),
+    token: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
-    await guard(ctx);
+    await guard(ctx, args.token);
     return await ctx.db.insert("emailLogs", {
       toEmail: args.toEmail,
       toName: args.toName,
@@ -39,9 +40,9 @@ export const record = mutation({
 
 /** All email logs, newest first. Admin only. */
 export const list = query({
-  args: {},
-  handler: async (ctx) => {
-    await guard(ctx);
+  args: { token: v.optional(v.string()) },
+  handler: async (ctx, { token }) => {
+    await guard(ctx, token);
     return await ctx.db.query("emailLogs").order("desc").collect();
   },
 });

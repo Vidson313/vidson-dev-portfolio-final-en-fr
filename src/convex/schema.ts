@@ -161,6 +161,18 @@ const schema = defineSchema(
       sentAt: v.number(), // epoch ms
     }),
 
+    // Admin password-login sessions. The bearer token is issued by
+    // admin.loginWithPassword and kept client-side in localStorage; it is sent
+    // with every admin request so the panel guards can recognize the session.
+    adminSessions: defineTable({
+      token: v.string(), // random bearer token (crypto.randomUUID)
+      username: v.string(), // admin username this session belongs to
+      createdAt: v.number(), // epoch ms
+      expiresAt: v.number(), // epoch ms — sessions are valid until this time
+    })
+      .index("by_token", ["token"])
+      .index("by_username", ["username"]),
+
     // tableName: defineTable({
     //   ...
     //   // table fields
