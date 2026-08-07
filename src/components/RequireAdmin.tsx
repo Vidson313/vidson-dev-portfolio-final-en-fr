@@ -2,7 +2,7 @@ import { api } from "@/convex/_generated/api";
 import { useAuth } from "@/hooks/use-auth";
 import { clearAdminToken, getAdminToken } from "@/lib/admin-session";
 import { useLang } from "@/lib/i18n";
-import { useMutation, useQuery } from "convex/react";
+import { useQuery } from "convex/react";
 import { Loader2, ShieldAlert } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, Navigate, useLocation } from "react-router";
@@ -22,16 +22,8 @@ export function RequireAdmin({ children }: { children: ReactNode }) {
   const { isLoading, isAuthenticated } = useAuth();
   const [token] = useState(getAdminToken);
   const me = useQuery(api.admin.me, { token: token ?? undefined });
-  const bootstrap = useMutation(api.admin.bootstrapAdmin);
   const location = useLocation();
   const { t } = useLang();
-
-  // Zero-config bootstrap for Convex Auth owners (see admin.bootstrapAdmin).
-  useEffect(() => {
-    if (me && me.isAuthenticated && !me.isAdmin && !isLoading) {
-      void bootstrap();
-    }
-  }, [me, bootstrap, isLoading]);
 
   // A stored token that no longer authenticates is expired or revoked.
   useEffect(() => {

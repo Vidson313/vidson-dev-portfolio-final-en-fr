@@ -22,7 +22,7 @@ import {
   Loader2,
   Plus,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { Link } from "react-router";
 import { useLang } from "@/lib/i18n";
@@ -41,7 +41,6 @@ export default function Projects() {
   const { isAuthenticated } = useAuth();
 
   const projects = useQuery(api.projects.list);
-  const seedIfEmpty = useMutation(api.projects.seedIfEmpty);
   const createProject = useMutation(api.projects.create);
 
   const [open, setOpen] = useState(false);
@@ -51,13 +50,6 @@ export default function Projects() {
   const [image, setImage] = useState("");
   const [link, setLink] = useState("");
   const [isSaving, setIsSaving] = useState(false);
-
-  // Seed starter projects once when the table is empty.
-  useEffect(() => {
-    if (projects !== undefined && projects.length === 0) {
-      void seedIfEmpty();
-    }
-  }, [projects, seedIfEmpty]);
 
   const handleSave = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

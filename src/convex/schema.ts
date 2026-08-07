@@ -173,13 +173,27 @@ const schema = defineSchema(
       .index("by_token", ["token"])
       .index("by_username", ["username"]),
 
+    // Failed admin login attempts, keyed by the username that was tried.
+    // admin.loginWithPassword is a public mutation, so without this counter the
+    // panel would be open to unlimited password guessing.
+    adminLoginAttempts: defineTable({
+      key: v.string(), // lowercased username the attempt was made against
+      failures: v.number(), // consecutive failures in the current window
+      lastFailedAt: v.number(), // epoch ms of the most recent failure
+      lockedUntil: v.optional(v.number()), // epoch ms; set once failures hit the cap
+    }).index("by_key", ["key"]),
+
     // tableName: defineTable({
     //   ...
     //   // table fields
     // }).index("by_field", ["field"])
   },
   {
-    schemaValidation: false,
+    // Reject writes whose shape doesn't match the tables above, instead of
+    // storing them and letting the mismatch surface later as a read-time crash
+    // in the admin panel. `convex dev`/`deploy` also checks existing documents
+    // against the schema on push, so drift is caught before it ships.
+    schemaValidation: true,
   },
 );
 

@@ -1,6 +1,8 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
-import { mutation, query, QueryCtx } from "./_generated/server";
+import { mutation, query, MutationCtx, QueryCtx } from "./_generated/server";
+import { Doc } from "./_generated/dataModel";
 import { ROLES } from "./schema";
+import { isLockedOut, nextAttemptState } from "./loginLockout";
 import { v } from "convex/values";
 
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
@@ -84,33 +86,77 @@ export async function isAdminUser(
 }
 
 /**
+ * Record one failed login against `key`, locking the username out once the
+ * failure cap is reached. The counter arithmetic lives in ./loginLockout.
+ */
+async function recordLoginFailure(
+  ctx: MutationCtx,
+  record: Doc<"adminLoginAttempts"> | null,
+  key: string,
+  now: number,
+): Promise<void> {
+  const next = nextAttemptState(record, now);
+  if (record) {
+    await ctx.db.patch(record._id, next);
+  } else {
+    await ctx.db.insert("adminLoginAttempts", { key, ...next });
+  }
+}
+
+/**
  * Username + password login for the admin panel.
  *
  * Credentials come from the ADMIN_USERNAME / ADMIN_PASSWORD Convex env vars
- * (configure in the project's Keys UI). Until those are set, the built-in
- * defaults keep the panel usable out of the box. On success a random bearer
- * token is returned and stored server-side; the client keeps it in
- * localStorage and sends it with every admin request. Any previous session
- * for the same admin is revoked (login rotates sessions).
+ * (configure in the project's Keys UI). Both are required: with either one
+ * missing, password login is refused outright rather than falling back to a
+ * built-in default, which would leave the panel open on any deployment where
+ * the vars were never set.
+ *
+ * On success a random bearer token is returned and stored server-side; the
+ * client keeps it in localStorage and sends it with every admin request. Any
+ * previous session for the same admin is revoked (login rotates sessions).
+ *
+ * Repeated failures lock the attempted username for a few minutes. The lockout
+ * is keyed on the username that was tried, so an attacker who knows the admin
+ * username can deliberately lock them out — an accepted trade for closing off
+ * unlimited guessing against this public mutation.
  */
 export const loginWithPassword = mutation({
   args: { username: v.string(), password: v.string() },
   handler: async (ctx, { username, password }) => {
-    const expectedUser = process.env.ADMIN_USERNAME ?? "admin";
-    const expectedPass = process.env.ADMIN_PASSWORD ?? "Vidson051";
+    const expectedUser = process.env.ADMIN_USERNAME;
+    const expectedPass = process.env.ADMIN_PASSWORD;
+    if (!expectedUser || !expectedPass) throw new Error("admin_login_disabled");
+
+    const now = Date.now();
+    const key = username.trim().toLowerCase();
+    const attempts = await ctx.db
+      .query("adminLoginAttempts")
+      .withIndex("by_key", (q) => q.eq("key", key))
+      .first();
+
+    if (isLockedOut(attempts, now)) {
+      throw new Error("too_many_attempts");
+    }
+
     const userOk = await secureEqual(username.trim(), expectedUser);
     const passOk = await secureEqual(password, expectedPass);
-    if (!userOk || !passOk) throw new Error("invalid_credentials");
+    if (!userOk || !passOk) {
+      await recordLoginFailure(ctx, attempts, key, now);
+      throw new Error("invalid_credentials");
+    }
+
+    // Clean slate for this username now that it has authenticated.
+    if (attempts) await ctx.db.delete(attempts._id);
 
     // Rotate: revoke any older sessions for this admin first.
     const old = await ctx.db
       .query("adminSessions")
-      .filter((q) => q.eq(q.field("username"), expectedUser))
+      .withIndex("by_username", (q) => q.eq("username", expectedUser))
       .collect();
     for (const session of old) await ctx.db.delete(session._id);
 
     const token = crypto.randomUUID();
-    const now = Date.now();
     await ctx.db.insert("adminSessions", {
       token,
       username: expectedUser,
@@ -134,33 +180,16 @@ export const logout = mutation({
   },
 });
 
-/**
- * Zero-config bootstrap: promote the first signed-in, non-anonymous user to
- * admin. Only runs while no admin exists anywhere AND this user is the only
- * non-anonymous user, so strangers can never grant themselves admin.
+/*
+ * There is deliberately no self-service way to become an admin.
+ *
+ * An earlier `bootstrapAdmin` mutation promoted the first non-anonymous user to
+ * admin whenever no admin existed yet. Because /auth is a public sign-up page,
+ * that made admin access a race any visitor could win on a fresh deployment, so
+ * it was removed. Admin access now comes from exactly two places, both under
+ * the deployment owner's control:
+ *
+ *  - ADMIN_USERNAME + ADMIN_PASSWORD env vars → admin.loginWithPassword,
+ *  - the ADMIN_EMAILS env var, or a `role: "admin"` set by hand on a user
+ *    document in the Convex dashboard → recognized by isAdminUser above.
  */
-export const bootstrapAdmin = mutation({
-  args: {},
-  handler: async (ctx) => {
-    const userId = await getAuthUserId(ctx);
-    if (userId === null) return { bootstrapped: false };
-
-    const existingAdmin = await ctx.db
-      .query("users")
-      .filter((q) => q.eq(q.field("role"), ROLES.ADMIN))
-      .first();
-    if (existingAdmin !== null) return { bootstrapped: false };
-
-    const user = await ctx.db.get(userId);
-    if (!user || user.isAnonymous) return { bootstrapped: false };
-
-    const nonAnonymous = await ctx.db
-      .query("users")
-      .filter((q) => q.neq(q.field("isAnonymous"), true))
-      .collect();
-    if (nonAnonymous.length > 1) return { bootstrapped: false };
-
-    await ctx.db.patch(userId, { role: ROLES.ADMIN });
-    return { bootstrapped: true };
-  },
-});

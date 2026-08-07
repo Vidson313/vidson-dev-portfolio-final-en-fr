@@ -359,6 +359,19 @@ const en = {
       projects: "Projects",
       requests: "Requests",
     },
+    login: {
+      title: "Admin Sign In",
+      subtitle: "Enter your admin credentials to open the panel.",
+      username: "Username",
+      password: "Password",
+      submit: "Sign In",
+      error: "Incorrect username or password.",
+      expired: "Your session expired. Please sign in again.",
+      locked: "Too many failed attempts. Try again in a few minutes.",
+      disabled:
+        "Password login isn't configured. Set the ADMIN_USERNAME and ADMIN_PASSWORD environment variables.",
+      backToSite: "Back to site",
+    },
     common: {
       save: "Save",
       cancel: "Cancel",
@@ -873,6 +886,19 @@ const fa: typeof en = {
       posts: "پست‌ها",
       projects: "پروژه‌ها",
       requests: "درخواست‌ها",
+    },
+    login: {
+      title: "ورود مدیر",
+      subtitle: "برای باز کردن پنل، اطلاعات حساب مدیر را وارد کنید.",
+      username: "نام کاربری",
+      password: "رمز عبور",
+      submit: "ورود",
+      error: "نام کاربری یا رمز عبور نادرست است.",
+      expired: "نشست شما منقضی شد. لطفاً دوباره وارد شوید.",
+      locked: "تلاش‌های ناموفق بیش از حد. چند دقیقه دیگر دوباره تلاش کنید.",
+      disabled:
+        "ورود با رمز عبور پیکربندی نشده است. متغیرهای ADMIN_USERNAME و ADMIN_PASSWORD را تنظیم کنید.",
+      backToSite: "بازگشت به سایت",
     },
     common: {
       save: "ذخیره",

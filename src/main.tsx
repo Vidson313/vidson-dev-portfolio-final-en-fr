@@ -120,9 +120,14 @@ function RouteSyncer() {
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <RootErrorBoundary>
-      <ToolbarErrorBoundary>
-        <VlyToolbar />
-      </ToolbarErrorBoundary>
+      {/* Freebuff's editing toolbar is a preview-only affordance: it inspects
+          React internals and talks to the parent iframe, neither of which
+          exists on the standalone production site. */}
+      {import.meta.env.DEV && (
+        <ToolbarErrorBoundary>
+          <VlyToolbar />
+        </ToolbarErrorBoundary>
+      )}
       <ConvexAuthProvider client={convex}>
         <LanguageProvider>
           <BrowserRouter>

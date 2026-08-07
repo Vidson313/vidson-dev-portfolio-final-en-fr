@@ -20,6 +20,7 @@ import type * as consultations from "../consultations.js";
 import type * as emailLogs from "../emailLogs.js";
 import type * as http from "../http.js";
 import type * as inquiries from "../inquiries.js";
+import type * as loginLockout from "../loginLockout.js";
 import type * as posts from "../posts.js";
 import type * as projects from "../projects.js";
 import type * as subscribers from "../subscribers.js";
@@ -44,6 +45,7 @@ declare const fullApi: ApiFromModules<{
   emailLogs: typeof emailLogs;
   http: typeof http;
   inquiries: typeof inquiries;
+  loginLockout: typeof loginLockout;
   posts: typeof posts;
   projects: typeof projects;
   subscribers: typeof subscribers;

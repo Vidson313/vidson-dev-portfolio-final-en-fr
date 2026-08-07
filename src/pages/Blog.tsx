@@ -2,10 +2,9 @@ import { api } from "@/convex/_generated/api";
 import Footer from "@/components/landing/Footer";
 import Navbar from "@/components/landing/Navbar";
 import Newsletter from "@/components/landing/Newsletter";
-import { useMutation, useQuery } from "convex/react";
+import { useQuery } from "convex/react";
 import { motion } from "framer-motion";
 import { ArrowRight, BookOpen, Clock3, Feather, Loader2 } from "lucide-react";
-import { useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useLang } from "@/lib/i18n";
 
@@ -35,14 +34,6 @@ export default function Blog() {
   const navigate = useNavigate();
 
   const posts = useQuery(api.posts.list);
-  const seedIfEmpty = useMutation(api.posts.seedIfEmpty);
-
-  // Seed starter articles once when the table is empty.
-  useEffect(() => {
-    if (posts !== undefined && posts.length === 0) {
-      void seedIfEmpty();
-    }
-  }, [posts, seedIfEmpty]);
 
   const [featured, ...rest] = posts ?? [];
 

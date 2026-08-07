@@ -5,6 +5,7 @@ import {
   getAdminToken,
   setAdminToken,
 } from "@/lib/admin-session";
+import { safeReturnTo } from "@/lib/safe-redirect";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,10 +16,10 @@ import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router";
 
 /**
- * Sign-in page for the admin panel. Uses the username/password credentials
- * (default: admin / Vidson051 — override with the ADMIN_USERNAME and
- * ADMIN_PASSWORD Convex env vars). On success the bearer token is kept in
- * localStorage and sent with every admin request.
+ * Sign-in page for the admin panel. Credentials live in the ADMIN_USERNAME and
+ * ADMIN_PASSWORD Convex env vars — until both are set, password login is
+ * disabled. On success the bearer token is kept in localStorage and sent with
+ * every admin request.
  */
 export default function AdminLogin() {
   const { t } = useLang();
@@ -32,13 +33,14 @@ export default function AdminLogin() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  // If we arrived after an expired session, drop the stale token.
+  // Arriving with ?expired means the stored token was rejected: drop it, then
+  // derive the notice from the URL rather than mirroring it into state.
+  const sessionExpired = searchParams.get("expired") !== null;
   useEffect(() => {
-    if (searchParams.get("expired")) {
-      clearAdminToken();
-      setError(t("admin.login.expired"));
-    }
-  }, [searchParams, t]);
+    if (sessionExpired) clearAdminToken();
+  }, [sessionExpired]);
+
+  const notice = error ?? (sessionExpired ? t("admin.login.expired") : null);
 
   // Already an admin (password session or Convex Auth)? Straight to the panel.
   if (me?.isAdmin) {
@@ -56,15 +58,17 @@ export default function AdminLogin() {
     try {
       const result = await login({ username: username.trim(), password });
       setAdminToken(result.token);
-      const returnTo = searchParams.get("returnTo");
-      navigate(
-        returnTo && returnTo.startsWith("/") && !returnTo.startsWith("//")
-          ? returnTo
-          : "/admin",
-      );
+      navigate(safeReturnTo(searchParams.get("returnTo"), "/admin"));
     } catch (err) {
       console.error("Admin login failed:", err);
-      setError(t("admin.login.error"));
+      const message = err instanceof Error ? err.message : "";
+      if (message.includes("too_many_attempts")) {
+        setError(t("admin.login.locked"));
+      } else if (message.includes("admin_login_disabled")) {
+        setError(t("admin.login.disabled"));
+      } else {
+        setError(t("admin.login.error"));
+      }
       setLoading(false);
     }
   };
@@ -131,9 +135,12 @@ export default function AdminLogin() {
               />
             </div>
 
-            {error && (
-              <p className="rounded-xl border border-red-500/25 bg-red-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-red-300">
-                {error}
+            {notice && (
+              <p
+                role="alert"
+                className="rounded-xl border border-red-500/25 bg-red-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-red-300"
+              >
+                {notice}
               </p>
             )}
 
