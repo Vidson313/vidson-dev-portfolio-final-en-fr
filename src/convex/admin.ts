@@ -5,6 +5,20 @@ import { v } from "convex/values";
 
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
 
+const MAX_FAILED_ATTEMPTS = 5;
+const LOCKOUT_BASE_MS = 5 * 60 * 1000; // 5 minutes
+const LOCKOUT_MAX_MS = 24 * 60 * 60 * 1000; // 24 hours
+const ATTEMPT_WINDOW_MS = 15 * 60 * 1000; // a streak resets after 15 min of silence
+
+/** Escalating lockout: every full batch of MAX_FAILED_ATTEMPTS doubles it. */
+function lockoutDurationMs(failures: number): number {
+  const steps = Math.max(
+    0,
+    Math.floor((failures - MAX_FAILED_ATTEMPTS) / MAX_FAILED_ATTEMPTS),
+  );
+  return Math.min(LOCKOUT_BASE_MS * 2 ** steps, LOCKOUT_MAX_MS);
+}
+
 /**
  * Hash both strings and compare the digests. Never short-circuits on a
  * mismatching character, so password comparisons don't leak timing info.
@@ -86,21 +100,68 @@ export async function isAdminUser(
 /**
  * Username + password login for the admin panel.
  *
- * Credentials come from the ADMIN_USERNAME / ADMIN_PASSWORD Convex env vars
- * (configure in the project's Keys UI). Until those are set, the built-in
- * defaults keep the panel usable out of the box. On success a random bearer
- * token is returned and stored server-side; the client keeps it in
- * localStorage and sends it with every admin request. Any previous session
- * for the same admin is revoked (login rotates sessions).
+ * Credentials come exclusively from the ADMIN_USERNAME / ADMIN_PASSWORD Convex
+ * env vars (configure in the project's Keys UI). There is deliberately NO
+ * built-in default: if the env vars are unset, login is disabled entirely
+ * (throws `admin_not_configured`) instead of shipping a known password.
+ *
+ * Brute-force protection: consecutive failures are tracked per admin, and
+ * crossing MAX_FAILED_ATTEMPTS locks the account for an escalating duration.
+ * On success a random bearer token is returned and stored server-side; the
+ * client keeps it in localStorage and sends it with every admin request. Any
+ * previous session for the same admin is revoked (login rotates sessions).
  */
 export const loginWithPassword = mutation({
   args: { username: v.string(), password: v.string() },
   handler: async (ctx, { username, password }) => {
-    const expectedUser = process.env.ADMIN_USERNAME ?? "admin";
-    const expectedPass = process.env.ADMIN_PASSWORD ?? "Vidson051";
+    const expectedUser = process.env.ADMIN_USERNAME;
+    const expectedPass = process.env.ADMIN_PASSWORD;
+    if (!expectedUser || !expectedPass) {
+      throw new Error("admin_not_configured");
+    }
+
+    const now = Date.now();
+    const key = `login:${expectedUser.toLowerCase()}`;
+    let attempt = await ctx.db
+      .query("loginAttempts")
+      .withIndex("by_key", (q) => q.eq("key", key))
+      .first();
+
+    // Already locked out? Reject before spending time on the password check.
+    if (attempt?.lockedUntil && attempt.lockedUntil > now) {
+      throw new Error("too_many_attempts");
+    }
+    // A stale, unlocked streak older than the window is dropped.
+    if (
+      attempt &&
+      !attempt.lockedUntil &&
+      now - attempt.firstAttemptAt > ATTEMPT_WINDOW_MS
+    ) {
+      await ctx.db.delete(attempt._id);
+      attempt = null;
+    }
+
     const userOk = await secureEqual(username.trim(), expectedUser);
     const passOk = await secureEqual(password, expectedPass);
-    if (!userOk || !passOk) throw new Error("invalid_credentials");
+    if (!userOk || !passOk) {
+      const count = (attempt?.count ?? 0) + 1;
+      const lockedUntil =
+        count >= MAX_FAILED_ATTEMPTS ? now + lockoutDurationMs(count) : undefined;
+      if (attempt) {
+        await ctx.db.patch(attempt._id, { count, lockedUntil });
+      } else {
+        await ctx.db.insert("loginAttempts", {
+          key,
+          count,
+          firstAttemptAt: now,
+          lockedUntil,
+        });
+      }
+      throw new Error("invalid_credentials");
+    }
+
+    // Success — clear any accumulated failures.
+    if (attempt) await ctx.db.delete(attempt._id);
 
     // Rotate: revoke any older sessions for this admin first.
     const old = await ctx.db
@@ -110,7 +171,6 @@ export const loginWithPassword = mutation({
     for (const session of old) await ctx.db.delete(session._id);
 
     const token = crypto.randomUUID();
-    const now = Date.now();
     await ctx.db.insert("adminSessions", {
       token,
       username: expectedUser,

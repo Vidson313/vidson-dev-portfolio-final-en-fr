@@ -69,35 +69,11 @@ export const getBySlug = query({
   },
 });
 
-/** Add a new project (signed-in users). */
-export const create = mutation({
-  args: {
-    title: v.string(),
-    tag: v.string(),
-    description: v.string(),
-    image: v.optional(v.string()),
-    link: v.optional(v.string()),
-  },
-  handler: async (ctx, args) => {
-    const title = args.title.trim();
-    const description = args.description.trim();
-    if (!title || !description) {
-      throw new Error("Title and description are required.");
-    }
-    const count = await ctx.db.query("projects").collect();
-    return await ctx.db.insert("projects", {
-      title,
-      tag: args.tag.trim() || "General",
-      description,
-      image: args.image?.trim() || undefined,
-      link: args.link?.trim() || undefined,
-      featured: false,
-      sortOrder: count.length,
-    });
-  },
-});
-
-/** Insert the starter projects only when the table is empty. */
+/**
+ * Insert the starter projects only when the table is empty. Called from the
+ * public /projects page so first-time visitors never see an empty grid. The
+ * mutation is transactional — concurrent calls can't double-seed.
+ */
 export const seedIfEmpty = mutation({
   args: {},
   handler: async (ctx) => {

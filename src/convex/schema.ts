@@ -173,6 +173,16 @@ const schema = defineSchema(
       .index("by_token", ["token"])
       .index("by_username", ["username"]),
 
+    // Brute-force protection for the admin password login. One row per login
+    // key; failed attempts bump `count`, and crossing the threshold locks the
+    // key out for an escalating duration stored in `lockedUntil`.
+    loginAttempts: defineTable({
+      key: v.string(), // e.g. "login:admin"
+      count: v.number(), // consecutive failed attempts
+      firstAttemptAt: v.number(), // epoch ms of the first attempt in this streak
+      lockedUntil: v.optional(v.number()), // epoch ms — while in the future, login is rejected
+    }).index("by_key", ["key"]),
+
     // tableName: defineTable({
     //   ...
     //   // table fields

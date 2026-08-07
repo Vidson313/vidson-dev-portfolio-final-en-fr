@@ -1,3 +1,4 @@
+import { getAuthUserId } from "@convex-dev/auth/server";
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 
@@ -52,12 +53,22 @@ export const create = mutation({
   },
 });
 
-/** List all briefs submitted with a given email (sorted newest first). */
+/**
+ * List all briefs submitted with a given email (sorted newest first).
+ *
+ * Privacy gate: briefs are only returned to the signed-in account that owns
+ * that exact email — a random visitor can no longer guess an address and read
+ * someone else's project requests.
+ */
 export const listByEmail = query({
   args: { email: v.string() },
   handler: async (ctx, args) => {
     const email = args.email.trim().toLowerCase();
     if (!email) return [];
+    const userId = await getAuthUserId(ctx);
+    if (userId === null) return [];
+    const user = await ctx.db.get(userId);
+    if (!user?.email || user.email.toLowerCase() !== email) return [];
     return await ctx.db
       .query("projectInquiries")
       .withIndex("by_email", (q) => q.eq("email", email))
