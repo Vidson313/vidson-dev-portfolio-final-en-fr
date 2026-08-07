@@ -310,6 +310,19 @@ const en = {
       "Have a project in mind — or a topic you'd like me to write about? Let's talk.",
     ctaButton: "Start a project",
   },
+  unsubscribe: {
+    title: "Unsubscribe from the newsletter",
+    desc: "One click removes your email from the VIDSON.DEV newsletter list.",
+    working: "Removing your email…",
+    doneTitle: "You're unsubscribed",
+    doneDesc:
+      "This address has been removed from the newsletter list — you won't receive any more posts from me.",
+    missingTitle: "Link incomplete",
+    missingDesc:
+      "This unsubscribe link is missing an email address. If you copied it from an email, make sure the whole link is included.",
+    backHome: "Back to home",
+    backToBlog: "Continue reading the blog",
+  },
   newsletter: {
     badge: "Newsletter",
     title: "Get notified when I publish",
@@ -353,6 +366,19 @@ const en = {
   },
   admin: {
     title: "Admin Panel",
+    login: {
+      title: "Admin Sign In",
+      subtitle: "Restricted area — authorized administrators only.",
+      username: "Username",
+      password: "Password",
+      submit: "Sign in",
+      error: "Invalid username or password.",
+      expired: "Your session expired. Please sign in again.",
+      backToSite: "Back to site",
+      notConfigured:
+        "Admin login isn't configured yet. Set ADMIN_USERNAME and ADMIN_PASSWORD in the project's keys.",
+      locked: "Too many failed attempts. Please try again later.",
+    },
     nav: {
       overview: "Overview",
       posts: "Posts",
@@ -824,6 +850,19 @@ const fa: typeof en = {
       "پروژه‌ای در ذهن دارید — یا موضوعی که دوست دارید درباره‌اش بنویسم؟ گفتگو کنیم.",
     ctaButton: "شروع پروژه",
   },
+  unsubscribe: {
+    title: "لغو عضویت در خبرنامه",
+    desc: "با یک کلیک ایمیل شما از لیست خبرنامه VIDSON.DEV حذف می‌شود.",
+    working: "در حال حذف ایمیل شما…",
+    doneTitle: "عضویت شما لغو شد",
+    doneDesc:
+      "این ایمیل از لیست خبرنامه حذف شد — دیگر مطلب جدیدی از من دریافت نمی‌کنید.",
+    missingTitle: "لینک ناقص است",
+    missingDesc:
+      "در این لینک لغو عضویت آدرس ایمیلی وجود ندارد. اگر از ایمیل کپی کرده‌اید، مطمئن شوید کل لینک وارد شده است.",
+    backHome: "بازگشت به خانه",
+    backToBlog: "مطالعه وبلاگ",
+  },
   newsletter: {
     badge: "خبرنامه",
     title: "با انتشار مطلب جدید خبردار شوید",
@@ -868,6 +907,19 @@ const fa: typeof en = {
   },
   admin: {
     title: "پنل مدیریت",
+    login: {
+      title: "ورود مدیر",
+      subtitle: "منطقه محدود — فقط مدیران مجاز.",
+      username: "نام کاربری",
+      password: "رمز عبور",
+      submit: "ورود",
+      error: "نام کاربری یا رمز عبور اشتباه است.",
+      expired: "نشست شما منقضی شده. دوباره وارد شوید.",
+      backToSite: "بازگشت به سایت",
+      notConfigured:
+        "ورود مدیر هنوز پیکربندی نشده. ADMIN_USERNAME و ADMIN_PASSWORD را در کلیدهای پروژه تنظیم کنید.",
+      locked: "تعداد تلاش‌های ناموفق زیاد بود. لطفاً بعداً دوباره تلاش کنید.",
+    },
     nav: {
       overview: "نمای کلی",
       posts: "پست‌ها",

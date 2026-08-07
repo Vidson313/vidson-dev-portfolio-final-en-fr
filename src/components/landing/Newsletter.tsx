@@ -13,6 +13,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /**
  * Blog newsletter signup form. Persists subscribers to Convex and schedules
  * a welcome email (via the sendWelcome action once RESEND_API_KEY is set).
+ * A hidden `website` honeypot field silently absorbs bot submissions.
  * `compact` renders a tighter card for the bottom of article pages.
  */
 export default function Newsletter({
@@ -25,6 +26,7 @@ export default function Newsletter({
   const { t } = useLang();
   const subscribe = useMutation(api.subscribers.subscribe);
   const [email, setEmail] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -36,7 +38,7 @@ export default function Newsletter({
     }
     setLoading(true);
     try {
-      const result = await subscribe({ email: value, source });
+      const result = await subscribe({ email: value, source, honeypot });
       if (result.status === "already") {
         toast.info(t("newsletter.exists"));
       } else {
@@ -103,6 +105,18 @@ export default function Newsletter({
               compact ? "" : "mx-auto max-w-lg"
             }`}
           >
+            {/* Honeypot — hidden from humans, tempting for bots. Filled
+                submissions are silently dropped by the subscribe mutation. */}
+            <input
+              type="text"
+              name="website"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-[9999px] h-px w-px opacity-0"
+            />
             <Input
               type="email"
               name="email"

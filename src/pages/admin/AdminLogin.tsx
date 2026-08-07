@@ -14,11 +14,25 @@ import { ArrowLeft, Loader2, Lock, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router";
 
+/** Localized message for the error codes thrown by admin.loginWithPassword. */
+function loginErrorKey(message: string): string {
+  switch (message) {
+    case "admin_not_configured":
+      return "admin.login.notConfigured";
+    case "too_many_attempts":
+      return "admin.login.locked";
+    case "invalid_credentials":
+      return "admin.login.error";
+    default:
+      return "admin.login.error";
+  }
+}
+
 /**
- * Sign-in page for the admin panel. Uses the username/password credentials
- * (default: admin / Vidson051 — override with the ADMIN_USERNAME and
- * ADMIN_PASSWORD Convex env vars). On success the bearer token is kept in
- * localStorage and sent with every admin request.
+ * Sign-in page for the admin panel. Credentials come exclusively from the
+ * ADMIN_USERNAME / ADMIN_PASSWORD Convex env vars (set them in the project's
+ * Keys UI) — there is no built-in default password. On success the bearer
+ * token is kept in localStorage and sent with every admin request.
  */
 export default function AdminLogin() {
   const { t } = useLang();
@@ -64,7 +78,9 @@ export default function AdminLogin() {
       );
     } catch (err) {
       console.error("Admin login failed:", err);
-      setError(t("admin.login.error"));
+      const message =
+        err instanceof Error ? err.message : "invalid_credentials";
+      setError(t(loginErrorKey(message)));
       setLoading(false);
     }
   };
