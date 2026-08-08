@@ -135,7 +135,7 @@ export default function AdminDashboard() {
             {t("admin.overview.quickActions")}
           </h2>
           <Link
-            to="/admin/posts"
+            to="/admin/posts/new"
             className="group flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3.5 text-sm text-zinc-300 transition-all hover:border-orange-500/40 hover:text-orange-200"
           >
             <span className="flex items-center gap-3">
@@ -145,7 +145,7 @@ export default function AdminDashboard() {
             <ArrowRight className="size-4 rtl:rotate-180" />
           </Link>
           <Link
-            to="/admin/projects"
+            to="/admin/projects/new"
             className="group flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3.5 text-sm text-zinc-300 transition-all hover:border-orange-500/40 hover:text-orange-200"
           >
             <span className="flex items-center gap-3">

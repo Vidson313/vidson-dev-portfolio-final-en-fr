@@ -10,6 +10,7 @@
 
 import type * as admin from "../admin.js";
 import type * as adminEmail from "../adminEmail.js";
+import type * as adminFiles from "../adminFiles.js";
 import type * as adminPosts from "../adminPosts.js";
 import type * as adminProjects from "../adminProjects.js";
 import type * as adminRequests from "../adminRequests.js";
@@ -35,6 +36,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   admin: typeof admin;
   adminEmail: typeof adminEmail;
+  adminFiles: typeof adminFiles;
   adminPosts: typeof adminPosts;
   adminProjects: typeof adminProjects;
   adminRequests: typeof adminRequests;

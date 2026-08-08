@@ -24,7 +24,11 @@ const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"));
 const AdminLayout = lazy(() => import("./pages/admin/AdminLayout"));
 const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
 const AdminPosts = lazy(() => import("./pages/admin/AdminPosts"));
+const AdminPostEditor = lazy(() => import("./pages/admin/AdminPostEditor"));
 const AdminProjects = lazy(() => import("./pages/admin/AdminProjects"));
+const AdminProjectEditor = lazy(
+  () => import("./pages/admin/AdminProjectEditor"),
+);
 const AdminRequests = lazy(() => import("./pages/admin/AdminRequests"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
@@ -165,7 +169,14 @@ createRoot(document.getElementById("root")!).render(
                 >
                   <Route index element={<AdminDashboard />} />
                   <Route path="posts" element={<AdminPosts />} />
+                  <Route path="posts/new" element={<AdminPostEditor />} />
+                  <Route path="posts/:id/edit" element={<AdminPostEditor />} />
                   <Route path="projects" element={<AdminProjects />} />
+                  <Route path="projects/new" element={<AdminProjectEditor />} />
+                  <Route
+                    path="projects/:id/edit"
+                    element={<AdminProjectEditor />}
+                  />
                   <Route path="requests" element={<AdminRequests />} />
                 </Route>
                 <Route path="*" element={<NotFound />} />
