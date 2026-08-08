@@ -116,10 +116,10 @@ async function recordLoginFailure(
  * client keeps it in localStorage and sends it with every admin request. Any
  * previous session for the same admin is revoked (login rotates sessions).
  *
- * Repeated failures lock the attempted username for a few minutes. The lockout
- * is keyed on the username that was tried, so an attacker who knows the admin
- * username can deliberately lock them out — an accepted trade for closing off
- * unlimited guessing against this public mutation.
+ * Repeated failures lock the attempted username for an escalating stretch of
+ * time. The lockout is keyed on the username that was tried, so an attacker who
+ * knows the admin username can deliberately lock them out — an accepted trade
+ * for closing off unlimited guessing against this public mutation.
  */
 export const loginWithPassword = mutation({
   args: { username: v.string(), password: v.string() },
@@ -135,6 +135,7 @@ export const loginWithPassword = mutation({
       .withIndex("by_key", (q) => q.eq("key", key))
       .first();
 
+    // Reject before spending time on the password check.
     if (isLockedOut(attempts, now)) {
       throw new Error("too_many_attempts");
     }

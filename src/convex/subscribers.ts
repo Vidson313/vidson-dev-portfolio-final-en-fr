@@ -1,11 +1,18 @@
-import { action, mutation, query } from "./_generated/server";
-import { api } from "./_generated/api";
+import { action, internalQuery, mutation } from "./_generated/server";
+import { api, internal } from "./_generated/api";
 import { v } from "convex/values";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_EMAIL_LEN = 320;
 
-/** All newsletter subscribers, newest first. Used by notifyNewPost. */
-export const list = query({
+/**
+ * All newsletter subscribers, newest first.
+ *
+ * INTERNAL ONLY — this is a list of personal email addresses and must never be
+ * reachable from the client. The admin panel counts subscribers through
+ * adminStats, and the email blasts read this list via the internal API.
+ */
+export const list = internalQuery({
   args: {},
   handler: async (ctx) => {
     return await ctx.db.query("subscribers").order("desc").collect();
@@ -15,14 +22,23 @@ export const list = query({
 /**
  * Subscribe an email to the blog newsletter. Idempotent — subscribing an
  * existing address returns `{ status: "already" }` instead of a duplicate.
+ * A hidden `honeypot` field silently swallows bots (they get a fake success).
  * A welcome email is scheduled via the sendWelcome action (a no-op until a
  * RESEND_API_KEY is configured in the Convex environment).
  */
 export const subscribe = mutation({
-  args: { email: v.string(), source: v.optional(v.string()) },
-  handler: async (ctx, { email, source }) => {
+  args: {
+    email: v.string(),
+    source: v.optional(v.string()),
+    honeypot: v.optional(v.string()),
+  },
+  handler: async (ctx, { email, source, honeypot }) => {
+    if (honeypot) {
+      // Bot trap — pretend success, store nothing.
+      return { status: "already" as const };
+    }
     const normalized = email.trim().toLowerCase();
-    if (!EMAIL_RE.test(normalized)) {
+    if (!EMAIL_RE.test(normalized) || normalized.length > MAX_EMAIL_LEN) {
       throw new Error("invalid_email");
     }
     const existing = await ctx.db
@@ -45,6 +61,38 @@ export const subscribe = mutation({
   },
 });
 
+/**
+ * Remove an email from the newsletter. Called from the one-click unsubscribe
+ * link in every newsletter email (public, like the subscribe form).
+ */
+export const unsubscribe = mutation({
+  args: { email: v.string() },
+  handler: async (ctx, { email }) => {
+    const normalized = email.trim().toLowerCase();
+    if (!normalized) return { status: "not_found" as const };
+    const existing = await ctx.db
+      .query("subscribers")
+      .withIndex("by_email", (q) => q.eq("email", normalized))
+      .first();
+    if (existing) await ctx.db.delete(existing._id);
+    return {
+      status: existing ? ("unsubscribed" as const) : ("not_found" as const),
+    };
+  },
+});
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function unsubscribeLink(base: string, email: string): string {
+  return `${base.replace(/\/$/, "")}/unsubscribe?email=${encodeURIComponent(email)}`;
+}
+
 /** Send a branded welcome email to a new subscriber via the Resend API. */
 export const sendWelcome = action({
   args: { email: v.string() },
@@ -53,6 +101,8 @@ export const sendWelcome = action({
     if (!apiKey) return { sent: false, reason: "no_api_key" };
 
     const from = process.env.RESEND_EMAIL_FROM ?? "onboarding@resend.dev";
+    const base = process.env.SITE_URL ?? "https://vidson.dev";
+    const unsub = unsubscribeLink(base, email);
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -71,7 +121,10 @@ export const sendWelcome = action({
       You're subscribed to the newsletter. I send one short email per post —
       project notes, AI experiments, and dev tips. No spam, ever.
     </p>
-    <p style="color:#71717a;font-size:13px;margin:24px 0 0">Unsubscribe anytime by replying "unsubscribe".</p>
+    <p style="color:#71717a;font-size:13px;margin:24px 0 0">
+      Don't want these emails?
+      <a href="${unsub}" style="color:#fb923c">Unsubscribe instantly</a>.
+    </p>
   </div>
 </div>`,
       }),
@@ -95,6 +148,9 @@ export const sendWelcome = action({
  *   await ctx.scheduler.runAfter(0, api.subscribers.notifyNewPost, {
  *     slug, title, excerpt,
  *   });
+ *
+ * Sends in small parallel batches so a large list doesn't stall on one slow
+ * request, while still staying under typical SMTP rate limits.
  */
 export const notifyNewPost = action({
   args: {
@@ -106,13 +162,14 @@ export const notifyNewPost = action({
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) return { sent: 0, reason: "no_api_key" };
 
-    const subscribers = await ctx.runQuery(api.subscribers.list);
+    const subscribers = await ctx.runQuery(internal.subscribers.list);
     const from = process.env.RESEND_EMAIL_FROM ?? "onboarding@resend.dev";
     const base = process.env.SITE_URL ?? "https://vidson.dev";
     const link = `${base.replace(/\/$/, "")}/blog/${slug}`;
+    const safeTitle = escapeHtml(title);
+    const safeExcerpt = escapeHtml(excerpt);
 
-    let sent = 0;
-    for (const subscriber of subscribers) {
+    const sendOne = async (email: string): Promise<boolean> => {
       try {
         const res = await fetch("https://api.resend.com/emails", {
           method: "POST",
@@ -122,30 +179,42 @@ export const notifyNewPost = action({
           },
           body: JSON.stringify({
             from,
-            to: [subscriber.email],
-            subject: `New post: ${title}`,
+            to: [email],
+            subject: `New post: ${safeTitle}`,
             html: `<div style="background:#09090b;color:#fafafa;font-family:ui-sans-serif,system-ui,sans-serif;padding:32px">
   <div style="max-width:520px;margin:0 auto">
     <p style="color:#fb923c;font-size:12px;font-weight:700;letter-spacing:2px;margin:0">VIDSON.DEV</p>
-    <h1 style="font-size:22px;line-height:1.3;margin:12px 0">New post: ${title}</h1>
-    <p style="color:#a1a1aa;font-size:15px;line-height:1.7;margin:0">${excerpt}</p>
+    <h1 style="font-size:22px;line-height:1.3;margin:12px 0">New post: ${safeTitle}</h1>
+    <p style="color:#a1a1aa;font-size:15px;line-height:1.7;margin:0">${safeExcerpt}</p>
     <a href="${link}" style="display:inline-block;background:#ffffff;color:#000000;border-radius:9999px;padding:12px 24px;font-size:14px;font-weight:600;text-decoration:none;margin-top:20px">Read the article</a>
+    <p style="color:#71717a;font-size:13px;margin:24px 0 0">
+      Prefer not to get these?
+      <a href="${unsubscribeLink(base, email)}" style="color:#fb923c">Unsubscribe instantly</a>.
+    </p>
   </div>
 </div>`,
           }),
         });
-        if (res.ok) {
-          sent += 1;
-        } else {
-          const body = await res.text();
-          console.error(
-            `[Resend] notify failed for ${subscriber.email} (${res.status}):`,
-            body,
-          );
-        }
+        if (res.ok) return true;
+        const body = await res.text();
+        console.error(
+          `[Resend] notify failed for ${email} (${res.status}):`,
+          body,
+        );
+        return false;
       } catch (err) {
-        console.error(`[Resend] notify threw for ${subscriber.email}:`, err);
+        console.error(`[Resend] notify threw for ${email}:`, err);
+        return false;
       }
+    };
+
+    let sent = 0;
+    const BATCH = 10;
+    for (let i = 0; i < subscribers.length; i += BATCH) {
+      const results = await Promise.all(
+        subscribers.slice(i, i + BATCH).map((s) => sendOne(s.email)),
+      );
+      sent += results.filter(Boolean).length;
     }
     return { sent };
   },

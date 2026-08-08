@@ -15,11 +15,20 @@ import { ArrowLeft, Loader2, Lock, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router";
 
+/** Localized message for the error codes thrown by admin.loginWithPassword. */
+function loginErrorKey(message: string): string {
+  // Convex wraps thrown errors, so the code arrives inside a longer string.
+  if (message.includes("too_many_attempts")) return "admin.login.locked";
+  if (message.includes("admin_login_disabled")) return "admin.login.disabled";
+  return "admin.login.error";
+}
+
 /**
- * Sign-in page for the admin panel. Credentials live in the ADMIN_USERNAME and
- * ADMIN_PASSWORD Convex env vars — until both are set, password login is
- * disabled. On success the bearer token is kept in localStorage and sent with
- * every admin request.
+ * Sign-in page for the admin panel. Credentials come exclusively from the
+ * ADMIN_USERNAME / ADMIN_PASSWORD Convex env vars (set them in the project's
+ * Keys UI) — there is no built-in default password, so until both are set
+ * password login is disabled outright. On success the bearer token is kept in
+ * localStorage and sent with every admin request.
  */
 export default function AdminLogin() {
   const { t } = useLang();
@@ -62,13 +71,7 @@ export default function AdminLogin() {
     } catch (err) {
       console.error("Admin login failed:", err);
       const message = err instanceof Error ? err.message : "";
-      if (message.includes("too_many_attempts")) {
-        setError(t("admin.login.locked"));
-      } else if (message.includes("admin_login_disabled")) {
-        setError(t("admin.login.disabled"));
-      } else {
-        setError(t("admin.login.error"));
-      }
+      setError(t(loginErrorKey(message)));
       setLoading(false);
     }
   };

@@ -14,6 +14,9 @@ dist-ssr/
 # Convex CLI local state
 .convex/
 
+# Vly / Freebuff local
+.vly-assets.json
+
 # Logs
 logs/
 *.log
@@ -29,4 +32,5 @@ pnpm-debug.log*
 Thumbs.db
 *.sw?
 
+# Vercel CLI project link
 .vercel

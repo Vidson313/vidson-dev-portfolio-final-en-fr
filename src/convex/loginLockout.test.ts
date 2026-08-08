@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   isLockedOut,
-  LOGIN_LOCKOUT_MS,
+  LOCKOUT_BASE_MS,
+  LOCKOUT_MAX_MS,
+  lockoutDurationMs,
   LOGIN_WINDOW_MS,
   MAX_LOGIN_FAILURES,
   nextAttemptState,
@@ -27,11 +29,27 @@ describe("isLockedOut", () => {
     const record: LoginAttemptState = {
       failures: MAX_LOGIN_FAILURES,
       lastFailedAt: NOW,
-      lockedUntil: NOW + LOGIN_LOCKOUT_MS,
+      lockedUntil: NOW + LOCKOUT_BASE_MS,
     };
     expect(isLockedOut(record, NOW)).toBe(true);
-    expect(isLockedOut(record, NOW + LOGIN_LOCKOUT_MS - 1)).toBe(true);
-    expect(isLockedOut(record, NOW + LOGIN_LOCKOUT_MS)).toBe(false);
+    expect(isLockedOut(record, NOW + LOCKOUT_BASE_MS - 1)).toBe(true);
+    expect(isLockedOut(record, NOW + LOCKOUT_BASE_MS)).toBe(false);
+  });
+});
+
+describe("lockoutDurationMs", () => {
+  it("uses the base interval for the first batch of failures", () => {
+    expect(lockoutDurationMs(MAX_LOGIN_FAILURES)).toBe(LOCKOUT_BASE_MS);
+    expect(lockoutDurationMs(MAX_LOGIN_FAILURES * 2 - 1)).toBe(LOCKOUT_BASE_MS);
+  });
+
+  it("doubles for every further batch", () => {
+    expect(lockoutDurationMs(MAX_LOGIN_FAILURES * 2)).toBe(LOCKOUT_BASE_MS * 2);
+    expect(lockoutDurationMs(MAX_LOGIN_FAILURES * 3)).toBe(LOCKOUT_BASE_MS * 4);
+  });
+
+  it("never escalates past the ceiling", () => {
+    expect(lockoutDurationMs(MAX_LOGIN_FAILURES * 100)).toBe(LOCKOUT_MAX_MS);
   });
 });
 
@@ -56,7 +74,7 @@ describe("nextAttemptState", () => {
       NOW + 1000,
     );
     expect(next.failures).toBe(MAX_LOGIN_FAILURES);
-    expect(next.lockedUntil).toBe(NOW + 1000 + LOGIN_LOCKOUT_MS);
+    expect(next.lockedUntil).toBe(NOW + 1000 + LOCKOUT_BASE_MS);
   });
 
   it("restarts the count after a quiet stretch longer than the window", () => {
@@ -69,8 +87,8 @@ describe("nextAttemptState", () => {
     expect(next.lockedUntil).toBeUndefined();
   });
 
-  it("restarts the count once a lockout has been served", () => {
-    const served = NOW + LOGIN_LOCKOUT_MS;
+  it("keeps the streak for someone who resumes the moment a lockout ends", () => {
+    const served = NOW + LOCKOUT_BASE_MS;
     const next = nextAttemptState(
       {
         failures: MAX_LOGIN_FAILURES,
@@ -79,23 +97,40 @@ describe("nextAttemptState", () => {
       },
       served,
     );
+    expect(next.failures).toBe(MAX_LOGIN_FAILURES + 1);
+    expect(next.lockedUntil).toBe(served + LOCKOUT_BASE_MS);
+  });
+
+  it("forgets a served lockout once the window passes without a new failure", () => {
+    const served = NOW + LOCKOUT_BASE_MS;
+    const next = nextAttemptState(
+      {
+        failures: MAX_LOGIN_FAILURES,
+        lastFailedAt: NOW,
+        lockedUntil: served,
+      },
+      served + LOGIN_WINDOW_MS + 1,
+    );
     expect(next.failures).toBe(1);
     expect(next.lockedUntil).toBeUndefined();
   });
 
-  it("re-locks after the cap is hit a second time", () => {
+  it("escalates the lockout for someone who keeps guessing through it", () => {
+    // Walk to the cap, then keep failing the instant each lockout expires.
     let state = nextAttemptState(null, NOW);
+    let now = NOW;
     for (let i = 1; i < MAX_LOGIN_FAILURES; i++) {
-      state = nextAttemptState(state, NOW + i);
+      now += 1000;
+      state = nextAttemptState(state, now);
     }
-    expect(isLockedOut(state, NOW + MAX_LOGIN_FAILURES)).toBe(true);
+    expect(state.lockedUntil).toBe(now + LOCKOUT_BASE_MS);
 
-    const served = state.lockedUntil!;
-    let after = nextAttemptState(state, served);
-    expect(isLockedOut(after, served)).toBe(false);
-    for (let i = 1; i < MAX_LOGIN_FAILURES; i++) {
-      after = nextAttemptState(after, served + i);
+    // A second full batch of failures buys the attacker twice the wait.
+    for (let i = 0; i < MAX_LOGIN_FAILURES; i++) {
+      now = state.lockedUntil!;
+      state = nextAttemptState(state, now);
     }
-    expect(isLockedOut(after, served + MAX_LOGIN_FAILURES)).toBe(true);
+    expect(state.failures).toBe(MAX_LOGIN_FAILURES * 2);
+    expect(state.lockedUntil).toBe(now + LOCKOUT_BASE_MS * 2);
   });
 });

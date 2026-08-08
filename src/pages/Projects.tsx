@@ -1,29 +1,14 @@
 import { api } from "@/convex/_generated/api";
-import { useAuth } from "@/hooks/use-auth";
 import Footer from "@/components/landing/Footer";
 import Navbar from "@/components/landing/Navbar";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useMutation, useQuery } from "convex/react";
+import { useQuery } from "convex/react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
   ExternalLink,
   FolderOpen,
   Loader2,
-  Plus,
 } from "lucide-react";
-import { useState } from "react";
-import { toast } from "sonner";
 import { Link } from "react-router";
 import { useLang } from "@/lib/i18n";
 
@@ -38,51 +23,8 @@ const fadeUp = {
 
 export default function Projects() {
   const { t } = useLang();
-  const { isAuthenticated } = useAuth();
 
   const projects = useQuery(api.projects.list);
-  const createProject = useMutation(api.projects.create);
-
-  const [open, setOpen] = useState(false);
-  const [title, setTitle] = useState("");
-  const [tag, setTag] = useState("");
-  const [description, setDescription] = useState("");
-  const [image, setImage] = useState("");
-  const [link, setLink] = useState("");
-  const [isSaving, setIsSaving] = useState(false);
-
-  const handleSave = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!title.trim() || !description.trim()) {
-      toast.error(t("contact.fillError"));
-      return;
-    }
-    setIsSaving(true);
-    try {
-      await createProject({
-        title,
-        tag,
-        description,
-        image: image || undefined,
-        link: link || undefined,
-      });
-      toast.success(t("projects.added"));
-      setOpen(false);
-      setTitle("");
-      setTag("");
-      setDescription("");
-      setImage("");
-      setLink("");
-    } catch (error) {
-      console.error("Failed to add project:", error);
-      toast.error(error instanceof Error ? error.message : t("projects.save"));
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
-  const inputClass =
-    "h-11 rounded-xl border-white/10 bg-white/[0.04] text-white placeholder:text-zinc-500 focus-visible:border-orange-500/60 focus-visible:ring-orange-500/20";
 
   return (
     <div className="min-h-screen bg-black text-foreground antialiased">
@@ -112,21 +54,6 @@ export default function Projects() {
                 {t("projects.subtitle")}
               </p>
             </div>
-
-            {isAuthenticated ? (
-              <Button
-                type="button"
-                onClick={() => setOpen(true)}
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-white text-sm font-semibold text-black shadow-lg shadow-white/10 transition-all hover:-translate-y-0.5"
-              >
-                <Plus className="size-4" />
-                {t("projects.add")}
-              </Button>
-            ) : (
-              <span className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs text-zinc-500">
-                {t("projects.signInToAdd")}
-              </span>
-            )}
           </motion.div>
 
           {/* Grid */}
@@ -226,76 +153,6 @@ export default function Projects() {
       </section>
 
       <Footer />
-
-      {/* Add project dialog */}
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-lg border-white/10 bg-zinc-950 text-white">
-          <DialogHeader>
-            <DialogTitle>{t("projects.dialogTitle")}</DialogTitle>
-            <DialogDescription className="text-zinc-400">
-              {t("projects.subtitle")}
-            </DialogDescription>
-          </DialogHeader>
-          <form onSubmit={handleSave} className="flex flex-col gap-4">
-            <Input
-              placeholder={t("projects.fieldTitle")}
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className={inputClass}
-            />
-            <Input
-              placeholder={t("projects.fieldTag")}
-              value={tag}
-              onChange={(e) => setTag(e.target.value)}
-              className={inputClass}
-            />
-            <Textarea
-              placeholder={t("projects.fieldDesc")}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              className="min-h-24 rounded-xl border-white/10 bg-white/[0.04] text-white placeholder:text-zinc-500"
-            />
-            <Input
-              placeholder={t("projects.fieldImage")}
-              value={image}
-              onChange={(e) => setImage(e.target.value)}
-              className={inputClass}
-              dir="ltr"
-            />
-            <Input
-              placeholder={t("projects.fieldLink")}
-              value={link}
-              onChange={(e) => setLink(e.target.value)}
-              className={inputClass}
-              dir="ltr"
-            />
-            <DialogFooter className="gap-2">
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() => setOpen(false)}
-                className="text-zinc-300 hover:bg-white/10 hover:text-white"
-              >
-                {t("projects.cancel")}
-              </Button>
-              <Button
-                type="submit"
-                disabled={isSaving}
-                className="rounded-full bg-white text-black hover:bg-white/90"
-              >
-                {isSaving ? (
-                  <Loader2 className="size-4 animate-spin" />
-                ) : (
-                  <>
-                    <ArrowUpRight className="size-4" />
-                    {t("projects.save")}
-                  </>
-                )}
-              </Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { mutation, query } from "./_generated/server";
+import { query } from "./_generated/server";
 import { v } from "convex/values";
 import { Id } from "./_generated/dataModel";
 
@@ -36,30 +36,13 @@ export const getBySlug = query({
   },
 });
 
-/** Add a new project (signed-in users). */
-export const create = mutation({
-  args: {
-    title: v.string(),
-    tag: v.string(),
-    description: v.string(),
-    image: v.optional(v.string()),
-    link: v.optional(v.string()),
-  },
-  handler: async (ctx, args) => {
-    const title = args.title.trim();
-    const description = args.description.trim();
-    if (!title || !description) {
-      throw new Error("Title and description are required.");
-    }
-    const count = await ctx.db.query("projects").collect();
-    return await ctx.db.insert("projects", {
-      title,
-      tag: args.tag.trim() || "General",
-      description,
-      image: args.image?.trim() || undefined,
-      link: args.link?.trim() || undefined,
-      featured: false,
-      sortOrder: count.length,
-    });
-  },
-});
+/*
+ * Projects are created and edited from the admin panel only — see
+ * adminProjects.ts, whose mutations all check for an admin session first.
+ *
+ * This file used to also export a public `create` mutation (backing an "Add
+ * project" dialog on /projects) and a `seedIfEmpty` mutation that filled the
+ * table with demo entries. Convex mutations are callable by anyone who knows
+ * the name, so `create` let any visitor write to the projects table; both are
+ * gone now that the site's content is entered through the admin panel.
+ */

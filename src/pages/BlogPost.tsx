@@ -3,6 +3,7 @@ import Footer from "@/components/landing/Footer";
 import Navbar from "@/components/landing/Navbar";
 import Newsletter from "@/components/landing/Newsletter";
 import { Button } from "@/components/ui/button";
+import { useSeo } from "@/lib/seo";
 import { useQuery } from "convex/react";
 import { motion } from "framer-motion";
 import {
@@ -37,6 +38,20 @@ export default function BlogPost() {
 
   const post = useQuery(api.posts.getBySlug, { slug: slug ?? "" });
 
+  // Per-page SEO: pulls from the post's own SEO settings when present, with
+  // graceful fallbacks so every article gets useful meta + OG tags.
+  useSeo({
+    title: post
+      ? post.seoTitle || (lang === "fa" ? post.titleFa : post.title)
+      : undefined,
+    description: post
+      ? post.seoDescription || (lang === "fa" ? post.excerptFa : post.excerpt)
+      : undefined,
+    image: post ? post.ogImage || post.coverImage : undefined,
+    path: post ? `/blog/${post.slug}` : undefined,
+    type: "article",
+  });
+
   // Distinguish "still loading" from "not found" after a short grace period.
   const [slow, setSlow] = useState(false);
   useEffect(() => {
@@ -44,19 +59,10 @@ export default function BlogPost() {
     return () => window.clearTimeout(id);
   }, [slug]);
 
-  // Reset scroll + page title when navigating between articles.
+  // Reset scroll when navigating between articles.
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [slug]);
-
-  useEffect(() => {
-    if (post) {
-      document.title = `${lang === "fa" ? post.titleFa : post.title} — VIDSON.DEV`;
-    }
-    return () => {
-      document.title = "VIDSON.DEV";
-    };
-  }, [post, lang]);
 
   if ((post === undefined || post === null) && !slow) {
     return (

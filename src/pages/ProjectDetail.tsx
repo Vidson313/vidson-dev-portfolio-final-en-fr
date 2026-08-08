@@ -3,6 +3,7 @@ import Footer from "@/components/landing/Footer";
 import Navbar from "@/components/landing/Navbar";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/lib/i18n";
+import { useSeo } from "@/lib/seo";
 import { useQuery } from "convex/react";
 import { motion } from "framer-motion";
 import {
@@ -38,6 +39,19 @@ export default function ProjectDetail() {
 
   const project = useQuery(api.projects.getBySlug, { slug: slug ?? "" });
 
+  // Per-page SEO: prefers the project's own SEO settings, falls back to the
+  // title/description/cover so every detail page exposes useful metadata.
+  useSeo({
+    title: project ? project.seoTitle || project.title : undefined,
+    description: project
+      ? project.seoDescription || project.description
+      : undefined,
+    image: project ? project.ogImage || project.image : undefined,
+    path: project
+      ? `/projects/${project.slug ?? project._id}`
+      : undefined,
+  });
+
   const [slow, setSlow] = useState(false);
   useEffect(() => {
     const id = window.setTimeout(() => setSlow(true), 1500);
@@ -47,15 +61,6 @@ export default function ProjectDetail() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [slug]);
-
-  useEffect(() => {
-    if (project) {
-      document.title = `${project.title} — VIDSON.DEV`;
-    }
-    return () => {
-      document.title = "VIDSON.DEV";
-    };
-  }, [project]);
 
   if ((project === undefined || project === null) && !slow) {
     return (

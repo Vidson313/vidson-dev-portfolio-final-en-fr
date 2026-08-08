@@ -175,7 +175,9 @@ const schema = defineSchema(
 
     // Failed admin login attempts, keyed by the username that was tried.
     // admin.loginWithPassword is a public mutation, so without this counter the
-    // panel would be open to unlimited password guessing.
+    // panel would be open to unlimited password guessing. Keying on the
+    // attempted username (rather than the configured one) means a stranger
+    // spraying random usernames cannot lock the real admin out.
     adminLoginAttempts: defineTable({
       key: v.string(), // lowercased username the attempt was made against
       failures: v.number(), // consecutive failures in the current window
