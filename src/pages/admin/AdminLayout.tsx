@@ -23,7 +23,7 @@ const NAV = [
 ];
 
 function LangToggle() {
-  const { lang, setLang } = useLang();
+  const { lang, switchLang } = useLang();
   const options: Lang[] = ["en", "fa"];
   return (
     <div className="inline-flex rounded-full border border-white/15 bg-white/[0.03] p-0.5">
@@ -31,7 +31,7 @@ function LangToggle() {
         <button
           key={option}
           type="button"
-          onClick={() => setLang(option)}
+          onClick={() => switchLang(option)}
           aria-label={option === "fa" ? "فارسی" : "English"}
           className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase transition-all ${
             lang === option

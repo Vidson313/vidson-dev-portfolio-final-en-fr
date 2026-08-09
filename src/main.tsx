@@ -134,8 +134,10 @@ createRoot(document.getElementById("root")!).render(
         </ToolbarErrorBoundary>
       )}
       <ConvexAuthProvider client={convex}>
-        <LanguageProvider>
-          <BrowserRouter>
+        {/* LanguageProvider sits inside the router: switching language sends the
+            visitor back to the home page, so it needs to be able to navigate. */}
+        <BrowserRouter>
+          <LanguageProvider>
             <RouteSyncer />
             <Suspense fallback={<RouteLoading />}>
               <Routes>
@@ -182,9 +184,9 @@ createRoot(document.getElementById("root")!).render(
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
-          </BrowserRouter>
-          <Toaster />
-        </LanguageProvider>
+            <Toaster />
+          </LanguageProvider>
+        </BrowserRouter>
       </ConvexAuthProvider>
     </RootErrorBoundary>
   </StrictMode>,
