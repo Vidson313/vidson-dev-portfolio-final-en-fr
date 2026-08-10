@@ -759,23 +759,6 @@ const en = {
     next: "Next testimonial",
     viewProject: "See the project",
   },
-  github: {
-    badge: "Open source",
-    title: "Code, not claims",
-    subtitle:
-      "Live from my GitHub profile — updated whenever I push, which is most days.",
-    repos: "Public repos",
-    stars: "Stars earned",
-    followers: "Followers",
-    recentTitle: "Recently pushed",
-    contributions: "Public activity, last 13 weeks",
-    less: "Less",
-    more: "More",
-    viewProfile: "View GitHub profile",
-    unavailableTitle: "GitHub is not answering right now",
-    unavailableDesc:
-      "The public API rate-limits by IP address. The profile itself is always available.",
-  },
   contactModal: {
     title: "Start a project",
     subtitle:
@@ -1523,23 +1506,6 @@ const fa: typeof en = {
     prev: "نظر قبلی",
     next: "نظر بعدی",
     viewProject: "دیدن پروژه",
-  },
-  github: {
-    badge: "متن‌باز",
-    title: "کد، نه ادعا",
-    subtitle:
-      "مستقیم از پروفایل گیت‌هاب من — با هر بار پوش‌کردن به‌روز می‌شود، که تقریباً هر روز است.",
-    repos: "مخزن عمومی",
-    stars: "ستاره دریافتی",
-    followers: "دنبال‌کننده",
-    recentTitle: "آخرین پوش‌ها",
-    contributions: "فعالیت عمومی، ۱۳ هفته‌ی گذشته",
-    less: "کمتر",
-    more: "بیشتر",
-    viewProfile: "دیدن پروفایل گیت‌هاب",
-    unavailableTitle: "گیت‌هاب فعلاً پاسخ نمی‌دهد",
-    unavailableDesc:
-      "API عمومی گیت‌هاب برای هر IP محدودیت تعداد درخواست دارد. خود پروفایل همیشه در دسترس است.",
   },
   contactModal: {
     title: "شروع یک پروژه",

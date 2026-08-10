@@ -6,7 +6,6 @@ import Consultation from "@/components/landing/Consultation";
 import Expertise from "@/components/landing/Expertise";
 import FAQ from "@/components/landing/FAQ";
 import Footer from "@/components/landing/Footer";
-import GithubActivity from "@/components/landing/GithubActivity";
 import Hero from "@/components/landing/Hero";
 import Navbar from "@/components/landing/Navbar";
 import Newsletter from "@/components/landing/Newsletter";
@@ -54,7 +53,6 @@ export default function Landing() {
           <Skills />
           <Packages />
           <Testimonials />
-          <GithubActivity />
           <FAQ />
           <Consultation />
           <Newsletter source="landing" />
