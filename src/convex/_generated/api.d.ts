@@ -15,6 +15,7 @@ import type * as adminPosts from "../adminPosts.js";
 import type * as adminProjects from "../adminProjects.js";
 import type * as adminRequests from "../adminRequests.js";
 import type * as adminStats from "../adminStats.js";
+import type * as adminTestimonials from "../adminTestimonials.js";
 import type * as auth from "../auth.js";
 import type * as auth_emailOtp from "../auth/emailOtp.js";
 import type * as consultations from "../consultations.js";
@@ -25,6 +26,7 @@ import type * as loginLockout from "../loginLockout.js";
 import type * as posts from "../posts.js";
 import type * as projects from "../projects.js";
 import type * as subscribers from "../subscribers.js";
+import type * as testimonials from "../testimonials.js";
 import type * as users from "../users.js";
 
 import type {
@@ -41,6 +43,7 @@ declare const fullApi: ApiFromModules<{
   adminProjects: typeof adminProjects;
   adminRequests: typeof adminRequests;
   adminStats: typeof adminStats;
+  adminTestimonials: typeof adminTestimonials;
   auth: typeof auth;
   "auth/emailOtp": typeof auth_emailOtp;
   consultations: typeof consultations;
@@ -51,6 +54,7 @@ declare const fullApi: ApiFromModules<{
   posts: typeof posts;
   projects: typeof projects;
   subscribers: typeof subscribers;
+  testimonials: typeof testimonials;
   users: typeof users;
 }>;
 

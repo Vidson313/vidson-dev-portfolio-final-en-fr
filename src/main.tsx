@@ -29,6 +29,10 @@ const AdminProjects = lazy(() => import("./pages/admin/AdminProjects"));
 const AdminProjectEditor = lazy(
   () => import("./pages/admin/AdminProjectEditor"),
 );
+const AdminTestimonials = lazy(() => import("./pages/admin/AdminTestimonials"));
+const AdminTestimonialEditor = lazy(
+  () => import("./pages/admin/AdminTestimonialEditor"),
+);
 const AdminRequests = lazy(() => import("./pages/admin/AdminRequests"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
@@ -178,6 +182,18 @@ createRoot(document.getElementById("root")!).render(
                   <Route
                     path="projects/:id/edit"
                     element={<AdminProjectEditor />}
+                  />
+                  <Route
+                    path="testimonials"
+                    element={<AdminTestimonials />}
+                  />
+                  <Route
+                    path="testimonials/new"
+                    element={<AdminTestimonialEditor />}
+                  />
+                  <Route
+                    path="testimonials/:id/edit"
+                    element={<AdminTestimonialEditor />}
                   />
                   <Route path="requests" element={<AdminRequests />} />
                 </Route>

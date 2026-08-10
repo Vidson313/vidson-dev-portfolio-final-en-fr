@@ -7,14 +7,15 @@ import { useQuery } from "convex/react";
 import { Menu, Shield, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
+import { useContactModal } from "@/components/landing/ContactModal";
 
 const NAV_LINKS = [
-  { label: "nav.about", href: "/about" },
+  { label: "nav.about", href: "#about" },
   { label: "nav.services", href: "#services" },
   { label: "nav.portfolio", href: "/projects" },
+  { label: "nav.skills", href: "#skills" },
   { label: "nav.blog", href: "/blog" },
   { label: "nav.packages", href: "#packages" },
-  { label: "nav.contact", href: "#contact" },
 ];
 
 export function Brand({ className = "" }: { className?: string }) {
@@ -67,6 +68,7 @@ export default function Navbar() {
   })?.isAdmin;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const contactModal = useContactModal();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -86,6 +88,13 @@ export default function Navbar() {
     } else {
       navigate(`/#${href.slice(1)}`);
     }
+  };
+
+  /** On the landing page this pops the modal; elsewhere it navigates there. */
+  const handleContact = () => {
+    setOpen(false);
+    if (contactModal) contactModal.open();
+    else navigate("/#contact");
   };
 
   return (
@@ -134,7 +143,7 @@ export default function Navbar() {
           )}
           <Button
             type="button"
-            onClick={() => handleNav("#contact")}
+            onClick={handleContact}
             className="rounded-full border border-white/25 bg-black text-white shadow-sm transition-all hover:bg-white hover:text-black hover:border-white"
           >
             {t("nav.contactMe")}
@@ -184,7 +193,7 @@ export default function Navbar() {
             )}
             <Button
               type="button"
-              onClick={() => handleNav("#contact")}
+              onClick={handleContact}
               className="mt-2 rounded-full border border-white/25 bg-black text-white hover:bg-white hover:text-black"
             >
               {t("nav.contactMe")}

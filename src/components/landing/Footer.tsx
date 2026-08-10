@@ -4,7 +4,7 @@ import { useLang } from "@/lib/i18n";
 import { Brand } from "./Navbar";
 
 const SOCIALS = [
-  { icon: Github, label: "GitHub", href: "https://github.com" },
+  { icon: Github, label: "GitHub", href: "https://github.com/Vidson313" },
   { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com" },
   { icon: Send, label: "Twitter / X", href: "https://x.com" },
   { icon: Instagram, label: "Instagram", href: "https://instagram.com" },
@@ -49,7 +49,14 @@ export default function Footer() {
     {
       title: t("footer.quickTitle"),
       links: dict.footer.quickLinks,
-      targets: ["/", "/projects", "/blog", "#packages", "#contact"],
+      targets: [
+        "/",
+        "#about",
+        "/projects",
+        "#testimonials",
+        "#packages",
+        "#contact",
+      ],
     },
   ];
 

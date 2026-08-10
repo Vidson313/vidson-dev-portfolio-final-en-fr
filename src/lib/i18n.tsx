@@ -20,6 +20,7 @@ const en = {
     about: "About",
     services: "Services",
     portfolio: "Portfolio",
+    skills: "Skills",
     blog: "Blog",
     packages: "Packages",
     contact: "Contact",
@@ -218,7 +219,14 @@ const en = {
       "Plugin Development",
     ],
     quickTitle: "Quick Links",
-    quickLinks: ["Home", "Portfolio", "Blog", "Packages", "Contact"],
+    quickLinks: [
+      "Home",
+      "About me",
+      "Portfolio",
+      "Testimonials",
+      "Packages",
+      "Contact",
+    ],
     contactTitle: "Contact",
     contactEmail: "Email",
     contactWhatsapp: "WhatsApp",
@@ -390,6 +398,7 @@ const en = {
       overview: "Overview",
       posts: "Posts",
       projects: "Projects",
+      testimonials: "Testimonials",
       requests: "Requests",
     },
     common: {
@@ -537,6 +546,31 @@ const en = {
         optional: "optional",
       },
     },
+    testimonials: {
+      title: "Testimonial Management",
+      subtitle: "Client words shown on the landing page.",
+      newTestimonial: "New testimonial",
+      editTestimonial: "Edit testimonial",
+      noTestimonials: "No testimonials yet — add your first one.",
+      orderHint: "Use the arrows to reorder how testimonials appear on the site.",
+      saved: "Testimonial saved.",
+      created: "Testimonial created.",
+      sections: {
+        quote: "Quote",
+        meta: "Source",
+        settings: "Settings",
+      },
+      fields: {
+        name: "Client name",
+        role: "Role / company",
+        avatar: "Avatar URL",
+        quote: "Quote",
+        rating: "Rating (1–5)",
+        projectUrl: "Related project URL",
+        status: "Status",
+        sortOrder: "Sort order",
+      },
+    },
     requests: {
       title: "Requests & Submissions",
       subtitle: "Every request from your site, in one place.",
@@ -587,6 +621,168 @@ const en = {
   langSwitch: {
     loading: "Loading the site in English",
   },
+  about2: {
+    badge: "Who you're working with",
+    title: "One developer, the whole stack",
+    lead: "I'm Amin — a full-stack developer and AI engineer. I design the interface, build the backend, and ship it. No handoffs, no telephone game, no \"that's the other team's part\".",
+    body: "My M.Sc. research was in Emotion AI — teaching models to read sentiment from text. That habit of measuring instead of guessing is what I bring to product work: decisions you can defend, not opinions you have to trust.",
+    statYears: "Years shipping",
+    statYearsValue: "6+",
+    statProjects: "Projects delivered",
+    statProjectsValue: "40+",
+    statStack: "End-to-end ownership",
+    statStackValue: "100%",
+    available: "Available for new projects",
+    fullStory: "Read the full story",
+    imageAlt: "Portrait of Amin",
+  },
+  benefits: {
+    badge: "Why work with me",
+    title: "What changes when you hire one person who owns it all",
+    subtitle:
+      "Most of the pain in a software project comes from the seams between people. Here's what disappears.",
+    painLabel: "The usual",
+    gainLabel: "With me",
+    items: [
+      {
+        pain: "Designer, frontend and backend blame each other for the delay",
+        gain: "One person owns the whole chain — there is nobody to hand the blame to",
+      },
+      {
+        pain: "You get a beautiful mockup that turns out to be unbuildable",
+        gain: "Every screen is designed by the person who has to build it",
+      },
+      {
+        pain: "Weeks of silence, then a demo that missed the point",
+        gain: "You see working software every week, not status reports",
+      },
+      {
+        pain: "\"Done\" means it works on the developer's machine",
+        gain: "Done means deployed, monitored, and handed over with docs",
+      },
+      {
+        pain: "After launch the developer disappears",
+        gain: "Support window after every delivery, and I answer my own email",
+      },
+    ],
+  },
+  process: {
+    badge: "How we work together",
+    title: "Three steps, no surprises",
+    subtitle:
+      "Every project runs the same way. You always know what happens next and what you get at the end of it.",
+    stepLabel: "Step",
+    deliverableLabel: "You get",
+    steps: [
+      {
+        title: "Talk it through",
+        desc: "A free call where I ask uncomfortable questions: who is this for, what breaks if it doesn't exist, what does success look like in numbers. Most ideas get sharper here, some get smaller, a few get scrapped — all of that is cheaper now than later.",
+        deliverable: "A written scope, a fixed price, and a delivery date",
+      },
+      {
+        title: "Build in the open",
+        desc: "I work in weekly slices against a live staging URL you can open any time. You are never waiting on a big reveal, and course corrections cost hours instead of weeks.",
+        deliverable: "Working software every week, on a link you can share",
+      },
+      {
+        title: "Ship and hand over",
+        desc: "Deployment, domain, analytics, and a walkthrough of how to run it yourself. The code and the accounts are yours — I am not a dependency you have to keep paying to escape.",
+        deliverable: "A live product, full source, and a support window",
+      },
+    ],
+  },
+  skills: {
+    badge: "Technical skills",
+    title: "The tools I actually reach for",
+    subtitle:
+      "No 95% progress bars. Just an honest map of where I'm fastest and where I'd bring help.",
+    levelCore: "Core",
+    levelStrong: "Strong",
+    levelWorking: "Working knowledge",
+    categories: [
+      {
+        key: "frontend",
+        label: "Frontend",
+        items: [
+          { name: "React", level: "core" },
+          { name: "TypeScript", level: "core" },
+          { name: "Tailwind CSS", level: "core" },
+          { name: "Next.js", level: "strong" },
+          { name: "Framer Motion", level: "strong" },
+          { name: "Accessibility (WCAG)", level: "working" },
+        ],
+      },
+      {
+        key: "backend",
+        label: "Backend",
+        items: [
+          { name: "Node.js", level: "core" },
+          { name: "Convex", level: "core" },
+          { name: "REST & API design", level: "core" },
+          { name: "PostgreSQL / SQL", level: "strong" },
+          { name: "Auth & sessions", level: "strong" },
+          { name: "Go", level: "working" },
+        ],
+      },
+      {
+        key: "ai",
+        label: "AI & Data",
+        items: [
+          { name: "Python", level: "core" },
+          { name: "NLP & sentiment analysis", level: "core" },
+          { name: "LLM integration", level: "strong" },
+          { name: "PyTorch", level: "strong" },
+          { name: "Vector search", level: "strong" },
+          { name: "MLOps", level: "working" },
+        ],
+      },
+      {
+        key: "tools",
+        label: "Tools & Delivery",
+        items: [
+          { name: "Git & code review", level: "core" },
+          { name: "Vercel", level: "core" },
+          { name: "Figma", level: "strong" },
+          { name: "Docker", level: "strong" },
+          { name: "CI/CD pipelines", level: "strong" },
+          { name: "Kubernetes", level: "working" },
+        ],
+      },
+    ],
+  },
+  testimonials: {
+    badge: "Client words",
+    title: "What people say after the invoice is paid",
+    subtitle:
+      "The part of the job that doesn't show up in a portfolio screenshot.",
+    prev: "Previous testimonial",
+    next: "Next testimonial",
+    viewProject: "See the project",
+  },
+  github: {
+    badge: "Open source",
+    title: "Code, not claims",
+    subtitle:
+      "Live from my GitHub profile — updated whenever I push, which is most days.",
+    repos: "Public repos",
+    stars: "Stars earned",
+    followers: "Followers",
+    recentTitle: "Recently pushed",
+    contributions: "Public activity, last 13 weeks",
+    less: "Less",
+    more: "More",
+    viewProfile: "View GitHub profile",
+    unavailableTitle: "GitHub is not answering right now",
+    unavailableDesc:
+      "The public API rate-limits by IP address. The profile itself is always available.",
+  },
+  contactModal: {
+    title: "Start a project",
+    subtitle:
+      "Tell me what you're building. I reply to every message within one working day.",
+    close: "Close",
+    orBook: "Prefer to talk? Book a free call",
+  },
 };
 
 const fa: typeof en = {
@@ -594,6 +790,7 @@ const fa: typeof en = {
     about: "درباره من",
     services: "خدمات",
     portfolio: "نمونه‌کارها",
+    skills: "مهارت‌ها",
     blog: "وبلاگ",
     packages: "پکیج‌ها",
     contact: "تماس",
@@ -787,7 +984,14 @@ const fa: typeof en = {
     expertiseTitle: "تخصص‌ها",
     expertiseLinks: ["هویت برند", "اپ دسکتاپ", "توسعه API", "توسعه پلاگین"],
     quickTitle: "دسترسی سریع",
-    quickLinks: ["خانه", "نمونه‌کارها", "وبلاگ", "پکیج‌ها", "تماس"],
+    quickLinks: [
+      "خانه",
+      "درباره من",
+      "نمونه‌کارها",
+      "نظرات مشتریان",
+      "پکیج‌ها",
+      "تماس",
+    ],
     contactTitle: "تماس",
     contactEmail: "ایمیل",
     contactWhatsapp: "واتساپ",
@@ -960,6 +1164,7 @@ const fa: typeof en = {
       overview: "نمای کلی",
       posts: "پست‌ها",
       projects: "پروژه‌ها",
+      testimonials: "نظرات",
       requests: "درخواست‌ها",
     },
     common: {
@@ -1107,6 +1312,31 @@ const fa: typeof en = {
         optional: "اختیاری",
       },
     },
+    testimonials: {
+      title: "مدیریت نظرات",
+      subtitle: "نظرات مشتریان که در صفحه اصلی نمایش داده می‌شود.",
+      newTestimonial: "نظر جدید",
+      editTestimonial: "ویرایش نظر",
+      noTestimonials: "هنوز نظری ثبت نشده — اولین مورد را اضافه کنید.",
+      orderHint: "با فلش‌ها ترتیب نمایش نظرات را در سایت تغییر دهید.",
+      saved: "نظر ذخیره شد.",
+      created: "نظر ثبت شد.",
+      sections: {
+        quote: "متن نظر",
+        meta: "مشخصات",
+        settings: "تنظیمات",
+      },
+      fields: {
+        name: "نام مشتری",
+        role: "سمت / شرکت",
+        avatar: "آدرس تصویر",
+        quote: "متن نظر",
+        rating: "امتیاز (۱ تا ۵)",
+        projectUrl: "لینک پروژه مرتبط",
+        status: "وضعیت",
+        sortOrder: "ترتیب نمایش",
+      },
+    },
     requests: {
       title: "درخواست‌ها و فرم‌ها",
       subtitle: "همه درخواست‌های سایت در یک مکان.",
@@ -1156,6 +1386,167 @@ const fa: typeof en = {
   },
   langSwitch: {
     loading: "در حال بارگذاری سایت به فارسی",
+  },
+  about2: {
+    badge: "با چه کسی کار می‌کنید",
+    title: "یک توسعه‌دهنده، تمام مسیر",
+    lead: "من امین هستم — توسعه‌دهنده فول‌استک و مهندس هوش مصنوعی. رابط کاربری را طراحی می‌کنم، بک‌اند را می‌سازم و محصول را منتشر می‌کنم. بدون تحویل‌دادن کار به تیم بعدی و بدون «این قسمتش کار ما نیست».",
+    body: "پایان‌نامه‌ی کارشناسی ارشدم درباره‌ی هوش مصنوعی احساسات بود — آموزش مدل برای تشخیص احساس از متن. همان عادتِ اندازه‌گیری به‌جای حدس‌زدن را به کار محصول می‌آورم: تصمیم‌هایی که می‌شود از آن‌ها دفاع کرد، نه سلیقه‌ای که باید به آن اعتماد کنید.",
+    statYears: "سال تجربه",
+    statYearsValue: "‎+۶",
+    statProjects: "پروژه تحویل‌شده",
+    statProjectsValue: "‎+۴۰",
+    statStack: "مسئولیت کامل پروژه",
+    statStackValue: "٪۱۰۰",
+    available: "آماده‌ی پروژه‌ی جدید",
+    fullStory: "داستان کامل را بخوانید",
+    imageAlt: "تصویر امین",
+  },
+  benefits: {
+    badge: "چرا با من کار کنید",
+    title: "وقتی یک نفر مسئول کل پروژه باشد، چه چیزی تغییر می‌کند",
+    subtitle:
+      "بیشتر دردسر پروژه‌های نرم‌افزاری از درزِ بین آدم‌ها می‌آید. این‌ها چیزهایی است که حذف می‌شود.",
+    painLabel: "حالت رایج",
+    gainLabel: "با من",
+    items: [
+      {
+        pain: "طراح، فرانت‌اند و بک‌اند تأخیر را گردن هم می‌اندازند",
+        gain: "یک نفر مسئول کل زنجیره است — کسی نیست که تقصیر را گردنش بیندازد",
+      },
+      {
+        pain: "یک طرح زیبا تحویل می‌گیرید که معلوم می‌شود قابل ساخت نیست",
+        gain: "هر صفحه را همان کسی طراحی می‌کند که باید بسازدش",
+      },
+      {
+        pain: "هفته‌ها سکوت، بعد یک دموی بی‌ربط به خواسته‌ی شما",
+        gain: "هر هفته نرم‌افزارِ کارکننده می‌بینید، نه گزارش وضعیت",
+      },
+      {
+        pain: "«تمام شد» یعنی روی سیستم برنامه‌نویس کار می‌کند",
+        gain: "تمام‌شدن یعنی منتشرشده، تحت نظارت، و تحویل‌شده با مستندات",
+      },
+      {
+        pain: "بعد از انتشار، برنامه‌نویس ناپدید می‌شود",
+        gain: "بعد از هر تحویل دوره‌ی پشتیبانی دارید و خودم جواب ایمیل‌ها را می‌دهم",
+      },
+    ],
+  },
+  process: {
+    badge: "روش همکاری",
+    title: "سه مرحله، بدون غافلگیری",
+    subtitle:
+      "همه‌ی پروژه‌ها یک مسیر را طی می‌کنند. همیشه می‌دانید مرحله‌ی بعد چیست و آخرش چه چیزی تحویل می‌گیرید.",
+    stepLabel: "مرحله",
+    deliverableLabel: "تحویل می‌گیرید",
+    steps: [
+      {
+        title: "گفت‌وگوی اولیه",
+        desc: "یک تماس رایگان که در آن سؤال‌های سختی می‌پرسم: این محصول برای کیست، اگر ساخته نشود چه چیزی از دست می‌رود، و موفقیت با چه عددی سنجیده می‌شود. بیشتر ایده‌ها اینجا دقیق‌تر می‌شوند، بعضی کوچک‌تر و چندتایی کنار گذاشته می‌شوند — و همه‌ی این‌ها الان ارزان‌تر از بعد است.",
+        deliverable: "شرح مکتوب کار، قیمت قطعی و تاریخ تحویل",
+      },
+      {
+        title: "ساخت شفاف",
+        desc: "کار را هفته‌به‌هفته روی یک آدرس آزمایشیِ زنده جلو می‌برم که هر وقت خواستید می‌توانید بازش کنید. هیچ‌وقت منتظر یک رونمایی بزرگ نمی‌مانید و اصلاح مسیر به‌جای هفته‌ها، چند ساعت هزینه دارد.",
+        deliverable: "هر هفته نسخه‌ی کارکننده، روی لینکی که می‌توانید به اشتراک بگذارید",
+      },
+      {
+        title: "انتشار و تحویل",
+        desc: "انتشار، دامنه، ابزار تحلیل و یک جلسه‌ی آموزش برای اینکه خودتان بتوانید اداره‌اش کنید. کد و حساب‌ها مال شماست — من وابستگی‌ای نیستم که برای رهاشدن از آن باید مدام هزینه بدهید.",
+        deliverable: "محصول منتشرشده، کد کامل و دوره‌ی پشتیبانی",
+      },
+    ],
+  },
+  skills: {
+    badge: "مهارت‌های فنی",
+    title: "ابزارهایی که واقعاً با آن‌ها کار می‌کنم",
+    subtitle:
+      "بدون نوار پیشرفتِ ۹۵ درصدی. فقط یک نقشه‌ی صادقانه از جایی که سریع‌ترم و جایی که کمک می‌گیرم.",
+    levelCore: "تخصص اصلی",
+    levelStrong: "حرفه‌ای",
+    levelWorking: "در حد کار",
+    categories: [
+      {
+        key: "frontend",
+        label: "فرانت‌اند",
+        items: [
+          { name: "React", level: "core" },
+          { name: "TypeScript", level: "core" },
+          { name: "Tailwind CSS", level: "core" },
+          { name: "Next.js", level: "strong" },
+          { name: "Framer Motion", level: "strong" },
+          { name: "دسترس‌پذیری (WCAG)", level: "working" },
+        ],
+      },
+      {
+        key: "backend",
+        label: "بک‌اند",
+        items: [
+          { name: "Node.js", level: "core" },
+          { name: "Convex", level: "core" },
+          { name: "طراحی REST و API", level: "core" },
+          { name: "PostgreSQL / SQL", level: "strong" },
+          { name: "احراز هویت و نشست", level: "strong" },
+          { name: "Go", level: "working" },
+        ],
+      },
+      {
+        key: "ai",
+        label: "هوش مصنوعی و داده",
+        items: [
+          { name: "Python", level: "core" },
+          { name: "پردازش زبان و تحلیل احساسات", level: "core" },
+          { name: "یکپارچه‌سازی LLM", level: "strong" },
+          { name: "PyTorch", level: "strong" },
+          { name: "جست‌وجوی برداری", level: "strong" },
+          { name: "MLOps", level: "working" },
+        ],
+      },
+      {
+        key: "tools",
+        label: "ابزار و تحویل",
+        items: [
+          { name: "Git و بازبینی کد", level: "core" },
+          { name: "Vercel", level: "core" },
+          { name: "Figma", level: "strong" },
+          { name: "Docker", level: "strong" },
+          { name: "خط لوله CI/CD", level: "strong" },
+          { name: "Kubernetes", level: "working" },
+        ],
+      },
+    ],
+  },
+  testimonials: {
+    badge: "حرف مشتری‌ها",
+    title: "چیزی که بعد از تسویه‌حساب می‌گویند",
+    subtitle: "آن بخشی از کار که در تصویر نمونه‌کار دیده نمی‌شود.",
+    prev: "نظر قبلی",
+    next: "نظر بعدی",
+    viewProject: "دیدن پروژه",
+  },
+  github: {
+    badge: "متن‌باز",
+    title: "کد، نه ادعا",
+    subtitle:
+      "مستقیم از پروفایل گیت‌هاب من — با هر بار پوش‌کردن به‌روز می‌شود، که تقریباً هر روز است.",
+    repos: "مخزن عمومی",
+    stars: "ستاره دریافتی",
+    followers: "دنبال‌کننده",
+    recentTitle: "آخرین پوش‌ها",
+    contributions: "فعالیت عمومی، ۱۳ هفته‌ی گذشته",
+    less: "کمتر",
+    more: "بیشتر",
+    viewProfile: "دیدن پروفایل گیت‌هاب",
+    unavailableTitle: "گیت‌هاب فعلاً پاسخ نمی‌دهد",
+    unavailableDesc:
+      "API عمومی گیت‌هاب برای هر IP محدودیت تعداد درخواست دارد. خود پروفایل همیشه در دسترس است.",
+  },
+  contactModal: {
+    title: "شروع یک پروژه",
+    subtitle:
+      "بگویید چه چیزی می‌سازید. به همه‌ی پیام‌ها ظرف یک روز کاری پاسخ می‌دهم.",
+    close: "بستن",
+    orBook: "ترجیح می‌دهید صحبت کنیم؟ یک تماس رایگان رزرو کنید",
   },
 };
 

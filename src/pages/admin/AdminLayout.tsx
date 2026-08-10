@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Quote,
   X,
 } from "lucide-react";
 import { useState } from "react";
@@ -19,6 +20,7 @@ const NAV = [
   { to: "/admin", label: "admin.nav.overview", icon: LayoutDashboard, end: true },
   { to: "/admin/posts", label: "admin.nav.posts", icon: FileText, end: false },
   { to: "/admin/projects", label: "admin.nav.projects", icon: FolderKanban, end: false },
+  { to: "/admin/testimonials", label: "admin.nav.testimonials", icon: Quote, end: false },
   { to: "/admin/requests", label: "admin.nav.requests", icon: Inbox, end: false },
 ];
 

@@ -185,6 +185,19 @@ const schema = defineSchema(
       lockedUntil: v.optional(v.number()), // epoch ms; set once failures hit the cap
     }).index("by_key", ["key"]),
 
+    // Client testimonials shown on the landing page. Managed from /admin.
+    testimonials: defineTable({
+      name: v.string(), // client name
+      role: v.optional(v.string()), // job title / company
+      avatar: v.optional(v.string()), // photo URL or /assets/ path
+      quote: v.string(), // the testimonial text
+      rating: v.optional(v.number()), // 1..5 stars
+      projectUrl: v.optional(v.string()), // optional link to the related work
+      status: v.optional(v.union(v.literal("draft"), v.literal("published"))),
+      sortOrder: v.optional(v.number()), // display order on the site
+      updatedAt: v.optional(v.number()), // epoch ms of last edit
+    }).index("by_status", ["status"]),
+
     // tableName: defineTable({
     //   ...
     //   // table fields
