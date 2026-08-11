@@ -1,5 +1,6 @@
 import { action, internalQuery, mutation } from "./_generated/server";
 import { api, internal } from "./_generated/api";
+import { enforceRateLimit } from "./rateLimit";
 import { v } from "convex/values";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -22,7 +23,8 @@ export const list = internalQuery({
 /**
  * Subscribe an email to the blog newsletter. Idempotent — subscribing an
  * existing address returns `{ status: "already" }` instead of a duplicate.
- * A hidden `honeypot` field silently swallows bots (they get a fake success).
+ * A hidden `honeypot` field silently swallows bots (they get a fake success),
+ * and each client IP is capped at a handful of signups per hour.
  * A welcome email is scheduled via the sendWelcome action (a no-op until a
  * RESEND_API_KEY is configured in the Convex environment).
  */
@@ -37,6 +39,7 @@ export const subscribe = mutation({
       // Bot trap — pretend success, store nothing.
       return { status: "already" as const };
     }
+    await enforceRateLimit(ctx, "subscribers:subscribe");
     const normalized = email.trim().toLowerCase();
     if (!EMAIL_RE.test(normalized) || normalized.length > MAX_EMAIL_LEN) {
       throw new Error("invalid_email");

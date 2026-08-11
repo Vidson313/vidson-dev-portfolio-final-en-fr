@@ -85,8 +85,11 @@ export const backfillSlugs = mutation({
 
 const projectFields = {
   title: v.optional(v.string()),
+  titleFa: v.optional(v.string()),
   tag: v.optional(v.string()),
+  tagFa: v.optional(v.string()),
   description: v.optional(v.string()),
+  descriptionFa: v.optional(v.string()),
   image: v.optional(v.string()),
   link: v.optional(v.string()),
   featured: v.optional(v.boolean()),
@@ -124,8 +127,11 @@ export const create = mutation({
 
     return await ctx.db.insert("projects", {
       title: args.title.trim(),
+      titleFa: args.titleFa?.trim() || undefined,
       tag: args.tag?.trim() || "General",
+      tagFa: args.tagFa?.trim() || undefined,
       description: args.description?.trim() ?? "",
+      descriptionFa: args.descriptionFa?.trim() || undefined,
       image: args.image?.trim() || undefined,
       link: args.link?.trim() || undefined,
       featured: args.featured ?? false,
@@ -188,6 +194,9 @@ export const update = mutation({
       }
     };
     copyOptional("image");
+    copyOptional("titleFa");
+    copyOptional("tagFa");
+    copyOptional("descriptionFa");
     copyOptional("link");
     copyOptional("slug", false);
     copyOptional("status", false);

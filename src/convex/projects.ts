@@ -1,19 +1,39 @@
 import { query } from "./_generated/server";
 import { v } from "convex/values";
-import { Id } from "./_generated/dataModel";
 
-/** List published projects in display order (sortOrder, then newest first). */
+/** Ceiling on one page of public projects. */
+const DEFAULT_LIMIT = 60;
+const MAX_LIMIT = 120;
+
+/**
+ * List published projects in display order (sortOrder, then newest first).
+ *
+ * Reads through `by_status_sortOrder` so drafts never enter the read set, and
+ * caps the page so the cost stays flat as the table grows. Rows written before
+ * the status field existed have `status: undefined`, so they are read back
+ * explicitly alongside the published ones.
+ */
 export const list = query({
-  args: {},
-  handler: async (ctx) => {
-    const all = await ctx.db.query("projects").collect();
-    return all
-      .filter((p) => p.status !== "draft")
+  args: { limit: v.optional(v.number()) },
+  handler: async (ctx, { limit }) => {
+    const take = Math.min(Math.max(limit ?? DEFAULT_LIMIT, 1), MAX_LIMIT);
+    const [published, legacy] = await Promise.all([
+      ctx.db
+        .query("projects")
+        .withIndex("by_status_sortOrder", (q) => q.eq("status", "published"))
+        .take(take),
+      ctx.db
+        .query("projects")
+        .withIndex("by_status_sortOrder", (q) => q.eq("status", undefined))
+        .take(take),
+    ]);
+    return [...published, ...legacy]
       .sort(
         (a, b) =>
           (a.sortOrder ?? 0) - (b.sortOrder ?? 0) ||
           b._creationTime - a._creationTime,
-      );
+      )
+      .slice(0, take);
   },
 });
 
@@ -28,8 +48,11 @@ export const getBySlug = query({
       .query("projects")
       .withIndex("by_slug", (q) => q.eq("slug", slug))
       .first();
-    if (!project && slug.length >= 12) {
-      project = (await ctx.db.get(slug as Id<"projects">)) ?? null;
+    if (!project) {
+      // `db.get` throws on anything that isn't a real id, which would turn an
+      // unknown slug into a crashed query instead of a "not found" page.
+      const id = ctx.db.normalizeId("projects", slug);
+      project = id ? await ctx.db.get(id) : null;
     }
     if (!project || project.status === "draft") return null;
     return project;

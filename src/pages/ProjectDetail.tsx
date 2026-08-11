@@ -34,18 +34,22 @@ const fadeUp = {
 
 export default function ProjectDetail() {
   const { slug } = useParams();
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const navigate = useNavigate();
 
   const project = useQuery(api.projects.getBySlug, { slug: slug ?? "" });
+  // Farsi fields are optional on `projects`, so each one falls back to English.
+  const fa = lang === "fa";
+  const title = project ? (fa && project.titleFa) || project.title : "";
+  const description = project
+    ? (fa && project.descriptionFa) || project.description
+    : "";
 
   // Per-page SEO: prefers the project's own SEO settings, falls back to the
   // title/description/cover so every detail page exposes useful metadata.
   useSeo({
-    title: project ? project.seoTitle || project.title : undefined,
-    description: project
-      ? project.seoDescription || project.description
-      : undefined,
+    title: project ? project.seoTitle || title : undefined,
+    description: project ? project.seoDescription || description : undefined,
     image: project ? project.ogImage || project.image : undefined,
     path: project
       ? `/projects/${project.slug ?? project._id}`
@@ -84,10 +88,10 @@ export default function ProjectDetail() {
           <div className="relative mx-auto flex max-w-xl flex-col items-center px-4 text-center">
             <FolderOpen className="size-12 text-zinc-600" />
             <h1 className="mt-6 text-3xl font-bold text-white">
-              {t("blog.notFound")}
+              {t("projects.notFound")}
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-              {t("blog.notFoundDesc")}
+              {t("projects.notFoundDesc")}
             </p>
             <Button
               type="button"
@@ -140,7 +144,7 @@ export default function ProjectDetail() {
           >
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-orange-500/15 px-3 py-1 font-mono text-[11px] text-orange-300">
-                {project.tag}
+                {(fa && project.tagFa) || project.tag}
               </span>
               {project.featured && (
                 <span className="rounded-full bg-orange-500 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-black">
@@ -149,10 +153,10 @@ export default function ProjectDetail() {
               )}
             </div>
             <h1 className="mt-5 text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-5xl">
-              {project.title}
+              {title}
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400">
-              {project.description}
+              {description}
             </p>
             {(project.link || project.repoUrl) && (
               <div className="mt-6 flex flex-wrap gap-3">
@@ -193,7 +197,7 @@ export default function ProjectDetail() {
             >
               <img
                 src={project.image}
-                alt={project.title}
+                alt={title}
                 className="aspect-[16/9] w-full object-cover"
               />
             </motion.div>
@@ -324,7 +328,7 @@ export default function ProjectDetail() {
                   <img
                     key={src}
                     src={src}
-                    alt={project.title}
+                    alt={title}
                     className="aspect-[16/10] w-full rounded-2xl border border-white/10 object-cover"
                     loading="lazy"
                     onError={(e) => {

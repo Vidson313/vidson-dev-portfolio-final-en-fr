@@ -1,5 +1,7 @@
 import { Github, Instagram, Linkedin, LogIn, Mail, MessageCircle, Send } from "lucide-react";
 import { useLocation, useNavigate } from "react-router";
+import { api } from "@/convex/_generated/api";
+import { useQuery } from "convex/react";
 import { useLang } from "@/lib/i18n";
 import { Brand } from "./Navbar";
 
@@ -10,10 +12,32 @@ const SOCIALS = [
   { icon: Instagram, label: "Instagram", href: "https://instagram.com" },
 ];
 
+/**
+ * Scroll targets for `footer.quickLinks`, in the same order. The two arrays are
+ * zipped below, so an entry added to one needs an entry in the other.
+ */
+const QUICK_TARGETS = [
+  "/",
+  "#about",
+  "#benefits",
+  "/projects",
+  "#process",
+  "#packages",
+  "#testimonials",
+  "#faq",
+  "#consultation",
+  "#newsletter",
+  "#contact",
+];
+
 export default function Footer() {
   const { t, dict } = useLang();
   const navigate = useNavigate();
   const location = useLocation();
+  // The testimonials section unmounts itself when the table is empty, so its
+  // link would scroll nowhere.
+  const testimonials = useQuery(api.testimonials.list, { limit: 1 });
+  const hasTestimonials = (testimonials?.length ?? 0) > 0;
 
   const handleTarget = (target: string) => {
     if (target === "/") {
@@ -48,15 +72,12 @@ export default function Footer() {
     },
     {
       title: t("footer.quickTitle"),
-      links: dict.footer.quickLinks,
-      targets: [
-        "/",
-        "#about",
-        "/projects",
-        "#testimonials",
-        "#packages",
-        "#contact",
-      ],
+      links: dict.footer.quickLinks.filter(
+        (_, i) => hasTestimonials || QUICK_TARGETS[i] !== "#testimonials",
+      ),
+      targets: QUICK_TARGETS.filter(
+        (target) => hasTestimonials || target !== "#testimonials",
+      ),
     },
   ];
 

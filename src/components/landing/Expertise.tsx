@@ -20,8 +20,8 @@ export default function Expertise() {
   ];
 
   return (
-    <section className="relative scroll-mt-24 py-24 sm:py-28">
-      <div id="services" className="mx-auto max-w-6xl scroll-mt-24 px-4 sm:px-6 lg:px-8">
+    <section id="services" className="relative scroll-mt-24 py-24 sm:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={fadeUp}
           initial="hidden"

@@ -31,13 +31,16 @@ type ProjectStatus = "draft" | "published";
 
 const EMPTY_FORM = {
   title: "",
+  titleFa: "",
   tag: "",
+  tagFa: "",
   slug: "",
   status: "published" as ProjectStatus,
   image: "",
   gallery: "",
   technologies: "",
   description: "",
+  descriptionFa: "",
   overview: "",
   goal: "",
   challenges: "",
@@ -64,13 +67,16 @@ type Project = NonNullable<FunctionReturnType<typeof api.adminProjects.get>>;
 function toFormState(project: Project): FormState {
   return {
     title: project.title,
+    titleFa: project.titleFa ?? "",
     tag: project.tag,
+    tagFa: project.tagFa ?? "",
     slug: project.slug ?? "",
     status: project.status ?? "published",
     image: project.image ?? "",
     gallery: (project.gallery ?? []).join("\n"),
     technologies: (project.technologies ?? []).join(", "),
     description: project.description,
+    descriptionFa: project.descriptionFa ?? "",
     overview: project.overview ?? "",
     goal: project.goal ?? "",
     challenges: project.challenges ?? "",
@@ -118,7 +124,9 @@ function ProjectForm({
     setSaving(true);
     const payload = {
       title: form.title.trim(),
+      titleFa: form.titleFa.trim() || undefined,
       tag: form.tag.trim(),
+      tagFa: form.tagFa.trim() || undefined,
       slug: form.slug.trim() || undefined,
       status: form.status,
       image: form.image.trim() || undefined,
@@ -128,6 +136,7 @@ function ProjectForm({
         .map((s) => s.trim())
         .filter(Boolean),
       description: form.description.trim(),
+      descriptionFa: form.descriptionFa.trim() || undefined,
       overview: form.overview.trim() || undefined,
       goal: form.goal.trim() || undefined,
       challenges: form.challenges.trim() || undefined,
@@ -188,6 +197,17 @@ function ProjectForm({
           </div>
           <div className="flex flex-col gap-1.5">
             <Label className="text-xs text-zinc-400">
+              {t("admin.projects.fields.titleFa")}
+            </Label>
+            <Input
+              value={form.titleFa}
+              onChange={(e) => set("titleFa", e.target.value)}
+              className={inputClass}
+              dir="rtl"
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label className="text-xs text-zinc-400">
               {t("admin.projects.fields.tag")}
             </Label>
             <Input
@@ -195,6 +215,17 @@ function ProjectForm({
               onChange={(e) => set("tag", e.target.value)}
               className={inputClass}
               placeholder="React / Node.js"
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label className="text-xs text-zinc-400">
+              {t("admin.projects.fields.tagFa")}
+            </Label>
+            <Input
+              value={form.tagFa}
+              onChange={(e) => set("tagFa", e.target.value)}
+              className={inputClass}
+              dir="rtl"
             />
           </div>
         </div>
@@ -247,15 +278,28 @@ function ProjectForm({
           />
         </div>
 
-        <div className="flex flex-col gap-1.5">
-          <Label className="text-xs text-zinc-400">
-            {t("admin.projects.fields.description")}
-          </Label>
-          <Textarea
-            value={form.description}
-            onChange={(e) => set("description", e.target.value)}
-            className={`${textareaClass} min-h-16`}
-          />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="flex flex-col gap-1.5">
+            <Label className="text-xs text-zinc-400">
+              {t("admin.projects.fields.description")}
+            </Label>
+            <Textarea
+              value={form.description}
+              onChange={(e) => set("description", e.target.value)}
+              className={`${textareaClass} min-h-16`}
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label className="text-xs text-zinc-400">
+              {t("admin.projects.fields.descriptionFa")}
+            </Label>
+            <Textarea
+              value={form.descriptionFa}
+              onChange={(e) => set("descriptionFa", e.target.value)}
+              className={`${textareaClass} min-h-16`}
+              dir="rtl"
+            />
+          </div>
         </div>
       </EditorSection>
 

@@ -1,12 +1,14 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { mutation, query } from "./_generated/server";
+import { enforceRateLimit } from "./rateLimit";
 import { v } from "convex/values";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * Book a free consultation slot from the landing page. Spam-protected: a
- * hidden `honeypot` field silently swallows bots, and inputs are length-capped.
+ * hidden `honeypot` field silently swallows bots, inputs are length-capped,
+ * and each client IP is capped at a handful of bookings per hour.
  */
 export const create = mutation({
   args: {
@@ -19,6 +21,8 @@ export const create = mutation({
   },
   handler: async (ctx, args) => {
     if (args.honeypot) return null; // bot trap — pretend success, store nothing
+
+    await enforceRateLimit(ctx, "consultations:create");
 
     const name = args.name.trim();
     const email = args.email.trim().toLowerCase();

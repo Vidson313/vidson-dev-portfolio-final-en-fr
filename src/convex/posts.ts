@@ -11,15 +11,41 @@ function isVisible(
   return false;
 }
 
-/** List published (and due-scheduled) posts, newest first. */
+/** Ceiling on one page of public posts. */
+const DEFAULT_LIMIT = 50;
+const MAX_LIMIT = 100;
+
+/**
+ * List published (and due-scheduled) posts, newest first.
+ *
+ * Reads through `by_status_publishedAt` so drafts never enter the read set and
+ * the page cost stays flat as the blog grows. Three reads rather than one
+ * because the visible set spans three status values: `published`, legacy rows
+ * written before the field existed (`undefined`), and `scheduled` rows whose
+ * time has come.
+ */
 export const list = query({
-  args: {},
-  handler: async (ctx) => {
+  args: { limit: v.optional(v.number()) },
+  handler: async (ctx, { limit }) => {
     const now = Date.now();
-    const all = await ctx.db.query("posts").order("desc").collect();
-    return all
+    const take = Math.min(Math.max(limit ?? DEFAULT_LIMIT, 1), MAX_LIMIT);
+    const byStatus = (status: "published" | "scheduled" | undefined) =>
+      ctx.db
+        .query("posts")
+        .withIndex("by_status_publishedAt", (q) => q.eq("status", status))
+        .order("desc")
+        .take(take);
+
+    const [published, legacy, scheduled] = await Promise.all([
+      byStatus("published"),
+      byStatus(undefined),
+      byStatus("scheduled"),
+    ]);
+
+    return [...published, ...legacy, ...scheduled]
       .filter((p) => isVisible(p, now))
-      .sort((a, b) => b.publishedAt - a.publishedAt);
+      .sort((a, b) => b.publishedAt - a.publishedAt)
+      .slice(0, take);
   },
 });
 

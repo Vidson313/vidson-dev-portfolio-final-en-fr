@@ -67,8 +67,11 @@ const schema = defineSchema(
     // Portfolio projects shown on the /projects page.
     projects: defineTable({
       title: v.string(),
+      titleFa: v.optional(v.string()), // Farsi title (falls back to `title`)
       tag: v.string(), // category chip shown on cards, e.g. "React / Node.js"
+      tagFa: v.optional(v.string()), // Farsi tag (falls back to `tag`)
       description: v.string(), // short card description
+      descriptionFa: v.optional(v.string()), // Farsi description
       image: v.optional(v.string()), // cover URL or /assets/ path
       link: v.optional(v.string()), // optional live / demo link (shown on cards)
       featured: v.optional(v.boolean()),
@@ -92,7 +95,10 @@ const schema = defineSchema(
       updatedAt: v.optional(v.number()), // epoch ms of last edit
     })
       .index("by_featured", ["featured"])
-      .index("by_slug", ["slug"]),
+      .index("by_slug", ["slug"])
+      // Public reads filter on status first, then order by sortOrder, so the
+      // landing page never pulls drafts into its read set.
+      .index("by_status_sortOrder", ["status", "sortOrder"]),
 
     // Consultation bookings requested from the landing page.
     consultations: defineTable({
@@ -139,7 +145,9 @@ const schema = defineSchema(
       updatedAt: v.optional(v.number()), // epoch ms of last edit
     })
       .index("by_slug", ["slug"])
-      .index("by_publishedAt", ["publishedAt"]),
+      .index("by_publishedAt", ["publishedAt"])
+      // Public reads want published posts newest first without scanning drafts.
+      .index("by_status_publishedAt", ["status", "publishedAt"]),
 
     // Newsletter subscribers collected from the blog. Deduplicated by email.
     subscribers: defineTable({
@@ -197,6 +205,18 @@ const schema = defineSchema(
       sortOrder: v.optional(v.number()), // display order on the site
       updatedAt: v.optional(v.number()), // epoch ms of last edit
     }).index("by_status", ["status"]),
+
+    // Sliding-window counters for public mutation rate limiting, keyed by
+    // bucket (e.g. "inquiries:create") + client IP + window start. Rate-limit
+    // logic lives in rateLimit.ts; the pure arithmetic is unit-tested there.
+    rateLimitCounters: defineTable({
+      bucket: v.string(), // which rate limit this counter belongs to
+      key: v.string(), // per-bucket dimension, e.g. the client IP
+      windowStart: v.number(), // epoch ms the current window opened
+      count: v.number(), // calls observed inside this window
+    })
+      .index("by_bucket_key", ["bucket", "key"])
+      .index("by_windowStart", ["windowStart"]),
 
     // tableName: defineTable({
     //   ...

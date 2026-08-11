@@ -1,21 +1,46 @@
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { api } from "@/convex/_generated/api";
 import { useAuth } from "@/hooks/use-auth";
 import { getAdminToken } from "@/lib/admin-session";
 import { useLang, type Lang } from "@/lib/i18n";
 import { useQuery } from "convex/react";
-import { Menu, Shield, X } from "lucide-react";
+import { ChevronDown, Menu, Shield, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { useContactModal } from "@/components/landing/ContactModal";
 
-const NAV_LINKS = [
+/** Kept short on purpose — the rest live in the "More" dropdown below. */
+const PRIMARY_LINKS = [
   { label: "nav.about", href: "#about" },
   { label: "nav.services", href: "#services" },
   { label: "nav.portfolio", href: "/projects" },
-  { label: "nav.skills", href: "#skills" },
-  { label: "nav.blog", href: "/blog" },
   { label: "nav.packages", href: "#packages" },
+  { label: "nav.blog", href: "/blog" },
+];
+
+/**
+ * The remaining landing-page sections. `gate` marks entries whose section
+ * removes itself when its Convex table is empty, so the menu never offers a
+ * link that scrolls nowhere.
+ */
+const MORE_LINKS: Array<{
+  label: string;
+  href: string;
+  gate?: "testimonials";
+}> = [
+  { label: "nav.benefits", href: "#benefits" },
+  { label: "nav.process", href: "#process" },
+  { label: "nav.skills", href: "#skills" },
+  { label: "nav.testimonials", href: "#testimonials", gate: "testimonials" },
+  { label: "nav.faq", href: "#faq" },
+  { label: "nav.consultation", href: "#consultation" },
+  { label: "nav.newsletter", href: "#newsletter" },
 ];
 
 export function Brand({ className = "" }: { className?: string }) {
@@ -66,6 +91,12 @@ export default function Navbar() {
   const isAdmin = useQuery(api.admin.me, {
     token: getAdminToken() ?? undefined,
   })?.isAdmin;
+  // The testimonials section hides itself when the table is empty; the same
+  // query the landing page already issues tells us whether to offer the link.
+  const testimonials = useQuery(api.testimonials.list, { limit: 1 });
+  const moreLinks = MORE_LINKS.filter(
+    (link) => link.gate !== "testimonials" || (testimonials?.length ?? 0) > 0,
+  );
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const contactModal = useContactModal();
@@ -110,7 +141,7 @@ export default function Navbar() {
 
         {/* Center links */}
         <nav className="hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map((link) => (
+          {PRIMARY_LINKS.map((link) => (
             <button
               key={link.label}
               type="button"
@@ -120,6 +151,26 @@ export default function Navbar() {
               {t(link.label)}
             </button>
           ))}
+          <DropdownMenu>
+            <DropdownMenuTrigger className="group inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm text-zinc-400 outline-none transition-colors hover:text-white data-[state=open]:text-white">
+              {t("nav.more")}
+              <ChevronDown className="size-3.5 transition-transform group-data-[state=open]:rotate-180" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="center"
+              className="min-w-44 border-white/10 bg-zinc-950/95 text-zinc-300 backdrop-blur-xl"
+            >
+              {moreLinks.map((link) => (
+                <DropdownMenuItem
+                  key={link.label}
+                  onSelect={() => handleNav(link.href)}
+                  className="cursor-pointer text-sm focus:bg-white/5 focus:text-orange-300"
+                >
+                  {t(link.label)}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
@@ -155,7 +206,7 @@ export default function Navbar() {
           <LangToggle />
           <button
             type="button"
-            aria-label="Toggle menu"
+            aria-label={t("nav.toggleMenu")}
             onClick={() => setOpen((v) => !v)}
             className="flex size-10 items-center justify-center rounded-lg border border-white/10 text-white"
           >
@@ -167,8 +218,8 @@ export default function Navbar() {
       {/* Mobile menu */}
       {open && (
         <div className="border-b border-white/10 bg-black/95 backdrop-blur-xl md:hidden">
-          <nav className="flex flex-col gap-1 px-4 py-4">
-            {NAV_LINKS.map((link) => (
+          <nav className="flex max-h-[70vh] flex-col gap-1 overflow-y-auto px-4 py-4">
+            {[...PRIMARY_LINKS, ...moreLinks].map((link) => (
               <button
                 key={link.label}
                 type="button"

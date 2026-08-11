@@ -1,5 +1,7 @@
+import { api } from "@/convex/_generated/api";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, KeyRound } from "lucide-react";
+import { useQuery } from "convex/react";
+import { ArrowRight, ArrowUpRight, ImageIcon, KeyRound } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { useLang } from "@/lib/i18n";
@@ -13,18 +15,41 @@ const fadeUp = {
   }),
 };
 
-type Project = {
+/** How many projects the landing page shows before "view all". */
+const MAX_CARDS = 4;
+
+type Preview =
+  | { kind: "image"; src: string; logo?: string }
+  | { kind: "mock"; variant: 2 }
+  | { kind: "placeholder" };
+
+/** A resolved card — either seeded from i18n or from a Convex document. */
+type Card = {
+  id: string;
+  title: string;
+  tag: string;
+  desc: string;
+  url: string;
+  preview: Preview;
+};
+
+/**
+ * The showcase shown while the `projects` table is still empty. Keeping it
+ * means the landing page's flagship section never renders blank — including on
+ * the first paint, before the query resolves.
+ */
+const FALLBACK_KEYS: Array<{
   titleKey: string;
   tagKey: string;
   descKey: string;
-  preview: { kind: "image"; src: string; logo?: string } | { kind: "mock"; variant: 2 };
-};
-
-const PROJECT_KEYS: Project[] = [
+  urlKey: "url0" | "url1" | "url2";
+  preview: Preview;
+}> = [
   {
     titleKey: "portfolio.p1Title",
     tagKey: "portfolio.p1Tag",
     descKey: "portfolio.p1Desc",
+    urlKey: "url0",
     preview: {
       kind: "image",
       src: "/assets/kelidban_banner_16x9.png",
@@ -35,6 +60,7 @@ const PROJECT_KEYS: Project[] = [
     titleKey: "portfolio.p2Title",
     tagKey: "portfolio.p2Tag",
     descKey: "portfolio.p2Desc",
+    urlKey: "url1",
     preview: {
       kind: "image",
       src: "/assets/31af338d3ba8ad22ba8b15b51d139ae0__1_.webp",
@@ -44,9 +70,11 @@ const PROJECT_KEYS: Project[] = [
     titleKey: "portfolio.p3Title",
     tagKey: "portfolio.p3Tag",
     descKey: "portfolio.p3Desc",
+    urlKey: "url2",
     preview: { kind: "mock", variant: 2 },
   },
 ];
+
 
 function ChatMock() {
   return (
@@ -81,11 +109,36 @@ function ChatMock() {
 }
 
 export default function Portfolio() {
-  const { t, dict } = useLang();
+  const { t, dict, lang } = useLang();
   const navigate = useNavigate();
   const [active, setActive] = useState(0);
-  const project = PROJECT_KEYS[active];
-  const urls = [dict.portfolio.url0, dict.portfolio.url1, dict.portfolio.url2];
+  const projects = useQuery(api.projects.list, { limit: MAX_CARDS });
+
+  // Live documents win; the seeded showcase covers "loading" and "empty alike",
+  // so the section never flashes an empty state or shifts its layout.
+  const cards: Card[] =
+    projects && projects.length > 0
+      ? projects.slice(0, MAX_CARDS).map((p) => ({
+          id: p._id,
+          title: (lang === "fa" ? p.titleFa : "") || p.title,
+          tag: (lang === "fa" ? p.tagFa : "") || p.tag,
+          desc: (lang === "fa" ? p.descriptionFa : "") || p.description,
+          url: p.slug ? `projects/${p.slug}` : "projects",
+          preview: p.image
+            ? { kind: "image", src: p.image }
+            : { kind: "placeholder" },
+        }))
+      : FALLBACK_KEYS.map((f) => ({
+          id: f.titleKey,
+          title: t(f.titleKey),
+          tag: t(f.tagKey),
+          desc: t(f.descKey),
+          url: dict.portfolio[f.urlKey],
+          preview: f.preview,
+        }));
+
+  // A shorter list after a delete could leave `active` past the end.
+  const card = cards[Math.min(active, cards.length - 1)];
 
   const scrollTo = (selector: string) =>
     document.querySelector(selector)?.scrollIntoView({ behavior: "smooth" });
@@ -112,9 +165,9 @@ export default function Portfolio() {
         <div className="mt-12 grid items-start gap-10 lg:grid-cols-2">
           {/* Project list */}
           <div className="flex flex-col gap-2">
-            {PROJECT_KEYS.map((p, i) => (
+            {cards.map((p, i) => (
               <motion.button
-                key={p.titleKey}
+                key={p.id}
                 type="button"
                 variants={fadeUp}
                 initial="hidden"
@@ -133,7 +186,7 @@ export default function Portfolio() {
                   <div>
                     <div className="flex flex-wrap items-center gap-3">
                       <h3 className="text-lg font-semibold text-white">
-                        {t(p.titleKey)}
+                        {p.title}
                       </h3>
                       <span
                         className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] transition-colors ${
@@ -142,11 +195,11 @@ export default function Portfolio() {
                             : "bg-white/5 text-zinc-500"
                         }`}
                       >
-                        {t(p.tagKey)}
+                        {p.tag}
                       </span>
                     </div>
                     <p className="mt-2 max-w-md text-sm leading-relaxed text-zinc-400">
-                      {t(p.descKey)}
+                      {p.desc}
                     </p>
                   </div>
                   <ArrowUpRight
@@ -213,7 +266,7 @@ export default function Portfolio() {
                 </div>
                 <div className="mx-auto flex items-center gap-2 rounded-full border border-white/10 bg-black/60 px-4 py-1 text-xs text-zinc-400">
                   <span className="size-1.5 rounded-full bg-emerald-400" />
-                  vidson.dev / {urls[active]}
+                  vidson.dev / {card.url}
                 </div>
                 <span className="w-10" />
               </div>
@@ -221,25 +274,25 @@ export default function Portfolio() {
               <div className="relative aspect-[16/10] overflow-hidden bg-zinc-950">
                 <AnimatePresence mode="wait">
                   <motion.div
-                    key={active}
+                    key={card.id}
                     initial={{ opacity: 0, scale: 1.02 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.99 }}
                     transition={{ duration: 0.25 }}
                     className="absolute inset-0"
                   >
-                    {project.preview.kind === "image" ? (
+                    {card.preview.kind === "image" ? (
                       <div className="relative h-full w-full">
                         <img
-                          src={project.preview.src}
-                          alt={t(project.titleKey)}
+                          src={card.preview.src}
+                          alt={card.title}
                           className="h-full w-full object-cover"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                        {project.preview.logo && (
+                        {card.preview.logo && (
                           <img
-                            src={project.preview.logo}
-                            alt="Kelidban logo"
+                            src={card.preview.logo}
+                            alt={`${card.title} — ${t("portfolio.logoAlt")}`}
                             className="absolute bottom-3 start-3 h-14 w-auto drop-shadow-lg"
                           />
                         )}
@@ -248,8 +301,13 @@ export default function Portfolio() {
                           {t("portfolio.latest")}
                         </span>
                       </div>
-                    ) : (
+                    ) : card.preview.kind === "mock" ? (
                       <ChatMock />
+                    ) : (
+                      <div className="flex h-full flex-col items-center justify-center gap-3 text-zinc-600">
+                        <ImageIcon className="size-10" />
+                        <span className="text-xs">{t("portfolio.noImage")}</span>
+                      </div>
                     )}
                   </motion.div>
                 </AnimatePresence>

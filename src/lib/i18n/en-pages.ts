@@ -1,0 +1,110 @@
+/** Copy for the standalone routes: /about, /projects, /blog, /unsubscribe. */
+export const enPages = {
+  about: {
+    label: "About",
+    title: "About Me",
+    role: "Full Stack Developer & AI Engineer",
+    bio1: "I'm a full-stack developer and AI engineer with a passion for building products that feel effortless. My journey spans custom web platforms, Windows desktop applications, and NLP-powered AI systems.",
+    bio2: "I hold an M.Sc. in Artificial Intelligence with a thesis on Emotion AI — building models that read sentiment and emotion from text with high accuracy. That research background shapes how I approach every product: precision first, polish always.",
+    bio3: "From pixel-perfect frontends to hardened backends, I own the entire lifecycle of a project — so you get one point of contact, one vision, and one developer who cares about the outcome as much as you do.",
+    statsYears: "Years of experience",
+    statsProjects: "Projects delivered",
+    statsClients: "Happy clients",
+    timelineTitle: "Professional Journey",
+    timeline: [
+      {
+        year: "2025 — Now",
+        title: "Independent Developer & Product Builder",
+        desc: "Building web platforms, desktop apps and AI products for clients — including my own Windows password manager, کلیدبان.",
+      },
+      {
+        year: "2023 — 2025",
+        title: "M.Sc. Artificial Intelligence",
+        desc: "Graduate studies focused on NLP and deep learning. Thesis: Emotion AI — accurate sentiment and emotion recognition in text.",
+      },
+      {
+        year: "2021 — 2023",
+        title: "Web Development & UI/UX",
+        desc: "Custom WordPress themes, e-commerce builds and brand identities for small businesses and startups.",
+      },
+      {
+        year: "2019 — 2021",
+        title: "First Lines of Code",
+        desc: "Started with Python and web fundamentals — and never stopped shipping.",
+      },
+    ],
+    skillsTitle: "Skills & Tools",
+    skills: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Python",
+      "NLP & LLMs",
+      "WordPress",
+      "UI/UX Design",
+      "Desktop Apps",
+      "SQL & Databases",
+    ],
+    resume: "Download Resume",
+    contact: "Contact Me",
+    hireTitle: "Have a project in mind?",
+    hireDesc:
+      "Let's talk about your idea — I'm available for freelance projects and long-term collaborations.",
+  },
+  projects: {
+    label: "Portfolio",
+    title: "Projects",
+    subtitle:
+      "A selection of products I've designed and built — from desktop utilities to AI systems.",
+    add: "Add Project",
+    dialogTitle: "New Project",
+    fieldTitle: "Title",
+    fieldTag: "Tag (e.g. React / Node.js)",
+    fieldDesc: "Description",
+    fieldImage: "Image URL (optional)",
+    fieldLink: "Project link (optional)",
+    save: "Save Project",
+    cancel: "Cancel",
+    empty: "No projects yet — add your first one.",
+    signInToAdd: "Sign in to add projects",
+    added: "Project added!",
+    visit: "Visit project",
+    notFound: "Project not found.",
+    notFoundDesc: "The project you're looking for doesn't exist or was moved.",
+  },
+  blog: {
+    label: "Blog",
+    title: "Blog & Insights",
+    subtitle:
+      "Notes on full-stack development, AI, and building products — written as I build.",
+    featured: "Featured article",
+    readMore: "Read article",
+    backToBlog: "Back to blog",
+    writtenBy: "by",
+    minRead: "min read",
+    notFound: "Article not found.",
+    notFoundDesc: "The article you're looking for doesn't exist or was moved.",
+    empty: "No articles yet — check back soon.",
+    loading: "Loading articles...",
+    ctaTitle: "Like what you read?",
+    ctaDesc:
+      "Have a project in mind — or a topic you'd like me to write about? Let's talk.",
+    ctaButton: "Start a project",
+  },
+  unsubscribe: {
+    title: "Unsubscribe from the newsletter",
+    desc: "One click removes your email from the VIDSON.DEV newsletter list.",
+    working: "Removing your email…",
+    doneTitle: "You're unsubscribed",
+    doneDesc:
+      "This address has been removed from the newsletter list — you won't receive any more posts from me.",
+    missingTitle: "Link incomplete",
+    missingDesc:
+      "This unsubscribe link is missing an email address. If you copied it from an email, make sure the whole link is included.",
+    backHome: "Back to home",
+    backToBlog: "Continue reading the blog",
+  },
+};
+
+export type EnPages = typeof enPages;

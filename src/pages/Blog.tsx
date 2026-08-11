@@ -33,7 +33,7 @@ export default function Blog() {
   const { t, lang } = useLang();
   const navigate = useNavigate();
 
-  const posts = useQuery(api.posts.list);
+  const posts = useQuery(api.posts.list, {});
 
   const [featured, ...rest] = posts ?? [];
 

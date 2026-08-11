@@ -22,9 +22,11 @@ const fadeUp = {
 };
 
 export default function Projects() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
 
-  const projects = useQuery(api.projects.list);
+  const projects = useQuery(api.projects.list, {});
+  // Farsi fields are optional on `projects`, so each one falls back to English.
+  const fa = lang === "fa";
 
   return (
     <div className="min-h-screen bg-black text-foreground antialiased">
@@ -86,7 +88,7 @@ export default function Projects() {
                       {project.image ? (
                         <img
                           src={project.image}
-                          alt={project.title}
+                          alt={(fa && project.titleFa) || project.title}
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                           onError={(e) => {
                             (e.currentTarget as HTMLImageElement).style.display =
@@ -109,7 +111,7 @@ export default function Projects() {
                     <div className="flex flex-1 flex-col p-5">
                       <div className="flex items-center justify-between gap-3">
                         <span className="rounded-full bg-orange-500/15 px-2.5 py-0.5 font-mono text-[11px] text-orange-300">
-                          {project.tag}
+                          {(fa && project.tagFa) || project.tag}
                         </span>
                         {project.link && (
                           <span
@@ -134,10 +136,10 @@ export default function Projects() {
                         )}
                       </div>
                       <h2 className="mt-3 text-lg font-semibold text-white">
-                        {project.title}
+                        {(fa && project.titleFa) || project.title}
                       </h2>
                       <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">
-                        {project.description}
+                        {(fa && project.descriptionFa) || project.description}
                       </p>
                       <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-orange-300 opacity-0 transition-opacity group-hover:opacity-100">
                         {t("projects.visit")}

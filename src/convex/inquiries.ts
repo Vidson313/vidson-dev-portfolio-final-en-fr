@@ -1,5 +1,6 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { mutation, query } from "./_generated/server";
+import { enforceRateLimit } from "./rateLimit";
 import { v } from "convex/values";
 
 export const SERVICES = [
@@ -15,7 +16,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * Submit a project brief from the public contact form. Spam-protected: a
- * hidden `honeypot` field silently swallows bots, and inputs are length-capped.
+ * hidden `honeypot` field silently swallows bots, inputs are length-capped,
+ * and each client IP is capped at a handful of briefs per hour.
  */
 export const create = mutation({
   args: {
@@ -27,6 +29,10 @@ export const create = mutation({
   },
   handler: async (ctx, args) => {
     if (args.honeypot) return null; // bot trap — pretend success, store nothing
+
+    // After the honeypot (bots must not learn the limit) but before any
+    // validation, so a flood of malformed requests is throttled too.
+    await enforceRateLimit(ctx, "inquiries:create");
 
     const name = args.name.trim();
     const email = args.email.trim().toLowerCase();

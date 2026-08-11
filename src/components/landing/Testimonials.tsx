@@ -27,7 +27,7 @@ function initials(name: string) {
 
 export default function Testimonials() {
   const { t, dir } = useLang();
-  const items = useQuery(api.testimonials.list);
+  const items = useQuery(api.testimonials.list, {});
   const railRef = useRef<HTMLDivElement>(null);
 
   const scrollByCard = (direction: 1 | -1) => {

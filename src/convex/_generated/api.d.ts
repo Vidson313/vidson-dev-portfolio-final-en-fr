@@ -25,6 +25,7 @@ import type * as inquiries from "../inquiries.js";
 import type * as loginLockout from "../loginLockout.js";
 import type * as posts from "../posts.js";
 import type * as projects from "../projects.js";
+import type * as rateLimit from "../rateLimit.js";
 import type * as subscribers from "../subscribers.js";
 import type * as testimonials from "../testimonials.js";
 import type * as users from "../users.js";
@@ -53,6 +54,7 @@ declare const fullApi: ApiFromModules<{
   loginLockout: typeof loginLockout;
   posts: typeof posts;
   projects: typeof projects;
+  rateLimit: typeof rateLimit;
   subscribers: typeof subscribers;
   testimonials: typeof testimonials;
   users: typeof users;
