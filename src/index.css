@@ -4,6 +4,94 @@
 @import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap");
 @custom-variant dark (&:is(.dark *));
 
+/* Persian display face — Morabba (headings), local copies of the Morabba Pro
+   webfont. Used only under [dir="rtl"] so the English site is untouched. */
+@font-face {
+  font-family: "Morabba";
+  src: url("/assets/fonts/Morabba-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Morabba";
+  src: url("/assets/fonts/Morabba-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Morabba";
+  src: url("/assets/fonts/Morabba-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Morabba";
+  src: url("/assets/fonts/Morabba-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Morabba";
+  src: url("/assets/fonts/Morabba-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Morabba";
+  src: url("/assets/fonts/Morabba-Black.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+/* Persian text face — Dana (body), local copies of the Dana webfont. */
+@font-face {
+  font-family: "Dana";
+  src: url("/assets/fonts/Dana-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Dana";
+  src: url("/assets/fonts/Dana-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Dana";
+  src: url("/assets/fonts/Dana-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Dana";
+  src: url("/assets/fonts/Dana-DemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Dana";
+  src: url("/assets/fonts/Dana-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Dana";
+  src: url("/assets/fonts/Dana-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* DO NOT CHANGE */
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -123,13 +211,26 @@
   body {
     @apply bg-background text-foreground;
   }
-  /* Persian font + slightly relaxed line-height for Farsi text */
+  /* Persian text face: Dana everywhere, with Vazirmatn kept as the fallback in
+     case a local woff2 fails to load. */
   [dir="rtl"] body,
   [dir="rtl"] input,
   [dir="rtl"] textarea,
   [dir="rtl"] button,
   [dir="rtl"] select {
-    font-family: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+    font-family: "Dana", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  }
+  /* Persian display face: Morabba on headings only. `.font-display` is the
+     opt-in for headline text that is not marked up as an <h*>. */
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4,
+  [dir="rtl"] h5,
+  [dir="rtl"] h6,
+  [dir="rtl"] .font-display {
+    font-family: "Morabba", "Dana", "Vazirmatn", ui-sans-serif, system-ui,
+      sans-serif;
   }
   [dir="rtl"] .tracking-widest,
   [dir="rtl"] .tracking-[0.2em],

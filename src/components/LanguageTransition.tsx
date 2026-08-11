@@ -10,7 +10,7 @@ const LOGO_SRC = "/assets/vidson-logo-transparent-orange.svg";
 
 /** The Persian face is only wired up through `[dir="rtl"] body`, which the
  *  overlay does not inherit until the flip lands halfway through the fade. */
-const FA_FONT = '"Vazirmatn", ui-sans-serif, system-ui, sans-serif';
+const FA_FONT = '"Dana", "Vazirmatn", ui-sans-serif, system-ui, sans-serif';
 
 /**
  * Full-screen curtain shown while the site changes language. It exists so the
