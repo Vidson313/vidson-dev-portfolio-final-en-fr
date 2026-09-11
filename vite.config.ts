@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { vlyPlugin } from "@vly-ai/integrations";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
@@ -96,5 +97,11 @@ export default defineConfig({
     hmr: {
       overlay: false,
     },
+  },
+  test: {
+    environment: "jsdom",
+    globals: true,
+    setupFiles: ["./src/tests/setup.ts"],
+    css: false,
   },
 });
