@@ -74,7 +74,7 @@ export function RequireAdmin({ children }: { children: ReactNode }) {
           {t("admin.denied.desc")}
         </p>
         <Link
-          to="/dashboard"
+          to="/"
           className="mt-8 inline-flex h-11 items-center rounded-full bg-white px-6 text-sm font-semibold text-black transition-all hover:-translate-y-0.5"
         >
           {t("admin.denied.back")}

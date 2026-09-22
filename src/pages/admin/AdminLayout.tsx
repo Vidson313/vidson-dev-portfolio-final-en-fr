@@ -1,4 +1,5 @@
 import { useAuth } from "@/hooks/use-auth";
+import { clearAdminToken } from "@/lib/admin-session";
 import { useLang, type Lang } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
@@ -100,8 +101,13 @@ export default function AdminLayout() {
   const [open, setOpen] = useState(false);
 
   const handleSignOut = async () => {
-    await signOut();
-    navigate("/");
+    clearAdminToken();
+    try {
+      await signOut();
+    } catch {
+      // ignore
+    }
+    navigate("/admin/login");
   };
 
   return (

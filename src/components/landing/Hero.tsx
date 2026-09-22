@@ -1,12 +1,11 @@
 import { motion } from "framer-motion";
 import {
   ArrowRight,
+  CalendarClock,
   GraduationCap,
-  Play,
   Sparkles,
   Star,
 } from "lucide-react";
-import { useNavigate } from "react-router";
 import { useLang } from "@/lib/i18n";
 
 const fadeUp = {
@@ -158,7 +157,6 @@ function CodeCard() {
 
 export default function Hero() {
   const { t } = useLang();
-  const navigate = useNavigate();
 
   return (
     <section id="top" className="relative overflow-hidden pb-24 pt-32 sm:pt-40">
@@ -229,13 +227,17 @@ export default function Hero() {
           </button>
           <button
             type="button"
-            onClick={() => navigate("/dashboard")}
+            onClick={() =>
+              document
+                .querySelector("#consultation")
+                ?.scrollIntoView({ behavior: "smooth" })
+            }
             className="inline-flex h-12 items-center gap-3 rounded-full border border-white/20 bg-black/40 px-6 text-sm font-medium text-white backdrop-blur transition-all hover:border-orange-400/50 hover:bg-orange-500/10 hover:text-orange-200"
           >
             <span className="flex size-7 items-center justify-center rounded-full border border-white/30">
-              <Play className="ms-0.5 size-3 fill-white" />
+              <CalendarClock className="size-3.5 text-orange-400" />
             </span>
-            {t("hero.viewDemo")}
+            {t("nav.consultation")}
           </button>
         </motion.div>
 

@@ -86,12 +86,13 @@ describe("ContactModal Component", () => {
     const emailInput = screen.getByPlaceholderText(/Email Address/i);
     const messageInput = screen.getByPlaceholderText(/Tell me about your project/i);
 
-    await user.type(nameInput, "Ali Rezaei");
-    await user.type(emailInput, "ali@example.com");
-    await user.type(messageInput, "We need a custom full-stack web application.");
+    fireEvent.change(nameInput, { target: { value: "Ali Rezaei" } });
+    fireEvent.change(emailInput, { target: { value: "ali@example.com" } });
+    fireEvent.change(messageInput, { target: { value: "We need a custom full-stack web application." } });
 
     const submitBtn = screen.getByRole("button", { name: /Send Message/i });
-    await user.click(submitBtn);
+    const form = submitBtn.closest("form")!;
+    fireEvent.submit(form);
 
     await waitFor(() => {
       expect(mockCreateInquiry).toHaveBeenCalledWith({
@@ -116,12 +117,17 @@ describe("ContactModal Component", () => {
 
     await user.click(screen.getByRole("button", { name: /Open Modal/i }));
 
-    await user.type(screen.getByPlaceholderText(/Your Name/i), "Test User");
-    await user.type(screen.getByPlaceholderText(/Email Address/i), "test@example.com");
-    await user.type(screen.getByPlaceholderText(/Tell me about your project/i), "Test message");
+    const nameInput = screen.getByPlaceholderText(/Your Name/i);
+    const emailInput = screen.getByPlaceholderText(/Email Address/i);
+    const messageInput = screen.getByPlaceholderText(/Tell me about your project/i);
+
+    fireEvent.change(nameInput, { target: { value: "Test User" } });
+    fireEvent.change(emailInput, { target: { value: "test@example.com" } });
+    fireEvent.change(messageInput, { target: { value: "Test message" } });
 
     const submitBtn = screen.getByRole("button", { name: /Send Message/i });
-    await user.click(submitBtn);
+    const form = submitBtn.closest("form")!;
+    fireEvent.submit(form);
 
     await waitFor(() => {
       expect(toast.error).toHaveBeenCalledWith("Rate limit exceeded");
