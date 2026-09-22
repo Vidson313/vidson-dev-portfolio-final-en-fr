@@ -267,7 +267,7 @@ export const enAdmin = {
     denied: {
       title: "Admins only",
       desc: "This area is restricted to the site administrator.",
-      back: "Back to dashboard",
+      back: "Back to home",
     },
   },
 };

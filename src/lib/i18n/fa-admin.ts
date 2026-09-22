@@ -270,7 +270,7 @@ export const faAdmin: EnAdmin = {
     denied: {
       title: "فقط ادمین",
       desc: "این بخش فقط برای مدیر سایت است.",
-      back: "بازگشت به داشبورد",
+      back: "بازگشت به صفحه اصلی",
     },
   },
 };

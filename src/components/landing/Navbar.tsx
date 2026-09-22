@@ -6,7 +6,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { api } from "@/convex/_generated/api";
-import { useAuth } from "@/hooks/use-auth";
 import { getAdminToken } from "@/lib/admin-session";
 import { useLang, type Lang } from "@/lib/i18n";
 import { useQuery } from "convex/react";
@@ -87,7 +86,6 @@ export default function Navbar() {
   const { t } = useLang();
   const navigate = useNavigate();
   const location = useLocation();
-  const { isAuthenticated } = useAuth();
   const isAdmin = useQuery(api.admin.me, {
     token: getAdminToken() ?? undefined,
   })?.isAdmin;
@@ -182,7 +180,7 @@ export default function Navbar() {
             </span>
             {t("nav.available")}
           </span>
-          {isAdmin && isAuthenticated && (
+          {isAdmin && (
             <button
               type="button"
               onClick={() => navigate("/admin")}
@@ -229,7 +227,7 @@ export default function Navbar() {
                 {t(link.label)}
               </button>
             ))}
-            {isAdmin && isAuthenticated && (
+            {isAdmin && (
               <button
                 type="button"
                 onClick={() => {
