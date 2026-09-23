@@ -82,8 +82,8 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="border-t border-white/10 bg-black">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-black">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-6">
           {/* Brand */}
           <div className="sm:col-span-2">
@@ -187,6 +187,17 @@ export default function Footer() {
             {t("footer.available")}
           </span>
         </div>
+      </div>
+
+      {/* Horizon Ambient Orange Glow emerging from bottom center */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center"
+      >
+        {/* Core hot glow */}
+        <div className="h-36 w-[340px] sm:w-[500px] rounded-t-full bg-gradient-to-t from-orange-500/35 via-orange-500/15 to-transparent blur-2xl" />
+        {/* Diffuse wide ambient dome */}
+        <div className="absolute -bottom-12 h-64 w-[600px] sm:w-[960px] rounded-t-full bg-[radial-gradient(ellipse_at_bottom,rgba(255,122,26,0.3)_0%,rgba(255,122,26,0.1)_45%,transparent_75%)] blur-3xl" />
       </div>
     </footer>
   );
