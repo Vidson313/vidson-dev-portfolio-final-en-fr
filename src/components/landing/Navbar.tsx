@@ -299,7 +299,7 @@ export default function Navbar() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -10, scale: 0.98 }}
                 transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                className="pointer-events-auto absolute inset-x-0 top-[calc(100%+8px)] overflow-hidden rounded-3xl border border-white/12 bg-zinc-950/92 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85),inset_0_1px_1px_rgba(255,255,255,0.15)] backdrop-blur-3xl md:hidden"
+                className="pointer-events-auto absolute inset-x-0 top-[calc(100%+8px)] max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-3xl border border-white/12 bg-zinc-950/92 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85),inset_0_1px_1px_rgba(255,255,255,0.15)] backdrop-blur-3xl md:hidden"
               >
                 <motion.div
                   variants={menuContainerVariants}
