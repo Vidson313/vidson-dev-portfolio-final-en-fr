@@ -45,13 +45,22 @@ export function loadRecaptchaScript(): Promise<boolean> {
     }
 
     const script = document.createElement("script");
-    script.src = `https://www.recaptcha.net/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`;
+    script.src = `https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`;
     script.async = true;
     script.defer = true;
     script.onload = () => resolve(true);
     script.onerror = () => {
-      console.warn("[reCAPTCHA] Failed to load script (possibly blocked by privacy extension).");
-      resolve(false);
+      // Fallback to recaptcha.net if google.com is unreachable
+      const fallback = document.createElement("script");
+      fallback.src = `https://www.recaptcha.net/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`;
+      fallback.async = true;
+      fallback.defer = true;
+      fallback.onload = () => resolve(true);
+      fallback.onerror = () => {
+        console.warn("[reCAPTCHA] Failed to load script.");
+        resolve(false);
+      };
+      document.head.appendChild(fallback);
     };
     document.head.appendChild(script);
   });
