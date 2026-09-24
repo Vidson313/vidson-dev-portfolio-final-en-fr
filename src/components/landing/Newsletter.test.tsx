@@ -3,11 +3,11 @@ import { renderWithProviders, screen, waitFor } from "@/tests/test-utils";
 import Newsletter from "./Newsletter";
 import { toast } from "sonner";
 
-// Mock convex useMutation
+// Mock convex useAction and useMutation
 const mockSubscribe = vi.fn();
 vi.mock("convex/react", () => ({
   useMutation: () => mockSubscribe,
-  useAction: () => vi.fn(),
+  useAction: () => mockSubscribe,
 }));
 
 // Mock sonner toast
@@ -70,11 +70,12 @@ describe("Newsletter Component", () => {
     await user.click(submitBtn);
 
     await waitFor(() => {
-      expect(mockSubscribe).toHaveBeenCalledWith({
-        email: "developer@example.com",
-        source: "blog",
-        honeypot: "",
-      });
+      expect(mockSubscribe).toHaveBeenCalledWith(
+        expect.objectContaining({
+          email: "developer@example.com",
+          source: "blog",
+        }),
+      );
     });
 
     expect(toast.success).toHaveBeenCalled();

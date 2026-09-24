@@ -18,7 +18,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { useLang } from "@/lib/i18n";
 import { executeRecaptcha } from "@/lib/recaptcha";
-import { useAction, useMutation } from "convex/react";
+import { useAction } from "convex/react";
 import { CalendarClock, Loader2, Send, UserRound } from "lucide-react";
 import { createContext, useContext, useMemo, useState } from "react";
 import type { ReactNode } from "react";
@@ -68,11 +68,7 @@ function ContactModal({
   onOpenChange: (open: boolean) => void;
 }) {
   const { t, dict, dir } = useLang();
-  const createInquiry = useMutation(api.inquiries.create);
-  const verifyRecaptcha =
-    typeof useAction === "function"
-      ? useAction(api.recaptcha.verify)
-      : undefined;
+  const createInquiry = useAction(api.inquiries.create);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [service, setService] = useState("");
@@ -89,14 +85,6 @@ function ContactModal({
     setIsLoading(true);
     try {
       const recaptchaToken = await executeRecaptcha("contact_modal");
-      if (recaptchaToken && verifyRecaptcha) {
-        const check = await verifyRecaptcha({ token: recaptchaToken });
-        if (check && !check.success) {
-          toast.error(t("contact.captchaError"));
-          setIsLoading(false);
-          return;
-        }
-      }
 
       await createInquiry({
         name,
@@ -104,6 +92,7 @@ function ContactModal({
         service,
         message,
         ...(honeypot ? { honeypot } : {}),
+        ...(recaptchaToken ? { recaptchaToken } : {}),
       });
       toast.success(t("contact.success"));
       setName("");
@@ -114,9 +103,12 @@ function ContactModal({
       onOpenChange(false);
     } catch (error) {
       console.error("Failed to submit inquiry:", error);
-      toast.error(
-        error instanceof Error ? error.message : t("contact.fillError"),
-      );
+      const msg = error instanceof Error ? error.message : "";
+      if (msg.includes("Security check failed")) {
+        toast.error(t("contact.captchaError"));
+      } else {
+        toast.error(msg || t("contact.fillError"));
+      }
     } finally {
       setIsLoading(false);
     }

@@ -8,7 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useAction, useMutation } from "convex/react";
+import { useAction } from "convex/react";
 import { motion } from "framer-motion";
 import { CalendarCheck, CheckCircle2, Loader2, PhoneCall } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -27,11 +27,7 @@ const fadeUp = {
 
 export default function Consultation() {
   const { t, dict } = useLang();
-  const createConsultation = useMutation(api.consultations.create);
-  const verifyRecaptcha =
-    typeof useAction === "function"
-      ? useAction(api.recaptcha.verify)
-      : undefined;
+  const createConsultation = useAction(api.consultations.create);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -56,14 +52,6 @@ export default function Consultation() {
     setIsLoading(true);
     try {
       const recaptchaToken = await executeRecaptcha("consultation_booking");
-      if (recaptchaToken && verifyRecaptcha) {
-        const check = await verifyRecaptcha({ token: recaptchaToken });
-        if (check && !check.success) {
-          toast.error(t("consult.captchaError"));
-          setIsLoading(false);
-          return;
-        }
-      }
 
       await createConsultation({
         name,
@@ -72,6 +60,7 @@ export default function Consultation() {
         date,
         time,
         ...(honeypot ? { honeypot } : {}),
+        ...(recaptchaToken ? { recaptchaToken } : {}),
       });
       toast.success(t("consult.success"));
       setName("");
@@ -82,9 +71,12 @@ export default function Consultation() {
       setHoneypot("");
     } catch (error) {
       console.error("Failed to book consultation:", error);
-      toast.error(
-        error instanceof Error ? error.message : t("consult.fillError"),
-      );
+      const msg = error instanceof Error ? error.message : "";
+      if (msg.includes("Security check failed")) {
+        toast.error(t("consult.captchaError"));
+      } else {
+        toast.error(msg || t("consult.fillError"));
+      }
     } finally {
       setIsLoading(false);
     }

@@ -9,7 +9,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { useAction, useMutation } from "convex/react";
+import { useAction } from "convex/react";
 import { motion } from "framer-motion";
 import { Loader2, MessageCircle, Send, UserRound } from "lucide-react";
 import { useState } from "react";
@@ -28,11 +28,7 @@ const fadeUp = {
 
 export default function Contact() {
   const { t, dict } = useLang();
-  const createInquiry = useMutation(api.inquiries.create);
-  const verifyRecaptcha =
-    typeof useAction === "function"
-      ? useAction(api.recaptcha.verify)
-      : undefined;
+  const createInquiry = useAction(api.inquiries.create);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [service, setService] = useState("");
@@ -49,14 +45,6 @@ export default function Contact() {
     setIsLoading(true);
     try {
       const recaptchaToken = await executeRecaptcha("contact_form");
-      if (recaptchaToken && verifyRecaptcha) {
-        const check = await verifyRecaptcha({ token: recaptchaToken });
-        if (check && !check.success) {
-          toast.error(t("contact.captchaError"));
-          setIsLoading(false);
-          return;
-        }
-      }
 
       await createInquiry({
         name,
@@ -64,6 +52,7 @@ export default function Contact() {
         service,
         message,
         ...(honeypot ? { honeypot } : {}),
+        ...(recaptchaToken ? { recaptchaToken } : {}),
       });
       toast.success(t("contact.success"));
       setName("");
@@ -73,9 +62,12 @@ export default function Contact() {
       setHoneypot("");
     } catch (error) {
       console.error("Failed to submit inquiry:", error);
-      toast.error(
-        error instanceof Error ? error.message : t("contact.fillError"),
-      );
+      const msg = error instanceof Error ? error.message : "";
+      if (msg.includes("Security check failed")) {
+        toast.error(t("contact.captchaError"));
+      } else {
+        toast.error(msg || t("contact.fillError"));
+      }
     } finally {
       setIsLoading(false);
     }

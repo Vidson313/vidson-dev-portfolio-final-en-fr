@@ -1,7 +1,7 @@
 import { api } from "@/convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useAction, useMutation } from "convex/react";
+import { useAction } from "convex/react";
 import { motion } from "framer-motion";
 import { Loader2, Mail, Send } from "lucide-react";
 import { useState } from "react";
@@ -25,11 +25,7 @@ export default function Newsletter({
   source?: string;
 }) {
   const { t } = useLang();
-  const subscribe = useMutation(api.subscribers.subscribe);
-  const verifyRecaptcha =
-    typeof useAction === "function"
-      ? useAction(api.recaptcha.verify)
-      : undefined;
+  const subscribe = useAction(api.subscribers.subscribe);
   const [email, setEmail] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [loading, setLoading] = useState(false);
@@ -44,25 +40,28 @@ export default function Newsletter({
     setLoading(true);
     try {
       const recaptchaToken = await executeRecaptcha("newsletter_subscribe");
-      if (recaptchaToken && verifyRecaptcha) {
-        const check = await verifyRecaptcha({ token: recaptchaToken });
-        if (check && !check.success) {
-          toast.error(t("newsletter.captchaError"));
-          setLoading(false);
-          return;
-        }
-      }
 
-      const result = await subscribe({ email: value, source, honeypot });
-      if (result.status === "already") {
+      const result = await subscribe({
+        email: value,
+        source,
+        ...(honeypot ? { honeypot } : {}),
+        ...(recaptchaToken ? { recaptchaToken } : {}),
+      });
+      if (result && result.status === "already") {
         toast.info(t("newsletter.exists"));
       } else {
         toast.success(t("newsletter.success"));
       }
       setEmail("");
+      setHoneypot("");
     } catch (error) {
       console.error("Newsletter subscribe failed:", error);
-      toast.error(t("newsletter.error"));
+      const msg = error instanceof Error ? error.message : "";
+      if (msg.includes("Security check failed")) {
+        toast.error(t("newsletter.captchaError"));
+      } else {
+        toast.error(t("newsletter.error"));
+      }
     } finally {
       setLoading(false);
     }

@@ -1,6 +1,7 @@
-import { action, internalQuery, mutation } from "./_generated/server";
+import { action, internalMutation, internalQuery, mutation } from "./_generated/server";
 import { api, internal } from "./_generated/api";
 import { enforceRateLimit } from "./rateLimit";
+import { verifyRecaptchaToken } from "./recaptcha";
 import { v } from "convex/values";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -21,24 +22,15 @@ export const list = internalQuery({
 });
 
 /**
- * Subscribe an email to the blog newsletter. Idempotent — subscribing an
- * existing address returns `{ status: "already" }` instead of a duplicate.
- * A hidden `honeypot` field silently swallows bots (they get a fake success),
- * and each client IP is capped at a handful of signups per hour.
- * A welcome email is scheduled via the sendWelcome action (a no-op until a
- * RESEND_API_KEY is configured in the Convex environment).
+ * Internal mutation to persist a new subscriber.
+ * Protected behind enforceRateLimit and server-side reCAPTCHA action validation.
  */
-export const subscribe = mutation({
+export const subscribeInternal = internalMutation({
   args: {
     email: v.string(),
     source: v.optional(v.string()),
-    honeypot: v.optional(v.string()),
   },
-  handler: async (ctx, { email, source, honeypot }) => {
-    if (honeypot) {
-      // Bot trap — pretend success, store nothing.
-      return { status: "already" as const };
-    }
+  handler: async (ctx, { email, source }) => {
     await enforceRateLimit(ctx, "subscribers:subscribe");
     const normalized = email.trim().toLowerCase();
     if (!EMAIL_RE.test(normalized) || normalized.length > MAX_EMAIL_LEN) {
@@ -61,6 +53,41 @@ export const subscribe = mutation({
       email: normalized,
     });
     return { status: "subscribed" as const };
+  },
+});
+
+/**
+ * Subscribe an email to the blog newsletter. Idempotent — subscribing an
+ * existing address returns `{ status: "already" }` instead of a duplicate.
+ *
+ * Spam-protected: validates reCAPTCHA v3 server-side before writing, silently
+ * traps bots with a hidden honeypot field, and caps client IP rates.
+ */
+export const subscribe = action({
+  args: {
+    email: v.string(),
+    source: v.optional(v.string()),
+    honeypot: v.optional(v.string()),
+    recaptchaToken: v.optional(v.string()),
+  },
+  handler: async (
+    ctx,
+    args,
+  ): Promise<{ status: "already" | "subscribed" }> => {
+    if (args.honeypot) {
+      // Bot trap — pretend success, store nothing.
+      return { status: "already" as const };
+    }
+
+    const isHuman = await verifyRecaptchaToken(args.recaptchaToken);
+    if (!isHuman) {
+      throw new Error("Security check failed. Please try again.");
+    }
+
+    return await ctx.runMutation(internal.subscribers.subscribeInternal, {
+      email: args.email,
+      source: args.source,
+    });
   },
 });
 
@@ -215,7 +242,7 @@ export const notifyNewPost = action({
     const BATCH = 10;
     for (let i = 0; i < subscribers.length; i += BATCH) {
       const results = await Promise.all(
-        subscribers.slice(i, i + BATCH).map((s) => sendOne(s.email)),
+        subscribers.slice(i, i + BATCH).map((s: { email: string }) => sendOne(s.email)),
       );
       sent += results.filter(Boolean).length;
     }
