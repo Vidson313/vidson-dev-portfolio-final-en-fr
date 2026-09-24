@@ -9,7 +9,7 @@ import { getAdminToken } from "@/lib/admin-session";
 import { useLang, type Lang } from "@/lib/i18n";
 import { useQuery } from "convex/react";
 import { ChevronDown, Shield, Sparkles } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { useContactModal } from "@/components/landing/ContactModal";
 import { AnimatePresence, motion } from "framer-motion";
@@ -120,7 +120,34 @@ export default function Navbar() {
   );
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const contactModal = useContactModal();
+
+  const handleDropdownEnter = () => {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+      hoverTimeoutRef.current = null;
+    }
+    setMoreOpen(true);
+  };
+
+  const handleDropdownLeave = () => {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+    }
+    hoverTimeoutRef.current = setTimeout(() => {
+      setMoreOpen(false);
+    }, 180);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (hoverTimeoutRef.current) {
+        clearTimeout(hoverTimeoutRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -201,19 +228,29 @@ export default function Navbar() {
                   {t(link.label)}
                 </button>
               ))}
-              <DropdownMenu>
-                <DropdownMenuTrigger className="group inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[13.5px] font-medium text-zinc-400 outline-none transition-all duration-200 hover:bg-white/[0.06] hover:text-white data-[state=open]:bg-white/[0.08] data-[state=open]:text-white">
+              <DropdownMenu open={moreOpen} onOpenChange={setMoreOpen}>
+                <DropdownMenuTrigger
+                  onMouseEnter={handleDropdownEnter}
+                  onMouseLeave={handleDropdownLeave}
+                  className="group inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[13.5px] font-medium text-zinc-400 outline-none transition-all duration-200 hover:bg-white/[0.06] hover:text-white data-[state=open]:bg-white/[0.08] data-[state=open]:text-white"
+                >
                   {t("nav.more")}
                   <ChevronDown className="size-3.5 transition-transform duration-300 ease-out group-data-[state=open]:rotate-180" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
                   align="center"
+                  sideOffset={8}
+                  onMouseEnter={handleDropdownEnter}
+                  onMouseLeave={handleDropdownLeave}
                   className="min-w-44 border-white/10 bg-zinc-950/95 p-1.5 text-zinc-300 shadow-2xl backdrop-blur-2xl"
                 >
                   {moreLinks.map((link) => (
                     <DropdownMenuItem
                       key={link.label}
-                      onSelect={() => handleNav(link.href)}
+                      onSelect={() => {
+                        setMoreOpen(false);
+                        handleNav(link.href);
+                      }}
                       className="cursor-pointer rounded-lg text-[13px] transition-colors focus:bg-white/10 focus:text-orange-300"
                     >
                       {t(link.label)}

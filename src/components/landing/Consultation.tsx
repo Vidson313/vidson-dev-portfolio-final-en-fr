@@ -8,12 +8,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useMutation } from "convex/react";
+import { useAction, useMutation } from "convex/react";
 import { motion } from "framer-motion";
 import { CalendarCheck, CheckCircle2, Loader2, PhoneCall } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { useLang } from "@/lib/i18n";
+import { executeRecaptcha } from "@/lib/recaptcha";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -27,12 +28,17 @@ const fadeUp = {
 export default function Consultation() {
   const { t, dict } = useLang();
   const createConsultation = useMutation(api.consultations.create);
+  const verifyRecaptcha =
+    typeof useAction === "function"
+      ? useAction(api.recaptcha.verify)
+      : undefined;
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState("");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   const minDate = useMemo(() => {
@@ -49,13 +55,31 @@ export default function Consultation() {
     }
     setIsLoading(true);
     try {
-      await createConsultation({ name, email, topic, date, time });
+      const recaptchaToken = await executeRecaptcha("consultation_booking");
+      if (recaptchaToken && verifyRecaptcha) {
+        const check = await verifyRecaptcha({ token: recaptchaToken });
+        if (check && !check.success) {
+          toast.error(t("consult.captchaError"));
+          setIsLoading(false);
+          return;
+        }
+      }
+
+      await createConsultation({
+        name,
+        email,
+        topic,
+        date,
+        time,
+        ...(honeypot ? { honeypot } : {}),
+      });
       toast.success(t("consult.success"));
       setName("");
       setEmail("");
       setTopic("");
       setDate("");
       setTime("");
+      setHoneypot("");
     } catch (error) {
       console.error("Failed to book consultation:", error);
       toast.error(
@@ -131,6 +155,16 @@ export default function Consultation() {
             className="rounded-2xl border border-white/10 bg-zinc-900/60 p-6 shadow-2xl backdrop-blur-xl sm:p-8"
           >
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              <input
+                type="text"
+                name="website"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-[9999px] h-px w-px opacity-0"
+              />
               <div className="grid gap-4 sm:grid-cols-2">
                 <Input
                   name="name"

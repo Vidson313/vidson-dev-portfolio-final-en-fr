@@ -9,12 +9,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { useMutation } from "convex/react";
+import { useAction, useMutation } from "convex/react";
 import { motion } from "framer-motion";
 import { Loader2, MessageCircle, Send, UserRound } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useLang } from "@/lib/i18n";
+import { executeRecaptcha } from "@/lib/recaptcha";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -28,10 +29,15 @@ const fadeUp = {
 export default function Contact() {
   const { t, dict } = useLang();
   const createInquiry = useMutation(api.inquiries.create);
+  const verifyRecaptcha =
+    typeof useAction === "function"
+      ? useAction(api.recaptcha.verify)
+      : undefined;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [service, setService] = useState("");
   const [message, setMessage] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -42,12 +48,29 @@ export default function Contact() {
     }
     setIsLoading(true);
     try {
-      await createInquiry({ name, email, service, message });
+      const recaptchaToken = await executeRecaptcha("contact_form");
+      if (recaptchaToken && verifyRecaptcha) {
+        const check = await verifyRecaptcha({ token: recaptchaToken });
+        if (check && !check.success) {
+          toast.error(t("contact.captchaError"));
+          setIsLoading(false);
+          return;
+        }
+      }
+
+      await createInquiry({
+        name,
+        email,
+        service,
+        message,
+        ...(honeypot ? { honeypot } : {}),
+      });
       toast.success(t("contact.success"));
       setName("");
       setEmail("");
       setService("");
       setMessage("");
+      setHoneypot("");
     } catch (error) {
       console.error("Failed to submit inquiry:", error);
       toast.error(
@@ -124,6 +147,16 @@ export default function Contact() {
           className="mx-auto mt-14 max-w-2xl scroll-mt-28 rounded-2xl border border-white/10 bg-zinc-900/60 p-6 shadow-2xl backdrop-blur-xl sm:p-9"
         >
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+            <input
+              type="text"
+              name="website"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-[9999px] h-px w-px opacity-0"
+            />
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="relative">
                 <UserRound className="absolute start-4 top-1/2 size-4 -translate-y-1/2 text-zinc-500" />

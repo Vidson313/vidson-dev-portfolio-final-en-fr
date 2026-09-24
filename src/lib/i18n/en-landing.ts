@@ -167,6 +167,7 @@ export const enLanding = {
     submitting: "Booking...",
     success: "Consultation booked! I'll confirm your slot by email.",
     fillError: "Please fill in every field.",
+    captchaError: "Security check failed. Please try again.",
     topics: [
       "Landing Page",
       "E-Commerce & Corporate",
@@ -199,6 +200,7 @@ export const enLanding = {
     sending: "Sending...",
     success: "Message sent — I'll get back to you within 24 hours!",
     fillError: "Please fill in every field before sending.",
+    captchaError: "Security check failed. Please try again.",
   },
   footer: {
     bio: "Full Stack Developer & AI Engineer — building custom web applications, e-commerce platforms and AI-powered solutions with precision and care.",
@@ -243,6 +245,7 @@ export const enLanding = {
     success: "You're subscribed! Watch your inbox for the welcome email.",
     exists: "You're already on the list — welcome back!",
     invalid: "Please enter a valid email address.",
+    captchaError: "Security check failed. Please try again.",
     error: "Something went wrong. Please try again.",
     small: "No spam — just new posts. Unsubscribe anytime.",
   },

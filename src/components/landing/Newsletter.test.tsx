@@ -7,6 +7,7 @@ import { toast } from "sonner";
 const mockSubscribe = vi.fn();
 vi.mock("convex/react", () => ({
   useMutation: () => mockSubscribe,
+  useAction: () => vi.fn(),
 }));
 
 // Mock sonner toast
