@@ -1,6 +1,9 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
-import { mutation, query } from "./_generated/server";
+import { action, internalMutation, query } from "./_generated/server";
+import { internal } from "./_generated/api";
+import type { Id } from "./_generated/dataModel";
 import { enforceRateLimit } from "./rateLimit";
+import { verifyRecaptchaToken } from "./recaptcha";
 import { v } from "convex/values";
 
 export const SERVICES = [
@@ -15,23 +18,17 @@ export const SERVICES = [
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
- * Submit a project brief from the public contact form. Spam-protected: a
- * hidden `honeypot` field silently swallows bots, inputs are length-capped,
- * and each client IP is capped at a handful of briefs per hour.
+ * Internal mutation to insert project brief into database.
+ * Protected behind enforceRateLimit and server-side reCAPTCHA action validation.
  */
-export const create = mutation({
+export const createInternal = internalMutation({
   args: {
     name: v.string(),
     email: v.string(),
     service: v.string(),
     message: v.string(),
-    honeypot: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
-    if (args.honeypot) return null; // bot trap — pretend success, store nothing
-
-    // After the honeypot (bots must not learn the limit) but before any
-    // validation, so a flood of malformed requests is throttled too.
     await enforceRateLimit(ctx, "inquiries:create");
 
     const name = args.name.trim();
@@ -55,6 +52,41 @@ export const create = mutation({
       message,
       status: "new",
       createdAt: Date.now(),
+    });
+  },
+});
+
+/**
+ * Submit a project brief from the public contact form.
+ *
+ * Spam-protected: validates reCAPTCHA v3 server-side before writing, silently
+ * traps bots with a hidden honeypot field, and caps client IP rates.
+ */
+export const create = action({
+  args: {
+    name: v.string(),
+    email: v.string(),
+    service: v.string(),
+    message: v.string(),
+    honeypot: v.optional(v.string()),
+    recaptchaToken: v.optional(v.string()),
+  },
+  handler: async (
+    ctx,
+    args,
+  ): Promise<Id<"projectInquiries"> | null> => {
+    if (args.honeypot) return null; // bot trap — pretend success, store nothing
+
+    const isHuman = await verifyRecaptchaToken(args.recaptchaToken);
+    if (!isHuman) {
+      throw new Error("Security check failed. Please try again.");
+    }
+
+    return await ctx.runMutation(internal.inquiries.createInternal, {
+      name: args.name,
+      email: args.email,
+      service: args.service,
+      message: args.message,
     });
   },
 });

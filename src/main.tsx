@@ -1,6 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import { RequireAdmin } from "@/components/RequireAdmin";
 import { LanguageProvider } from "@/lib/i18n";
+import { loadRecaptchaScript } from "@/lib/recaptcha";
 import { VlyToolbar } from "../vly-toolbar-readonly.tsx";
 import { ConvexAuthProvider } from "@convex-dev/auth/react";
 import { ConvexReactClient } from "convex/react";
@@ -102,6 +103,11 @@ const convexUrl =
   (import.meta.env.VITE_CONVEX_URL as string | undefined) ||
   "https://dummy.convex.cloud";
 const convex = new ConvexReactClient(convexUrl);
+
+// Preload Google reCAPTCHA v3 on site entry so badge displays and telemetry warms up
+if (typeof window !== "undefined") {
+  loadRecaptchaScript();
+}
 
 function RouteSyncer() {
   const location = useLocation();

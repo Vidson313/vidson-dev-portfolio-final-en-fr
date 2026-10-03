@@ -17,7 +17,8 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useLang } from "@/lib/i18n";
-import { useMutation } from "convex/react";
+import { executeRecaptcha } from "@/lib/recaptcha";
+import { useAction } from "convex/react";
 import { CalendarClock, Loader2, Send, UserRound } from "lucide-react";
 import { createContext, useContext, useMemo, useState } from "react";
 import type { ReactNode } from "react";
@@ -67,11 +68,12 @@ function ContactModal({
   onOpenChange: (open: boolean) => void;
 }) {
   const { t, dict, dir } = useLang();
-  const createInquiry = useMutation(api.inquiries.create);
+  const createInquiry = useAction(api.inquiries.create);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [service, setService] = useState("");
   const [message, setMessage] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -82,18 +84,31 @@ function ContactModal({
     }
     setIsLoading(true);
     try {
-      await createInquiry({ name, email, service, message });
+      const recaptchaToken = await executeRecaptcha("contact_modal");
+
+      await createInquiry({
+        name,
+        email,
+        service,
+        message,
+        ...(honeypot ? { honeypot } : {}),
+        ...(recaptchaToken ? { recaptchaToken } : {}),
+      });
       toast.success(t("contact.success"));
       setName("");
       setEmail("");
       setService("");
       setMessage("");
+      setHoneypot("");
       onOpenChange(false);
     } catch (error) {
       console.error("Failed to submit inquiry:", error);
-      toast.error(
-        error instanceof Error ? error.message : t("contact.fillError"),
-      );
+      const msg = error instanceof Error ? error.message : "";
+      if (msg.includes("Security check failed")) {
+        toast.error(t("contact.captchaError"));
+      } else {
+        toast.error(msg || t("contact.fillError"));
+      }
     } finally {
       setIsLoading(false);
     }
@@ -117,6 +132,16 @@ function ContactModal({
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="mt-2 flex flex-col gap-3.5">
+          <input
+            type="text"
+            name="website"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-[9999px] h-px w-px opacity-0"
+          />
           <div className="relative">
             <UserRound className="absolute start-4 top-1/2 size-4 -translate-y-1/2 text-zinc-500" />
             <Input

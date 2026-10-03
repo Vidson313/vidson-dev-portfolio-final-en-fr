@@ -1,12 +1,13 @@
 import { api } from "@/convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useMutation } from "convex/react";
+import { useAction } from "convex/react";
 import { motion } from "framer-motion";
 import { Loader2, Mail, Send } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useLang } from "@/lib/i18n";
+import { executeRecaptcha } from "@/lib/recaptcha";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -24,7 +25,7 @@ export default function Newsletter({
   source?: string;
 }) {
   const { t } = useLang();
-  const subscribe = useMutation(api.subscribers.subscribe);
+  const subscribe = useAction(api.subscribers.subscribe);
   const [email, setEmail] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [loading, setLoading] = useState(false);
@@ -38,16 +39,29 @@ export default function Newsletter({
     }
     setLoading(true);
     try {
-      const result = await subscribe({ email: value, source, honeypot });
-      if (result.status === "already") {
+      const recaptchaToken = await executeRecaptcha("newsletter_subscribe");
+
+      const result = await subscribe({
+        email: value,
+        source,
+        ...(honeypot ? { honeypot } : {}),
+        ...(recaptchaToken ? { recaptchaToken } : {}),
+      });
+      if (result && result.status === "already") {
         toast.info(t("newsletter.exists"));
       } else {
         toast.success(t("newsletter.success"));
       }
       setEmail("");
+      setHoneypot("");
     } catch (error) {
       console.error("Newsletter subscribe failed:", error);
-      toast.error(t("newsletter.error"));
+      const msg = error instanceof Error ? error.message : "";
+      if (msg.includes("Security check failed")) {
+        toast.error(t("newsletter.captchaError"));
+      } else {
+        toast.error(t("newsletter.error"));
+      }
     } finally {
       setLoading(false);
     }
