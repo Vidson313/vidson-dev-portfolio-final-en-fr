@@ -400,6 +400,12 @@ export const enLanding = {
     close: "Close",
     orBook: "Prefer to talk? Book a free call",
   },
+  /** Generic 404 page copy (keyed at the top level, used by NotFound). */
+  notFound: {
+    title: "This page doesn't exist",
+    desc: "The link you followed may be broken — or the page was moved.",
+    home: "Back to home",
+  },
 };
 
 export type EnLanding = typeof enLanding;

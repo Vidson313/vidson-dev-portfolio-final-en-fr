@@ -396,4 +396,10 @@ export const faLanding: EnLanding = {
     close: "بستن",
     orBook: "ترجیح می‌دهید صحبت کنیم؟ یک تماس رایگان رزرو کنید",
   },
+  /** Generic 404 page copy (keyed at the top level, used by NotFound). */
+  notFound: {
+    title: "این صفحه وجود ندارد",
+    desc: "لینکی که دنبال کردید ممکن است خراب باشد — یا صفحه جابه‌جا شده است.",
+    home: "بازگشت به خانه",
+  },
 };
