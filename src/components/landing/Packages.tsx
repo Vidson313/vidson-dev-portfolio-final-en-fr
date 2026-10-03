@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
+import { Check, Clock, CreditCard, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { useLang } from "@/lib/i18n";
+import { useContactModal } from "./ContactModal";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -28,9 +29,19 @@ const PRICES: Record<
 export default function Packages() {
   const { t, dict } = useLang();
   const [tier, setTier] = useState<"standard" | "enterprise">("standard");
+  const contactModal = useContactModal();
 
   const scrollTo = (selector: string) =>
     document.querySelector(selector)?.scrollIntoView({ behavior: "smooth" });
+
+  const handleSelectPlan = (planKey: PlanKey) => {
+    const serviceTitle = t(`packages.${planKey}Title`);
+    if (contactModal) {
+      contactModal.open(serviceTitle);
+    } else {
+      scrollTo("#contact");
+    }
+  };
 
   return (
     <section id="packages" className="relative scroll-mt-24 py-24 sm:py-28">
@@ -140,7 +151,7 @@ export default function Packages() {
 
                 <button
                   type="button"
-                  onClick={() => scrollTo("#contact")}
+                  onClick={() => handleSelectPlan(planKey)}
                   className={`mt-8 inline-flex h-11 w-full items-center justify-center rounded-full text-sm font-semibold transition-all hover:-translate-y-0.5 ${
                     featured
                       ? "bg-white text-black shadow-lg shadow-white/10 hover:shadow-white/20"
@@ -165,12 +176,41 @@ export default function Packages() {
           {t("packages.notSure")}{" "}
           <button
             type="button"
-            onClick={() => scrollTo("#contact")}
+            onClick={() => {
+              if (contactModal) {
+                contactModal.open();
+              } else {
+                scrollTo("#contact");
+              }
+            }}
             className="text-orange-400 underline-offset-4 hover:underline"
           >
             {t("packages.describe")}
           </button>
         </motion.p>
+
+        {/* High-trust assurance indicators */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-60px" }}
+          custom={5}
+          className="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs text-zinc-400 sm:gap-8"
+        >
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="size-4 text-emerald-400" />
+            <span>{t("packages.trustContract")}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <CreditCard className="size-4 text-orange-400" />
+            <span>{t("packages.trustPayment")}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Clock className="size-4 text-amber-400" />
+            <span>{t("packages.trustMilestone")}</span>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

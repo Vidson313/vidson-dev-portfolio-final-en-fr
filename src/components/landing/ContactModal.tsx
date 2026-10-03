@@ -20,12 +20,12 @@ import { useLang } from "@/lib/i18n";
 import { executeRecaptcha } from "@/lib/recaptcha";
 import { useAction } from "convex/react";
 import { CalendarClock, Loader2, Send, UserRound } from "lucide-react";
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { toast } from "sonner";
 
 type ContactModalApi = {
-  open: () => void;
+  open: (defaultService?: string) => void;
   close: () => void;
 };
 
@@ -33,9 +33,8 @@ const ContactModalContext = createContext<ContactModalApi | null>(null);
 
 /**
  * Any component under the provider can pop the contact form open without
- * threading props through the whole page. Returns null outside the provider —
- * the navbar renders on every route, but the modal only lives on the landing
- * page, so callers fall back to navigating to the contact section instead.
+ * threading props through the whole page. Accepts an optional defaultService
+ * so package cards or quick action buttons can pre-select the relevant tier.
  */
 export function useContactModal() {
   return useContext(ContactModalContext);
@@ -43,16 +42,27 @@ export function useContactModal() {
 
 export function ContactModalProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [initialService, setInitialService] = useState("");
 
   const value = useMemo<ContactModalApi>(
-    () => ({ open: () => setIsOpen(true), close: () => setIsOpen(false) }),
+    () => ({
+      open: (defaultService?: string) => {
+        setInitialService(defaultService || "");
+        setIsOpen(true);
+      },
+      close: () => setIsOpen(false),
+    }),
     [],
   );
 
   return (
     <ContactModalContext.Provider value={value}>
       {children}
-      <ContactModal isOpen={isOpen} onOpenChange={setIsOpen} />
+      <ContactModal
+        isOpen={isOpen}
+        onOpenChange={setIsOpen}
+        initialService={initialService}
+      />
     </ContactModalContext.Provider>
   );
 }
@@ -63,18 +73,28 @@ const inputClass =
 function ContactModal({
   isOpen,
   onOpenChange,
+  initialService = "",
 }: {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
+  initialService?: string;
 }) {
   const { t, dict, dir } = useLang();
   const createInquiry = useAction(api.inquiries.create);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [service, setService] = useState("");
+  const [service, setService] = useState(initialService);
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      if (initialService) {
+        setService(initialService);
+      }
+    }
+  }, [isOpen, initialService]);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

@@ -128,6 +128,9 @@ export const enLanding = {
       "Not sure which package fits? Describe your project and get a tailored quote within 24 hours.",
     describe: "Describe your project",
     from: "from",
+    trustMilestone: "Milestone-based delivery payments aligned to progress",
+    trustPayment: "Flexible settlement: USD, EUR, Crypto (USDT) & Local Wire",
+    trustContract: "Strict NDA, milestone contract, and post-launch bug warranty",
   },
   faq: {
     title: "Frequently Asked Questions",
