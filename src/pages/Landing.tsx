@@ -13,6 +13,7 @@ import Packages from "@/components/landing/Packages";
 import Portfolio from "@/components/landing/Portfolio";
 import Process from "@/components/landing/Process";
 import Skills from "@/components/landing/Skills";
+import StickyMobileCta from "@/components/landing/StickyMobileCta";
 import Testimonials from "@/components/landing/Testimonials";
 import { useEffect } from "react";
 import { useLocation } from "react-router";
@@ -32,32 +33,42 @@ export default function Landing() {
   }, [location.hash]);
 
   return (
-    // The provider wraps the navbar too, so its "contact me" buttons can open
-    // the modal from anywhere on the page.
+    // The provider wraps the navbar and modal so any CTA button on the page
+    // can open the modal pre-filled with the chosen service.
     <ContactModalProvider>
       <div className="min-h-screen bg-background text-foreground antialiased">
         <Navbar />
         <main>
-          {/* Attract → know the person → why choose them → proof of work →
-              how the work runs → capability → price → social proof → doubts
-              → stay in touch → act. */}
+          {/* Strategic Psychological Conversion Funnel:
+              1. Hook & Authority (Hero)
+              2. Immediate Proof of Output (Portfolio)
+              3. Persona & Engineering Depth (About & Expertise)
+              4. Competitive Advantage (Benefits)
+              5. De-risked Execution & Capability (Process & Skills)
+              6. Social Validation & Perceived Value Anchor (Testimonials)
+              7. Transparent Investment with 1-Click Pre-fill (Packages)
+              8. Objection Handling & Risk Reversal (FAQ)
+              9. Low-Friction Strategy Bridge (Consultation)
+              10. High-Intent Inquiry (Contact)
+              11. Long-Tail Lead Nurture / Catch-Exit (Newsletter) */}
           <Hero />
+          <Portfolio />
           <About />
           <div className="relative">
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
             <Expertise />
           </div>
           <Benefits />
-          <Portfolio />
           <Process />
           <Skills />
-          <Packages />
           <Testimonials />
+          <Packages />
           <FAQ />
           <Consultation />
-          <Newsletter source="landing" />
           <Contact />
+          <Newsletter source="landing" />
         </main>
+        <StickyMobileCta />
         <Footer />
       </div>
     </ContactModalProvider>

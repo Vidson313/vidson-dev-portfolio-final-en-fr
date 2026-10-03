@@ -25,7 +25,19 @@ const fadeUp = {
 const TIMELINE_ICONS = [Briefcase, GraduationCap, Award, Sparkles];
 
 export default function About() {
-  const { t, dict } = useLang();
+  const { t, dict, dir } = useLang();
+
+  const rawWhatsapp = (
+    import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined
+  )?.replace(/[^0-9]/g, "");
+
+  const whatsappHref = rawWhatsapp
+    ? `https://wa.me/${rawWhatsapp}?text=${encodeURIComponent(
+        dir === "rtl"
+          ? "سلام امین جان، برای سفارش و استعلام پروژه در سایت VIDSON.DEV پیام می‌دهم."
+          : "Hi Amin, I'd like to discuss a project via VIDSON.DEV.",
+      )}`
+    : null;
 
   return (
     <div className="min-h-screen bg-black text-foreground antialiased">
@@ -245,15 +257,25 @@ export default function About() {
                 <Mail className="size-4" />
                 {t("about.contact")}
               </Link>
-              <a
-                href="https://wa.me/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/20 bg-black/40 px-6 text-sm font-medium text-white backdrop-blur transition-all hover:border-emerald-400/50 hover:bg-emerald-500/10 hover:text-emerald-300"
-              >
-                <MessageCircle className="size-4" />
-                {t("contact.whatsapp")}
-              </a>
+              {whatsappHref ? (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-12 items-center gap-2 rounded-full border border-white/20 bg-black/40 px-6 text-sm font-medium text-white backdrop-blur transition-all hover:border-emerald-400/50 hover:bg-emerald-500/10 hover:text-emerald-300"
+                >
+                  <MessageCircle className="size-4" />
+                  {t("contact.whatsapp")}
+                </a>
+              ) : (
+                <Link
+                  to="/#contact"
+                  className="inline-flex h-12 items-center gap-2 rounded-full border border-white/20 bg-black/40 px-6 text-sm font-medium text-white backdrop-blur transition-all hover:border-emerald-400/50 hover:bg-emerald-500/10 hover:text-emerald-300"
+                >
+                  <MessageCircle className="size-4" />
+                  {t("contact.whatsapp")}
+                </Link>
+              )}
             </div>
           </motion.div>
         </div>

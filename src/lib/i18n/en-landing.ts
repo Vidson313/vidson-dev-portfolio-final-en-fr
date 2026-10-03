@@ -128,6 +128,9 @@ export const enLanding = {
       "Not sure which package fits? Describe your project and get a tailored quote within 24 hours.",
     describe: "Describe your project",
     from: "from",
+    trustMilestone: "Milestone-based delivery payments aligned to progress",
+    trustPayment: "Flexible settlement: USD, EUR, Crypto (USDT) & Local Wire",
+    trustContract: "Strict NDA, milestone contract, and post-launch bug warranty",
   },
   faq: {
     title: "Frequently Asked Questions",
@@ -396,6 +399,12 @@ export const enLanding = {
       "Tell me what you're building. I reply to every message within one working day.",
     close: "Close",
     orBook: "Prefer to talk? Book a free call",
+  },
+  /** Generic 404 page copy (keyed at the top level, used by NotFound). */
+  notFound: {
+    title: "This page doesn't exist",
+    desc: "The link you followed may be broken — or the page was moved.",
+    home: "Back to home",
   },
 };
 
