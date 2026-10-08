@@ -20,7 +20,7 @@ import { useLang } from "@/lib/i18n";
 import { executeRecaptcha } from "@/lib/recaptcha";
 import { useAction } from "convex/react";
 import { CalendarClock, Loader2, Send, UserRound } from "lucide-react";
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { toast } from "sonner";
 
@@ -43,11 +43,15 @@ export function useContactModal() {
 export function ContactModalProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [initialService, setInitialService] = useState("");
+  // Bumped on every open so the modal remounts with a clean slate — this
+  // seeds `initialService` at mount time instead of syncing it in an effect.
+  const [openSeq, setOpenSeq] = useState(0);
 
   const value = useMemo<ContactModalApi>(
     () => ({
       open: (defaultService?: string) => {
         setInitialService(defaultService || "");
+        setOpenSeq((seq) => seq + 1);
         setIsOpen(true);
       },
       close: () => setIsOpen(false),
@@ -59,6 +63,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
     <ContactModalContext.Provider value={value}>
       {children}
       <ContactModal
+        key={openSeq}
         isOpen={isOpen}
         onOpenChange={setIsOpen}
         initialService={initialService}
@@ -87,14 +92,6 @@ function ContactModal({
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-
-  useEffect(() => {
-    if (isOpen) {
-      if (initialService) {
-        setService(initialService);
-      }
-    }
-  }, [isOpen, initialService]);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

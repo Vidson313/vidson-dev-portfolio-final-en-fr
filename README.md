@@ -2,32 +2,47 @@
 
 This project uses the following tech stack:
 - Vite
-- Typescript
+- TypeScript
 - React Router v7 (all imports from `react-router` instead of `react-router-dom`)
 - React 19 (for frontend components)
-- Tailwind v4 (for styling)
-- Shadcn UI (for UI components library)
-- Lucide Icons (for icons)
-- Convex (for backend & database)
-- Convex Auth (for authentication)
-- Framer Motion (for animations)
-- Three js (for 3d models)
+- Tailwind CSS v4 (for styling)
+- shadcn/ui (UI components)
+- Lucide Icons
+- Convex (realtime backend & database)
+- Convex Auth (authentication)
+- Framer Motion (animations)
 
-All relevant files live in the 'src' directory.
+All application source code lives in the `src/` directory.
 
-Use bun for the package manager.
+Package manager: **npm** (`npm install`, `npm run dev`, `npm run build`, `npm test`).
 
 ## Setup
 
-This project is set up already and running on a cloud environment, as well as a convex development in the sandbox.
+```bash
+npm install
+npm run dev
+```
+
+For Convex backend syncing and environment configuration:
+
+```bash
+npx convex dev
+```
 
 ## Environment Variables
 
-The project is set up with project specific CONVEX_DEPLOYMENT and VITE_CONVEX_URL environment variables on the client side.
+Client-side variables (set in `.env.local` for local dev, or in Vercel for production):
 
-The convex server has a separate set of environment variables that are accessible by the convex backend.
+- `VITE_CONVEX_URL`: Convex deployment URL (`https://<project>.convex.cloud`)
+- `VITE_RECAPTCHA_SITE_KEY`: Google reCAPTCHA v3 public site key
+- `VITE_VLY_APP_ID` / `VITE_VLY_MONITORING_URL`: Vly telemetry (optional)
 
-Currently, these variables include auth-specific keys: JWKS, JWT_PRIVATE_KEY, and SITE_URL.
+Convex server-side environment variables (set via `npx convex env set` or the Convex dashboard):
+
+- `RECAPTCHA_SECRET_KEY`: Secret key for server-side verification of reCAPTCHA tokens
+- `ADMIN_USERNAME` / `ADMIN_PASSWORD` / `ADMIN_EMAILS`: Credentials guarding `/admin`
+- `RESEND_API_KEY` / `RESEND_EMAIL_FROM`: Resend email integration for newsletter and replies
+- `SITE_URL`: Canonical public site URL (used in email unsubscribe links)
 
 
 # Using Authentication (Important!)

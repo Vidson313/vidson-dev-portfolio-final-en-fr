@@ -103,5 +103,8 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./src/tests/setup.ts"],
     css: false,
+    // user-event interactions (typing + clicking options) are slow under
+    // parallel load; 5s default caused a flaky timeout in Consultation.test.
+    testTimeout: 15000,
   },
 });

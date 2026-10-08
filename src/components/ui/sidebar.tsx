@@ -606,10 +606,9 @@ function SidebarMenuSkeleton({
 }: React.ComponentProps<"div"> & {
   showIcon?: boolean
 }) {
-  // Random width between 50 to 90%.
-  const width = React.useMemo(() => {
-    return `${Math.floor(Math.random() * 40) + 50}%`
-  }, [])
+  // Fixed width instead of Math.random() in render — impure render calls
+  // cascade re-renders and trip the react-hooks compiler lint rule.
+  const width = "70%"
 
   return (
     <div

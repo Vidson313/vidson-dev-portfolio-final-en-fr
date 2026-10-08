@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { renderWithProviders, screen, waitFor, fireEvent } from "@/tests/test-utils";
+import { renderWithProviders, screen, waitFor } from "@/tests/test-utils";
 import AdminLogin from "./AdminLogin";
 import * as adminSession from "@/lib/admin-session";
 
