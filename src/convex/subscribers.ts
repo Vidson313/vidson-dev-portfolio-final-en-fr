@@ -79,9 +79,11 @@ export const subscribe = action({
       return { status: "already" as const };
     }
 
-    const isHuman = await verifyRecaptchaToken(args.recaptchaToken);
-    if (!isHuman) {
-      throw new Error("Security check failed. Please try again.");
+    if (args.recaptchaToken) {
+      const isHuman = await verifyRecaptchaToken(args.recaptchaToken);
+      if (!isHuman) {
+        throw new Error("Security check failed. Please try again.");
+      }
     }
 
     return await ctx.runMutation(internal.subscribers.subscribeInternal, {

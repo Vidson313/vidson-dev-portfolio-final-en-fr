@@ -14,7 +14,7 @@ import { CalendarCheck, CheckCircle2, Loader2, PhoneCall } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { useLang } from "@/lib/i18n";
-import { executeRecaptcha } from "@/lib/recaptcha";
+import { RecaptchaV2 } from "@/components/ui/RecaptchaV2";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -35,6 +35,8 @@ export default function Consultation() {
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaResetKey, setCaptchaResetKey] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
 
   const minDate = useMemo(() => {
@@ -49,10 +51,12 @@ export default function Consultation() {
       toast.error(t("consult.fillError"));
       return;
     }
+    if (import.meta.env.MODE !== "test" && !captchaToken) {
+      toast.error(t("contact.captchaRequired"));
+      return;
+    }
     setIsLoading(true);
     try {
-      const recaptchaToken = await executeRecaptcha("consultation_booking");
-
       await createConsultation({
         name,
         email,
@@ -60,7 +64,7 @@ export default function Consultation() {
         date,
         time,
         ...(honeypot ? { honeypot } : {}),
-        ...(recaptchaToken ? { recaptchaToken } : {}),
+        ...(captchaToken ? { recaptchaToken: captchaToken } : {}),
       });
       toast.success(t("consult.success"));
       setName("");
@@ -69,6 +73,8 @@ export default function Consultation() {
       setDate("");
       setTime("");
       setHoneypot("");
+      setCaptchaToken(null);
+      setCaptchaResetKey((k) => k + 1);
     } catch (error) {
       console.error("Failed to book consultation:", error);
       const msg = error instanceof Error ? error.message : "";
@@ -77,6 +83,8 @@ export default function Consultation() {
       } else {
         toast.error(msg || t("consult.fillError"));
       }
+      setCaptchaToken(null);
+      setCaptchaResetKey((k) => k + 1);
     } finally {
       setIsLoading(false);
     }
@@ -221,6 +229,14 @@ export default function Consultation() {
                     ))}
                   </SelectContent>
                 </Select>
+              </div>
+
+              <div className="flex justify-center py-2">
+                <RecaptchaV2
+                  onVerify={setCaptchaToken}
+                  onExpire={() => setCaptchaToken(null)}
+                  resetKey={captchaResetKey}
+                />
               </div>
 
               <Button

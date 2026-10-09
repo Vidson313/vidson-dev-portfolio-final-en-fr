@@ -7,7 +7,6 @@ import { Loader2, Mail, Send } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useLang } from "@/lib/i18n";
-import { executeRecaptcha } from "@/lib/recaptcha";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -39,13 +38,10 @@ export default function Newsletter({
     }
     setLoading(true);
     try {
-      const recaptchaToken = await executeRecaptcha("newsletter_subscribe");
-
       const result = await subscribe({
         email: value,
         source,
         ...(honeypot ? { honeypot } : {}),
-        ...(recaptchaToken ? { recaptchaToken } : {}),
       });
       if (result && result.status === "already") {
         toast.info(t("newsletter.exists"));

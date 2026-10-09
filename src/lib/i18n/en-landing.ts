@@ -203,6 +203,7 @@ export const enLanding = {
     sending: "Sending...",
     success: "Message sent — I'll get back to you within 24 hours!",
     fillError: "Please fill in every field before sending.",
+    captchaRequired: "Please verify that you are not a robot.",
     captchaError: "Security check failed. Please try again.",
   },
   footer: {

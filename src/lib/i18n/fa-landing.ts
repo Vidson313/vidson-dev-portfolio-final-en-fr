@@ -205,6 +205,7 @@ export const faLanding: EnLanding = {
     sending: "در حال ارسال...",
     success: "پیام ارسال شد — تا ۲۴ ساعت آینده پاسخ می‌دهم!",
     fillError: "لطفاً همه فیلدها را پر کنید.",
+    captchaRequired: "لطفاً گزینه «من ربات نیستم» را تأیید کنید.",
     captchaError: "تأیید امنیتی ناموفق بود. لطفاً دوباره تلاش کنید.",
   },
   footer: {
