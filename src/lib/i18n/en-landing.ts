@@ -249,6 +249,7 @@ export const enLanding = {
     success: "You're subscribed! Watch your inbox for the welcome email.",
     exists: "You're already on the list — welcome back!",
     invalid: "Please enter a valid email address.",
+    captchaRequired: "Please verify that you are not a robot.",
     captchaError: "Security check failed. Please try again.",
     error: "Something went wrong. Please try again.",
     small: "No spam — just new posts. Unsubscribe anytime.",

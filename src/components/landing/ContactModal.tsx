@@ -218,8 +218,10 @@ function ContactModal({
 
           <div className="flex justify-center py-2">
             <RecaptchaV2
-              onVerify={setCaptchaToken}
-              onExpire={() => setCaptchaToken(null)}
+              onVerify={(token) => setCaptchaToken(token)}
+              onExpire={() => {
+                setCaptchaToken(null);
+              }}
               resetKey={captchaResetKey}
             />
           </div>

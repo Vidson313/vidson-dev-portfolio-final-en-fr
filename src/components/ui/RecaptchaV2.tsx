@@ -31,6 +31,15 @@ export function RecaptchaV2({
   const widgetIdRef = useRef<number | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
+  // Callbacks are mirrored into a ref so the widget lifecycle never depends on
+  // parent render identity — otherwise a new arrow function on every parent
+  // render would tear down and rebuild the checkbox mid-interaction.
+  const callbacksRef = useRef({ onVerify, onExpire, onError });
+
+  useEffect(() => {
+    callbacksRef.current = { onVerify, onExpire, onError };
+  }, [onVerify, onExpire, onError]);
+
   useEffect(() => {
     // Skip in test environment
     if (import.meta.env.MODE === "test") return;
@@ -52,13 +61,13 @@ export function RecaptchaV2({
           size,
           hl: lang,
           callback: (token: string) => {
-            onVerify(token);
+            callbacksRef.current.onVerify(token);
           },
           "expired-callback": () => {
-            onExpire?.();
+            callbacksRef.current.onExpire?.();
           },
           "error-callback": () => {
-            onError?.();
+            callbacksRef.current.onError?.();
           },
         });
         widgetIdRef.current = id;
@@ -75,7 +84,7 @@ export function RecaptchaV2({
       }
       widgetIdRef.current = null;
     };
-  }, [lang, theme, size, onVerify, onExpire, onError]);
+  }, [lang, theme, size]);
 
   // Handle external reset triggers
   useEffect(() => {

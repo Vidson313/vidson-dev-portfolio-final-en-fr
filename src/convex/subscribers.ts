@@ -79,11 +79,12 @@ export const subscribe = action({
       return { status: "already" as const };
     }
 
-    if (args.recaptchaToken) {
-      const isHuman = await verifyRecaptchaToken(args.recaptchaToken);
-      if (!isHuman) {
-        throw new Error("Security check failed. Please try again.");
-      }
+    // Enforced here, not in the client: skipping the token must never be a
+    // valid path when reCAPTCHA is configured. verifyRecaptchaToken only
+    // passes without a token when the secret key is unset (dev/test).
+    const isHuman = await verifyRecaptchaToken(args.recaptchaToken);
+    if (!isHuman) {
+      throw new Error("Security check failed. Please try again.");
     }
 
     return await ctx.runMutation(internal.subscribers.subscribeInternal, {
