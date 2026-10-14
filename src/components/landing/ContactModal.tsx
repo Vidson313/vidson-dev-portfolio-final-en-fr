@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useLang } from "@/lib/i18n";
-import { executeRecaptcha } from "@/lib/recaptcha";
+import { RecaptchaV2 } from "@/components/ui/RecaptchaV2";
 import { useAction } from "convex/react";
 import { CalendarClock, Loader2, Send, UserRound } from "lucide-react";
 import { createContext, useContext, useMemo, useState } from "react";
@@ -91,6 +91,8 @@ function ContactModal({
   const [service, setService] = useState(initialService);
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaResetKey, setCaptchaResetKey] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -99,17 +101,19 @@ function ContactModal({
       toast.error(t("contact.fillError"));
       return;
     }
+    if (import.meta.env.MODE !== "test" && !captchaToken) {
+      toast.error(t("contact.captchaRequired"));
+      return;
+    }
     setIsLoading(true);
     try {
-      const recaptchaToken = await executeRecaptcha("contact_modal");
-
       await createInquiry({
         name,
         email,
         service,
         message,
         ...(honeypot ? { honeypot } : {}),
-        ...(recaptchaToken ? { recaptchaToken } : {}),
+        ...(captchaToken ? { recaptchaToken: captchaToken } : {}),
       });
       toast.success(t("contact.success"));
       setName("");
@@ -117,6 +121,8 @@ function ContactModal({
       setService("");
       setMessage("");
       setHoneypot("");
+      setCaptchaToken(null);
+      setCaptchaResetKey((k) => k + 1);
       onOpenChange(false);
     } catch (error) {
       console.error("Failed to submit inquiry:", error);
@@ -126,6 +132,8 @@ function ContactModal({
       } else {
         toast.error(msg || t("contact.fillError"));
       }
+      setCaptchaToken(null);
+      setCaptchaResetKey((k) => k + 1);
     } finally {
       setIsLoading(false);
     }
@@ -207,6 +215,18 @@ function ContactModal({
             className="min-h-28 rounded-xl border-white/10 bg-white/[0.04] text-white placeholder:text-zinc-500 focus-visible:border-orange-500/60 focus-visible:ring-orange-500/20"
             disabled={isLoading}
           />
+
+          <div className="flex justify-center py-2">
+            <RecaptchaV2
+              onVerify={(token) => {
+                setCaptchaToken(token);
+              }}
+              onExpire={() => {
+                setCaptchaToken(null);
+              }}
+              resetKey={captchaResetKey}
+            />
+          </div>
 
           <Button
             type="submit"

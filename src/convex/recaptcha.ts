@@ -2,9 +2,10 @@ import { action } from "./_generated/server";
 import { v } from "convex/values";
 
 /**
- * Server-side Google reCAPTCHA v3 verification helper.
+ * Server-side Google reCAPTCHA v2 verification helper.
  *
- * Used by backend actions to enforce human verification before writing data.
+ * Verifies the "I'm not a robot" response token against Google's verification API.
+ * Uses recaptcha.net mirror fallback for global accessibility.
  * When RECAPTCHA_SECRET_KEY is not configured (e.g. dev or test), it gracefully passes.
  */
 export async function verifyRecaptchaToken(
@@ -12,47 +13,56 @@ export async function verifyRecaptchaToken(
 ): Promise<boolean> {
   const secretKey = process.env.RECAPTCHA_SECRET_KEY;
   if (!secretKey) {
+    // Graceful bypass in development or environments without configured keys
     return true;
   }
   if (!token) {
     return false;
   }
 
-  try {
-    const response = await fetch(
-      "https://www.google.com/recaptcha/api/siteverify",
-      {
+  const payload = new URLSearchParams({
+    secret: secretKey,
+    response: token,
+  }).toString();
+
+  // Try google.com first, then fallback to recaptcha.net mirror
+  const endpoints = [
+    "https://www.google.com/recaptcha/api/siteverify",
+    "https://www.recaptcha.net/recaptcha/api/siteverify",
+  ];
+
+  for (const endpoint of endpoints) {
+    try {
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({
-          secret: secretKey,
-          response: token,
-        }).toString(),
-      },
-    );
+        body: payload,
+      });
 
-    if (!response.ok) {
-      return false;
+      if (!response.ok) {
+        continue;
+      }
+
+      const data = (await response.json()) as {
+        success: boolean;
+        challenge_ts?: string;
+        hostname?: string;
+        "error-codes"?: string[];
+      };
+
+      // reCAPTCHA v2 indicates success as a boolean flag
+      return Boolean(data.success);
+    } catch {
+      // Try next endpoint on network error
     }
-
-    const data = (await response.json()) as {
-      success: boolean;
-      score?: number;
-      action?: string;
-      "error-codes"?: string[];
-    };
-
-    return Boolean(
-      data.success && (data.score === undefined || data.score >= 0.5),
-    );
-  } catch (err) {
-    console.error("[reCAPTCHA] Verification request error:", err);
-    return false;
   }
+
+  console.error("[reCAPTCHA v2] Both verification endpoints failed.");
+  return false;
 }
 
 /**
- * Optional standalone action to verify a Google reCAPTCHA v3 token.
+ * Standalone action to verify a Google reCAPTCHA v2 token.
  */
 export const verify = action({
   args: {

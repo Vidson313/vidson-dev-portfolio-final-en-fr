@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import React from "react";
 import { renderWithProviders, screen, waitFor } from "@/tests/test-utils";
 import Newsletter from "./Newsletter";
 import { toast } from "sonner";
@@ -8,6 +9,26 @@ const mockSubscribe = vi.fn();
 vi.mock("convex/react", () => ({
   useMutation: () => mockSubscribe,
   useAction: () => mockSubscribe,
+}));
+
+// Deliver a token the way the real widget would, so the assertion covers the
+// form actually forwarding it rather than only rendering the placeholder.
+vi.mock("@/components/ui/RecaptchaV2", () => ({
+  RecaptchaV2: ({
+    onVerify,
+    resetKey,
+  }: {
+    onVerify: (token: string) => void;
+    resetKey?: number;
+  }) => {
+    const notified = React.useRef<number | string | undefined>(undefined);
+    React.useEffect(() => {
+      if (notified.current === resetKey) return;
+      notified.current = resetKey;
+      onVerify("captcha-token-value");
+    }, [resetKey, onVerify]);
+    return <div data-testid="recaptcha-v2-mock" />;
+  },
 }));
 
 // Mock sonner toast
@@ -111,6 +132,39 @@ describe("Newsletter Component", () => {
 
     await waitFor(() => {
       expect(toast.error).toHaveBeenCalled();
+    });
+  });
+
+  it("forwards the CAPTCHA token to the subscribe action", async () => {
+    mockSubscribe.mockResolvedValueOnce({ status: "subscribed" });
+    const { user } = renderWithProviders(<Newsletter />);
+
+    const input = screen.getByPlaceholderText(/you@example\.com/i);
+    await user.type(input, "developer@example.com");
+    await user.click(screen.getByRole("button", { name: /subscribe/i }));
+
+    await waitFor(() => {
+      expect(mockSubscribe).toHaveBeenCalledWith(
+        expect.objectContaining({
+          email: "developer@example.com",
+          recaptchaToken: "captcha-token-value",
+        }),
+      );
+    });
+  });
+
+  it("surfaces the CAPTCHA error when the server rejects the submission", async () => {
+    mockSubscribe.mockRejectedValueOnce(new Error("Security check failed"));
+    const { user } = renderWithProviders(<Newsletter />);
+
+    const input = screen.getByPlaceholderText(/you@example\.com/i);
+    await user.type(input, "developer@example.com");
+    await user.click(screen.getByRole("button", { name: /subscribe/i }));
+
+    await waitFor(() => {
+      expect(toast.error).toHaveBeenCalledWith(
+        expect.stringMatching(/security/i),
+      );
     });
   });
 });

@@ -15,7 +15,7 @@ import { Loader2, MessageCircle, Send, UserRound } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useLang } from "@/lib/i18n";
-import { executeRecaptcha } from "@/lib/recaptcha";
+import { RecaptchaV2 } from "@/components/ui/RecaptchaV2";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -34,6 +34,8 @@ export default function Contact() {
   const [service, setService] = useState("");
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaResetKey, setCaptchaResetKey] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
 
   const rawWhatsapp = (
@@ -54,17 +56,19 @@ export default function Contact() {
       toast.error(t("contact.fillError"));
       return;
     }
+    if (import.meta.env.MODE !== "test" && !captchaToken) {
+      toast.error(t("contact.captchaRequired"));
+      return;
+    }
     setIsLoading(true);
     try {
-      const recaptchaToken = await executeRecaptcha("contact_form");
-
       await createInquiry({
         name,
         email,
         service,
         message,
         ...(honeypot ? { honeypot } : {}),
-        ...(recaptchaToken ? { recaptchaToken } : {}),
+        ...(captchaToken ? { recaptchaToken: captchaToken } : {}),
       });
       toast.success(t("contact.success"));
       setName("");
@@ -72,6 +76,8 @@ export default function Contact() {
       setService("");
       setMessage("");
       setHoneypot("");
+      setCaptchaToken(null);
+      setCaptchaResetKey((k) => k + 1);
     } catch (error) {
       console.error("Failed to submit inquiry:", error);
       const msg = error instanceof Error ? error.message : "";
@@ -80,6 +86,8 @@ export default function Contact() {
       } else {
         toast.error(msg || t("contact.fillError"));
       }
+      setCaptchaToken(null);
+      setCaptchaResetKey((k) => k + 1);
     } finally {
       setIsLoading(false);
     }
@@ -225,6 +233,18 @@ export default function Contact() {
               className="min-h-32 rounded-xl border-white/10 bg-white/[0.04] text-white placeholder:text-zinc-500 focus-visible:border-orange-500/60 focus-visible:ring-orange-500/20"
               disabled={isLoading}
             />
+
+            <div className="flex justify-center py-2">
+              <RecaptchaV2
+                onVerify={(token) => {
+                  setCaptchaToken(token);
+                }}
+                onExpire={() => {
+                  setCaptchaToken(null);
+                }}
+                resetKey={captchaResetKey}
+              />
+            </div>
 
             <Button
               type="submit"

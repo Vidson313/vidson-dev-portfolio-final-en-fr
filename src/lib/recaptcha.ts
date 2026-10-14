@@ -1,63 +1,96 @@
 /**
- * Google reCAPTCHA v3 integration.
+ * Google reCAPTCHA v2 ("I'm not a robot" Checkbox) integration.
  *
- * Runs invisibly in the background on form submissions to score user interactions
- * and prevent bot spam without requiring interactive challenge puzzles.
+ * Provides script loading with automatic fallback from google.com to recaptcha.net
+ * for regions with firewall restrictions, plus global type declarations.
  */
 
 declare global {
   interface Window {
     grecaptcha?: {
       ready: (callback: () => void) => void;
-      execute: (
-        siteKey: string,
-        options: { action: string },
-      ) => Promise<string>;
+      render: (
+        container: HTMLElement | string,
+        parameters: {
+          sitekey: string;
+          theme?: "dark" | "light";
+          size?: "normal" | "compact";
+          tabindex?: number;
+          callback?: (token: string) => void;
+          "expired-callback"?: () => void;
+          "error-callback"?: () => void;
+          hl?: string;
+        },
+      ) => number;
+      reset: (widgetId?: number) => void;
+      getResponse: (widgetId?: number) => string;
     };
+    __onRecaptchaV2Loaded?: () => void;
   }
 }
 
 export const RECAPTCHA_SITE_KEY =
   (import.meta.env.VITE_RECAPTCHA_SITE_KEY as string | undefined) ||
-  "6LctT8wtAAAAAMQXEqiiwNlgsG6OSij2LoV-aU1Z";
+  "6LdRh-YtAAAAAEukTXtcEp2JtLvHanlzIpuGkxhe";
 
 let scriptPromise: Promise<boolean> | null = null;
 
 /**
- * Loads the reCAPTCHA v3 script once asynchronously.
- * Uses recaptcha.net for maximum global accessibility.
+ * Loads the reCAPTCHA v2 explicit script once.
+ * Uses explicit render mode and fallback mirror for maximum global availability.
  */
-export function loadRecaptchaScript(): Promise<boolean> {
+export function loadRecaptchaV2Script(lang?: string): Promise<boolean> {
   if (typeof window === "undefined") return Promise.resolve(false);
   if (import.meta.env.MODE === "test") return Promise.resolve(false);
 
-  if (window.grecaptcha) return Promise.resolve(true);
+  if (window.grecaptcha && typeof window.grecaptcha.render === "function") {
+    return Promise.resolve(true);
+  }
 
   if (scriptPromise) return scriptPromise;
 
   scriptPromise = new Promise((resolve) => {
-    const existing = document.querySelector(
-      `script[src*="recaptcha"]`,
+    const hlParam = lang ? `&hl=${encodeURIComponent(lang)}` : "";
+    const callbackName = "__onRecaptchaV2Loaded";
+
+    window[callbackName] = () => {
+      resolve(true);
+    };
+
+    // If script is already in DOM, poll for render method
+    const existing = document.querySelector<HTMLScriptElement>(
+      'script[src*="recaptcha/api.js"]',
     );
     if (existing) {
-      resolve(true);
+      if (window.grecaptcha && typeof window.grecaptcha.render === "function") {
+        resolve(true);
+      } else {
+        const interval = setInterval(() => {
+          if (window.grecaptcha && typeof window.grecaptcha.render === "function") {
+            clearInterval(interval);
+            resolve(true);
+          }
+        }, 100);
+        setTimeout(() => {
+          clearInterval(interval);
+          resolve(Boolean(window.grecaptcha));
+        }, 4000);
+      }
       return;
     }
 
     const script = document.createElement("script");
-    script.src = `https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`;
+    script.src = `https://www.google.com/recaptcha/api.js?onload=${callbackName}&render=explicit${hlParam}`;
     script.async = true;
     script.defer = true;
-    script.onload = () => resolve(true);
     script.onerror = () => {
-      // Fallback to recaptcha.net if google.com is unreachable
+      // Fallback to recaptcha.net mirror if google.com is unreachable
       const fallback = document.createElement("script");
-      fallback.src = `https://www.recaptcha.net/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`;
+      fallback.src = `https://www.recaptcha.net/recaptcha/api.js?onload=${callbackName}&render=explicit${hlParam}`;
       fallback.async = true;
       fallback.defer = true;
-      fallback.onload = () => resolve(true);
       fallback.onerror = () => {
-        console.warn("[reCAPTCHA] Failed to load script.");
+        console.warn("[reCAPTCHA v2] Failed to load script from both mirrors.");
         resolve(false);
       };
       document.head.appendChild(fallback);
@@ -66,37 +99,4 @@ export function loadRecaptchaScript(): Promise<boolean> {
   });
 
   return scriptPromise;
-}
-
-/**
- * Executes reCAPTCHA v3 for a specific form action.
- * Returns the generated token, or null if reCAPTCHA is unavailable/disabled.
- */
-export async function executeRecaptcha(action: string): Promise<string | null> {
-  if (typeof window === "undefined" || import.meta.env.MODE === "test") {
-    return null;
-  }
-
-  const loaded = await loadRecaptchaScript();
-  if (!loaded || !window.grecaptcha) {
-    return null;
-  }
-
-  return new Promise((resolve) => {
-    try {
-      window.grecaptcha?.ready(async () => {
-        try {
-          const token = await window.grecaptcha?.execute(RECAPTCHA_SITE_KEY, {
-            action,
-          });
-          resolve(token ?? null);
-        } catch (err) {
-          console.warn("[reCAPTCHA] Execution failed:", err);
-          resolve(null);
-        }
-      });
-    } catch {
-      resolve(null);
-    }
-  });
 }
