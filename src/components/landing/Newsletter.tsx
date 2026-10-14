@@ -173,7 +173,9 @@ export default function Newsletter({
               is preserved on small screens; the token still travels in state. */}
           <div className="mt-3 flex justify-center">
             <RecaptchaV2
-              onVerify={(token) => setCaptchaToken(token)}
+              onVerify={(token) => {
+                setCaptchaToken(token);
+              }}
               onExpire={() => {
                 setCaptchaToken(null);
               }}

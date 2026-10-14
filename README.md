@@ -34,12 +34,12 @@ npx convex dev
 Client-side variables (set in `.env.local` for local dev, or in Vercel for production):
 
 - `VITE_CONVEX_URL`: Convex deployment URL (`https://<project>.convex.cloud`)
-- `VITE_RECAPTCHA_SITE_KEY`: Google reCAPTCHA v3 public site key
+- `VITE_RECAPTCHA_SITE_KEY`: Google reCAPTCHA **v2 checkbox** public site key (the old v3 key pair is incompatible — rotate both keys when migrating)
 - `VITE_VLY_APP_ID` / `VITE_VLY_MONITORING_URL`: Vly telemetry (optional)
 
 Convex server-side environment variables (set via `npx convex env set` or the Convex dashboard):
 
-- `RECAPTCHA_SECRET_KEY`: Secret key for server-side verification of reCAPTCHA tokens
+- `RECAPTCHA_SECRET_KEY`: Secret key for server-side verification of reCAPTCHA v2 tokens (must pair with the v2 site key above)
 - `ADMIN_USERNAME` / `ADMIN_PASSWORD` / `ADMIN_EMAILS`: Credentials guarding `/admin`
 - `RESEND_API_KEY` / `RESEND_EMAIL_FROM`: Resend email integration for newsletter and replies
 - `SITE_URL`: Canonical public site URL (used in email unsubscribe links)

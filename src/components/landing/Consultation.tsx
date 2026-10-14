@@ -233,7 +233,9 @@ export default function Consultation() {
 
               <div className="flex justify-center py-2">
                 <RecaptchaV2
-                  onVerify={(token) => setCaptchaToken(token)}
+                  onVerify={(token) => {
+                    setCaptchaToken(token);
+                  }}
                   onExpire={() => {
                     setCaptchaToken(null);
                   }}
