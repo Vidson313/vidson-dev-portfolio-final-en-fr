@@ -409,6 +409,39 @@
   }
 }
 
+/* Seamless tech marquee: the track holds two identical copies, so shifting it
+   by exactly -50% lands on a pixel-identical frame and the loop never shows
+   a seam. Linear timing is deliberate — a marquee is constant motion. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* In RTL the page flows right-to-left, so the track has to travel the other
+   way to keep the content moving with the reading direction. */
+[dir="rtl"] .marquee-track {
+  animation-name: marquee-rtl;
+}
+
+@keyframes marquee-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
 .login-wrapper .header {
   margin-bottom: 28px;
   text-align: center;

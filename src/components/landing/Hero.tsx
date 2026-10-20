@@ -1,12 +1,7 @@
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  CalendarClock,
-  GraduationCap,
-  Sparkles,
-  Star,
-} from "lucide-react";
+import { ArrowRight, CalendarClock, Sparkles, Star } from "lucide-react";
 import { useLang } from "@/lib/i18n";
+import TechMarquee from "./TechMarquee";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -16,144 +11,6 @@ const fadeUp = {
     transition: { duration: 0.6, delay: 0.08 * i, ease: "easeOut" as const },
   }),
 };
-
-function CodeLine({ indent = 0, children }: { indent?: number; children: React.ReactNode }) {
-  return (
-    <div className="flex gap-4 whitespace-nowrap" style={{ paddingLeft: `${indent * 1.15}rem` }}>
-      <span className="select-none text-zinc-700">{">"}</span>
-      <span className="font-mono text-[12.5px] leading-6">{children}</span>
-    </div>
-  );
-}
-
-function FullStackCard() {
-  const { t } = useLang();
-  return (
-    <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 p-5">
-      <img
-        src="/assets/profile.jpg"
-        alt="VIDSON profile"
-        className="absolute inset-0 h-full w-full object-cover opacity-70"
-      />
-      <div className="bg-grid-brand absolute inset-0" />
-      <div className="bg-glow-brand absolute -right-10 -top-10 size-56" />
-      <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/25 to-zinc-950/70" />
-
-      <div className="relative">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-orange-300">
-          {t("hero.card1Label")}
-        </p>
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          {["React", "Python", "TypeScript", "Node.js"].map((tech) => (
-            <span
-              key={tech}
-              className="rounded-full border border-white/15 bg-black/50 px-2.5 py-0.5 font-mono text-[10px] text-zinc-200 backdrop-blur-sm"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <div className="relative">
-        <h3 className="text-lg font-semibold text-white">{t("hero.card1Title")}</h3>
-        <p className="mt-1 text-sm text-zinc-300">{t("hero.card1Sub")}</p>
-      </div>
-    </div>
-  );
-}
-
-function MsCard() {
-  const { t } = useLang();
-  return (
-    <div className="flex h-full flex-col items-center justify-between rounded-2xl bg-white p-6 text-center text-black">
-      <div>
-        <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-500">
-          {t("hero.card2Edu")}
-        </p>
-        <p className="mt-3 text-5xl font-extrabold tracking-tight">
-          {t("hero.card2Degree")}
-        </p>
-        <p className="mt-1 text-lg font-semibold text-zinc-700">
-          {t("hero.card2Field")}
-        </p>
-      </div>
-      <div className="mt-6 flex items-center gap-2 rounded-full bg-black px-4 py-2 text-xs font-medium text-white">
-        <GraduationCap className="size-4 text-orange-400" />
-        {t("hero.card2Thesis")}
-      </div>
-    </div>
-  );
-}
-
-function CodeCard() {
-  const { t } = useLang();
-  return (
-    // dir="ltr" keeps the code editor left-to-right even when the page flips to RTL
-    <div dir="ltr" className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e14]">
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
-        <div className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-red-500/80" />
-          <span className="size-2.5 rounded-full bg-yellow-500/80" />
-          <span className="size-2.5 rounded-full bg-emerald-500/80" />
-          <span className="ms-2 font-mono text-[11px] text-zinc-500">
-            &lt;/&gt; emotion_bot.py
-          </span>
-        </div>
-        <span className="rounded-md bg-orange-500/20 px-2 py-0.5 font-mono text-[10px] text-orange-300">
-          Python
-        </span>
-      </div>
-      <div className="flex-1 overflow-hidden p-4">
-        <CodeLine>
-          <span className="text-orange-300">class</span>{" "}
-          <span className="text-zinc-100">EmotionAI</span>
-          <span className="text-zinc-400">:</span>
-        </CodeLine>
-        <CodeLine indent={1}>
-          <span className="text-orange-300">def</span>{" "}
-          <span className="text-amber-300">analyze</span>
-          <span className="text-zinc-400">(self, text):</span>
-        </CodeLine>
-        <CodeLine indent={2}>
-          <span className="text-zinc-500"># NLP Processing</span>
-        </CodeLine>
-        <CodeLine indent={2}>
-          <span className="text-amber-300">sentiment</span>
-          <span className="text-zinc-400"> = </span>
-          <span className="text-purple-400">model</span>
-          <span className="text-zinc-400">.</span>
-          <span className="text-amber-300">predict</span>
-          <span className="text-zinc-400">(text)</span>
-        </CodeLine>
-        <CodeLine indent={2}>
-          <span className="text-orange-300">return</span>
-          <span className="text-zinc-400"> {"{"}</span>
-        </CodeLine>
-        <CodeLine indent={3}>
-          <span className="text-emerald-400">"mood"</span>
-          <span className="text-zinc-400">: </span>
-          <span className="text-amber-300">sentiment</span>
-          <span className="text-zinc-400">,</span>
-        </CodeLine>
-        <CodeLine indent={3}>
-          <span className="text-emerald-400">"confidence"</span>
-          <span className="text-zinc-400">: </span>
-          <span className="text-purple-400">0.98</span>
-        </CodeLine>
-        <CodeLine indent={2}>
-          <span className="text-zinc-400">{"}"}</span>
-        </CodeLine>
-        <div className="mt-3 flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-1 text-[10px] font-medium text-emerald-400">
-            <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" />
-            {t("hero.card3Ready")}
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function Hero() {
   const { t } = useLang();
@@ -241,30 +98,14 @@ export default function Hero() {
           </button>
         </motion.div>
 
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          custom={4}
-          className="mt-20 grid gap-4 md:grid-cols-3"
-        >
-          <div className="group h-72 transition-transform duration-300 hover:-translate-y-1">
-            <FullStackCard />
-          </div>
-          <div className="group h-72 transition-transform duration-300 hover:-translate-y-1">
-            <MsCard />
-          </div>
-          <div className="group h-72 transition-transform duration-300 hover:-translate-y-1">
-            <CodeCard />
-          </div>
-        </motion.div>
+        <TechMarquee />
 
         <motion.p
           variants={fadeUp}
           initial="hidden"
           animate="show"
-          custom={5}
-          className="mt-14 flex items-center justify-center gap-2 text-center text-xs uppercase tracking-[0.2em] text-zinc-600"
+          custom={7}
+          className="mt-10 flex items-center justify-center gap-2 text-center text-xs uppercase tracking-[0.2em] text-zinc-600"
         >
           <Sparkles className="size-3.5 text-orange-400" />
           {t("hero.trust")}
