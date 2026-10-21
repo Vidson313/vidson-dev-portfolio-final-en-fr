@@ -18,7 +18,6 @@ export const enLanding = {
     process: "How we work",
     testimonials: "Testimonials",
     consultation: "Book a consultation",
-    newsletter: "Newsletter",
     toggleMenu: "Toggle menu",
   },
   hero: {

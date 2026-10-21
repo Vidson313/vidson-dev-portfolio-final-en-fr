@@ -20,7 +20,6 @@ export const faLanding: EnLanding = {
     process: "مراحل همکاری",
     testimonials: "نظرات مشتریان",
     consultation: "رزرو مشاوره",
-    newsletter: "خبرنامه",
     toggleMenu: "باز و بسته کردن منو",
   },
   hero: {
