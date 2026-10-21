@@ -7,7 +7,6 @@ import { Loader2, Mail, Send } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useLang } from "@/lib/i18n";
-import { RecaptchaV2 } from "@/components/ui/RecaptchaV2";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -28,8 +27,6 @@ export default function Newsletter({
   const subscribe = useAction(api.subscribers.subscribe);
   const [email, setEmail] = useState("");
   const [honeypot, setHoneypot] = useState("");
-  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
-  const [captchaResetKey, setCaptchaResetKey] = useState(0);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -39,17 +36,12 @@ export default function Newsletter({
       toast.error(t("newsletter.invalid"));
       return;
     }
-    if (import.meta.env.MODE !== "test" && !captchaToken) {
-      toast.error(t("newsletter.captchaRequired"));
-      return;
-    }
     setLoading(true);
     try {
       const result = await subscribe({
         email: value,
         source,
         ...(honeypot ? { honeypot } : {}),
-        ...(captchaToken ? { recaptchaToken: captchaToken } : {}),
       });
       if (result && result.status === "already") {
         toast.info(t("newsletter.exists"));
@@ -58,18 +50,9 @@ export default function Newsletter({
       }
       setEmail("");
       setHoneypot("");
-      setCaptchaToken(null);
-      setCaptchaResetKey((k) => k + 1);
     } catch (error) {
       console.error("Newsletter subscribe failed:", error);
-      setCaptchaToken(null);
-      setCaptchaResetKey((k) => k + 1);
-      const msg = error instanceof Error ? error.message : "";
-      if (msg.includes("Security check failed")) {
-        toast.error(t("newsletter.captchaError"));
-      } else {
-        toast.error(t("newsletter.error"));
-      }
+      toast.error(t("newsletter.error"));
     } finally {
       setLoading(false);
     }
@@ -168,21 +151,6 @@ export default function Newsletter({
               )}
             </Button>
           </form>
-
-          {/* Rendered outside the form row so the inline email+button layout
-              is preserved on small screens; the token still travels in state. */}
-          <div className="mt-3 flex justify-center">
-            <RecaptchaV2
-              onVerify={(token) => {
-                setCaptchaToken(token);
-              }}
-              onExpire={() => {
-                setCaptchaToken(null);
-              }}
-              resetKey={captchaResetKey}
-              size={compact ? "compact" : "normal"}
-            />
-          </div>
 
           <p
             className={`mt-4 text-xs text-zinc-500 ${compact ? "" : "text-center"}`}

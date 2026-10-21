@@ -26,7 +26,6 @@ const QUICK_TARGETS = [
   "#testimonials",
   "#faq",
   "#consultation",
-  "#newsletter",
   "#contact",
 ];
 

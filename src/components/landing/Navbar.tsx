@@ -39,7 +39,6 @@ const MORE_LINKS: Array<{
   { label: "nav.testimonials", href: "#testimonials", gate: "testimonials" },
   { label: "nav.faq", href: "#faq" },
   { label: "nav.consultation", href: "#consultation" },
-  { label: "nav.newsletter", href: "#newsletter" },
 ];
 
 export function Brand({ className = "" }: { className?: string }) {

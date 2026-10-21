@@ -8,7 +8,6 @@ import FAQ from "@/components/landing/FAQ";
 import Footer from "@/components/landing/Footer";
 import Hero from "@/components/landing/Hero";
 import Navbar from "@/components/landing/Navbar";
-import Newsletter from "@/components/landing/Newsletter";
 import Packages from "@/components/landing/Packages";
 import Portfolio from "@/components/landing/Portfolio";
 import Process from "@/components/landing/Process";
@@ -49,8 +48,7 @@ export default function Landing() {
               7. Transparent Investment with 1-Click Pre-fill (Packages)
               8. Objection Handling & Risk Reversal (FAQ)
               9. Low-Friction Strategy Bridge (Consultation)
-              10. High-Intent Inquiry (Contact)
-              11. Long-Tail Lead Nurture / Catch-Exit (Newsletter) */}
+              10. High-Intent Inquiry (Contact) */}
           <Hero />
           <Portfolio />
           <About />
@@ -66,7 +64,6 @@ export default function Landing() {
           <FAQ />
           <Consultation />
           <Contact />
-          <Newsletter source="landing" />
         </main>
         <StickyMobileCta />
         <Footer />

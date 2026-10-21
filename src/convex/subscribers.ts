@@ -1,7 +1,6 @@
 import { action, internalMutation, internalQuery, mutation } from "./_generated/server";
 import { api, internal } from "./_generated/api";
 import { enforceRateLimit } from "./rateLimit";
-import { verifyRecaptchaToken } from "./recaptcha";
 import { v } from "convex/values";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -23,7 +22,8 @@ export const list = internalQuery({
 
 /**
  * Internal mutation to persist a new subscriber.
- * Protected behind enforceRateLimit and server-side reCAPTCHA action validation.
+ * Protected behind enforceRateLimit; the honeypot check lives in the action
+ * above so a trapped bot never reaches this write.
  */
 export const subscribeInternal = internalMutation({
   args: {
@@ -60,15 +60,15 @@ export const subscribeInternal = internalMutation({
  * Subscribe an email to the blog newsletter. Idempotent — subscribing an
  * existing address returns `{ status: "already" }` instead of a duplicate.
  *
- * Spam-protected: validates reCAPTCHA v3 server-side before writing, silently
- * traps bots with a hidden honeypot field, and caps client IP rates.
+ * Spam-protected: silently traps bots with a hidden honeypot field and caps
+ * client IP rates. The form carries no CAPTCHA, so the honeypot and the rate
+ * limit are the two layers standing between a bot and the subscriber list.
  */
 export const subscribe = action({
   args: {
     email: v.string(),
     source: v.optional(v.string()),
     honeypot: v.optional(v.string()),
-    recaptchaToken: v.optional(v.string()),
   },
   handler: async (
     ctx,
@@ -77,14 +77,6 @@ export const subscribe = action({
     if (args.honeypot) {
       // Bot trap — pretend success, store nothing.
       return { status: "already" as const };
-    }
-
-    // Enforced here, not in the client: skipping the token must never be a
-    // valid path when reCAPTCHA is configured. verifyRecaptchaToken only
-    // passes without a token when the secret key is unset (dev/test).
-    const isHuman = await verifyRecaptchaToken(args.recaptchaToken);
-    if (!isHuman) {
-      throw new Error("Security check failed. Please try again.");
     }
 
     return await ctx.runMutation(internal.subscribers.subscribeInternal, {
