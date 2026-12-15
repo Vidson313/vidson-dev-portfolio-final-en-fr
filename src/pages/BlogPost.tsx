@@ -50,6 +50,7 @@ export default function BlogPost() {
     image: post ? post.ogImage || post.coverImage : undefined,
     path: post ? `/blog/${post.slug}` : undefined,
     type: "article",
+    lang,
   });
 
   // Distinguish "still loading" from "not found" after a short grace period.

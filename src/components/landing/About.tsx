@@ -43,7 +43,10 @@ export default function About() {
               <img
                 src="/assets/profile.jpg"
                 alt={t("about2.imageAlt")}
+                width={1024}
+                height={1424}
                 loading="lazy"
+                decoding="async"
                 className="aspect-[4/5] w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />

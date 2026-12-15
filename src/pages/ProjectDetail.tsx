@@ -54,6 +54,7 @@ export default function ProjectDetail() {
     path: project
       ? `/projects/${project.slug ?? project._id}`
       : undefined,
+    lang,
   });
 
   const [slow, setSlow] = useState(false);

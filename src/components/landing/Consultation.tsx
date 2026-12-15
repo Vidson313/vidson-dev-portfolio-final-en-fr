@@ -1,6 +1,7 @@
 import { api } from "@/convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -93,6 +94,9 @@ export default function Consultation() {
   const inputClass =
     "h-12 rounded-xl border-white/10 bg-white/[0.04] text-white placeholder:text-zinc-500 focus-visible:border-orange-500/60 focus-visible:ring-orange-500/20";
 
+  const labelClass =
+    "text-xs font-medium uppercase tracking-[0.15em] text-zinc-400";
+
   return (
     <section id="consultation" className="relative scroll-mt-24 overflow-hidden py-24 sm:py-28">
       <div className="bg-glow-brand absolute left-1/2 top-1/2 h-96 w-[50rem] -translate-x-1/2 -translate-y-1/2" />
@@ -166,69 +170,96 @@ export default function Consultation() {
                 className="pointer-events-none absolute -left-[9999px] h-px w-px opacity-0"
               />
               <div className="grid gap-4 sm:grid-cols-2">
-                <Input
-                  name="name"
-                  placeholder={t("consult.name")}
-                  aria-label={t("consult.name")}
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className={inputClass}
-                  disabled={isLoading}
-                />
-                <Input
-                  name="email"
-                  type="email"
-                  placeholder={t("consult.email")}
-                  aria-label={t("consult.email")}
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className={inputClass}
-                  disabled={isLoading}
-                />
+                <div className="space-y-2">
+                  <Label htmlFor="consult-name" className={labelClass}>
+                    {t("consult.name")}
+                  </Label>
+                  <Input
+                    id="consult-name"
+                    name="name"
+                    placeholder={t("consult.name")}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className={inputClass}
+                    disabled={isLoading}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="consult-email" className={labelClass}>
+                    {t("consult.email")}
+                  </Label>
+                  <Input
+                    id="consult-email"
+                    name="email"
+                    type="email"
+                    placeholder={t("consult.email")}
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className={inputClass}
+                    disabled={isLoading}
+                  />
+                </div>
               </div>
 
-              <Select value={topic} onValueChange={setTopic} disabled={isLoading}>
-                <SelectTrigger
-                  aria-label={t("consult.topic")}
-                  className="h-12 rounded-xl border-white/10 bg-white/[0.04] text-white focus-visible:border-orange-500/60 focus-visible:ring-orange-500/20 data-[placeholder]:text-zinc-500"
-                >
-                  <SelectValue placeholder={t("consult.topic")} />
-                </SelectTrigger>
-                <SelectContent className="border-white/10 bg-zinc-950 text-white">
-                  {dict.consult.topics.map((s) => (
-                    <SelectItem key={s} value={s}>
-                      {s}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Input
-                  name="date"
-                  type="date"
-                  min={minDate}
-                  aria-label={t("consult.date")}
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  className={`${inputClass} [color-scheme:dark]`}
-                  disabled={isLoading}
-                />
-                <Select value={time} onValueChange={setTime} disabled={isLoading}>
+              <div className="space-y-2">
+                <Label htmlFor="consult-topic" className={labelClass}>
+                  {t("consult.topic")}
+                </Label>
+                <Select value={topic} onValueChange={setTopic} disabled={isLoading}>
                   <SelectTrigger
-                    aria-label={t("consult.time")}
-                    className="h-12 rounded-xl border-white/10 bg-white/[0.04] text-white focus-visible:border-orange-500/60 focus-visible:ring-orange-500/20 data-[placeholder]:text-zinc-500"
+                    id="consult-topic"
+                    aria-label={t("consult.topic")}
+                    className="h-12 w-full rounded-xl border-white/10 bg-white/[0.04] text-white focus-visible:border-orange-500/60 focus-visible:ring-orange-500/20 data-[placeholder]:text-zinc-500"
                   >
-                    <SelectValue placeholder={t("consult.time")} />
+                    <SelectValue placeholder={t("consult.topic")} />
                   </SelectTrigger>
                   <SelectContent className="border-white/10 bg-zinc-950 text-white">
-                    {dict.consult.times.map((slot) => (
-                      <SelectItem key={slot} value={slot}>
-                        {slot}
+                    {dict.consult.topics.map((s) => (
+                      <SelectItem key={s} value={s}>
+                        {s}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="consult-date" className={labelClass}>
+                    {t("consult.date")}
+                  </Label>
+                  <Input
+                    id="consult-date"
+                    name="date"
+                    type="date"
+                    min={minDate}
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    className={`${inputClass} [color-scheme:dark]`}
+                    disabled={isLoading}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="consult-time" className={labelClass}>
+                    {t("consult.time")}
+                  </Label>
+                  <Select value={time} onValueChange={setTime} disabled={isLoading}>
+                    <SelectTrigger
+                      id="consult-time"
+                      aria-label={t("consult.time")}
+                      className="h-12 w-full rounded-xl border-white/10 bg-white/[0.04] text-white focus-visible:border-orange-500/60 focus-visible:ring-orange-500/20 data-[placeholder]:text-zinc-500"
+                    >
+                      <SelectValue placeholder={t("consult.time")} />
+                    </SelectTrigger>
+                    <SelectContent className="border-white/10 bg-zinc-950 text-white">
+                      {dict.consult.times.map((slot) => (
+                        <SelectItem key={slot} value={slot}>
+                          {slot}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
               </div>
 
               <div className="flex justify-center py-2">

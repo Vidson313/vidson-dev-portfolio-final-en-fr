@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router";
 import { useLang } from "@/lib/i18n";
+import { useSeo } from "@/lib/seo";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -28,10 +29,18 @@ export default function Projects() {
   // Farsi fields are optional on `projects`, so each one falls back to English.
   const fa = lang === "fa";
 
+  useSeo({
+    title: t("projects.title"),
+    description: t("projects.subtitle"),
+    path: "/projects",
+    lang,
+  });
+
   return (
     <div className="min-h-screen bg-black text-foreground antialiased">
       <Navbar />
 
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
       <section className="relative overflow-hidden pb-20 pt-32 sm:pt-36">
         <div className="bg-grid-white absolute inset-0 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)]" />
         <div className="bg-glow-brand absolute left-1/2 top-[-8rem] h-96 w-[46rem] -translate-x-1/2" />
@@ -153,6 +162,7 @@ export default function Projects() {
           )}
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>

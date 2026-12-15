@@ -16,7 +16,7 @@ import { useLang } from "@/lib/i18n";
  * confirmation — no sign-in required, like the subscribe form itself.
  */
 export default function Unsubscribe() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [searchParams] = useSearchParams();
   const email = (searchParams.get("email") ?? "").trim();
   const unsubscribe = useMutation(api.subscribers.unsubscribe);
@@ -27,6 +27,7 @@ export default function Unsubscribe() {
     title: t("unsubscribe.title"),
     description: t("unsubscribe.desc"),
     path: "/unsubscribe",
+    lang,
   });
 
   useEffect(() => {

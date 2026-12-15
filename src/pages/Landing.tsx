@@ -16,9 +16,21 @@ import StickyMobileCta from "@/components/landing/StickyMobileCta";
 import Testimonials from "@/components/landing/Testimonials";
 import { useEffect } from "react";
 import { useLocation } from "react-router";
+import { useLang } from "@/lib/i18n";
+import { useSeo } from "@/lib/seo";
 
 export default function Landing() {
   const location = useLocation();
+  const { dict, lang } = useLang();
+
+  // The home page is the one every crawler lands on first, so it gets explicit
+  // title/description rather than whatever the previous route left in <head>.
+  useSeo({
+    title: dict.meta.title,
+    description: dict.meta.description,
+    path: "/",
+    lang,
+  });
 
   // When arriving with a hash (e.g. navigating from /about or the dashboard to
   // "/#packages"), scroll to that section once it has rendered.
@@ -37,7 +49,11 @@ export default function Landing() {
     <ContactModalProvider>
       <div className="min-h-screen bg-background text-foreground antialiased">
         <Navbar />
-        <main>
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="focus:outline-none"
+        >
           {/* Strategic Psychological Conversion Funnel:
               1. Hook & Authority (Hero)
               2. Immediate Proof of Output (Portfolio)

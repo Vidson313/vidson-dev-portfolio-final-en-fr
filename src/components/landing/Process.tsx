@@ -25,7 +25,10 @@ export default function Process() {
   const fill = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section id="process" className="relative scroll-mt-24 py-24 sm:py-28">
+    <section
+      id="process"
+      className="relative scroll-mt-24 overflow-hidden py-24 sm:py-28"
+    >
       <div className="bg-glow-brand absolute left-1/2 top-1/2 h-80 w-[45rem] -translate-x-1/2 -translate-y-1/2" />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

@@ -231,7 +231,7 @@ export default function Navbar() {
                 <DropdownMenuTrigger
                   onMouseEnter={handleDropdownEnter}
                   onMouseLeave={handleDropdownLeave}
-                  className="group inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[13.5px] font-medium text-zinc-400 outline-none transition-all duration-200 hover:bg-white/[0.06] hover:text-white data-[state=open]:bg-white/[0.08] data-[state=open]:text-white"
+                  className="group inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[13.5px] font-medium text-zinc-400 transition-all duration-200 hover:bg-white/[0.06] hover:text-white focus-visible:outline-2 data-[state=open]:bg-white/[0.08] data-[state=open]:text-white"
                 >
                   {t("nav.more")}
                   <ChevronDown className="size-3.5 transition-transform duration-300 ease-out group-data-[state=open]:rotate-180" />

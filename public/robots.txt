@@ -1,0 +1,10 @@
+# VIDSON.DEV — public crawl rules
+# The admin panel is password-gated and holds client data: keep it out of the
+# index entirely rather than relying on a noindex tag that never renders.
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+Sitemap: https://aminseraj.eu.cc/sitemap.xml

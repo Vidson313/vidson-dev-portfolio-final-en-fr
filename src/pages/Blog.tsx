@@ -5,8 +5,9 @@ import Newsletter from "@/components/landing/Newsletter";
 import { useQuery } from "convex/react";
 import { motion } from "framer-motion";
 import { ArrowRight, BookOpen, Clock3, Feather, Loader2 } from "lucide-react";
-import { useNavigate } from "react-router";
+import { Link } from "react-router";
 import { useLang } from "@/lib/i18n";
+import { useSeo } from "@/lib/seo";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -31,18 +32,23 @@ function readTime(content: string) {
 
 export default function Blog() {
   const { t, lang } = useLang();
-  const navigate = useNavigate();
 
   const posts = useQuery(api.posts.list, {});
 
   const [featured, ...rest] = posts ?? [];
 
-  const openPost = (slug: string) => navigate(`/blog/${slug}`);
+  useSeo({
+    title: t("blog.title"),
+    description: t("blog.subtitle"),
+    path: "/blog",
+    lang,
+  });
 
   return (
     <div className="min-h-screen bg-black text-foreground antialiased">
       <Navbar />
 
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
       <section className="relative overflow-hidden pb-20 pt-32 sm:pt-36">
         <div className="bg-grid-white absolute inset-0 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)]" />
         <div className="bg-glow-brand absolute left-1/2 top-[-8rem] h-96 w-[46rem] -translate-x-1/2" />
@@ -93,9 +99,12 @@ export default function Blog() {
                   initial="hidden"
                   animate="show"
                   custom={1}
-                  onClick={() => openPost(featured.slug)}
-                  className="group mt-14 grid cursor-pointer overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/40 transition-all duration-300 hover:border-orange-500/40 md:grid-cols-2"
+                  className="mt-14"
                 >
+                  <Link
+                    to={`/blog/${featured.slug}`}
+                    className="group grid overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/40 transition-all duration-300 hover:border-orange-500/40 md:grid-cols-2"
+                  >
                   <div className="relative aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-80">
                     {featured.coverImage ? (
                       <img
@@ -141,6 +150,7 @@ export default function Blog() {
                       </span>
                     </div>
                   </div>
+                  </Link>
                 </motion.article>
               )}
 
@@ -154,9 +164,14 @@ export default function Blog() {
                     whileInView="show"
                     viewport={{ once: true, margin: "-60px" }}
                     custom={i + 2}
-                    onClick={() => openPost(post.slug)}
-                    className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/40 transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/40"
+                    className="h-full"
                   >
+                    {/* A real link, not an onClick div: keyboard activation,
+                        ctrl/middle-click and crawlers all come for free. */}
+                    <Link
+                      to={`/blog/${post.slug}`}
+                      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/40 transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/40"
+                    >
                     <div className="relative aspect-[16/9] overflow-hidden bg-zinc-950">
                       {post.coverImage ? (
                         <img
@@ -202,6 +217,7 @@ export default function Blog() {
                         </span>
                       </div>
                     </div>
+                    </Link>
                   </motion.article>
                 ))}
               </div>
@@ -211,6 +227,7 @@ export default function Blog() {
       </section>
 
       <Newsletter />
+      </main>
 
       <Footer />
     </div>

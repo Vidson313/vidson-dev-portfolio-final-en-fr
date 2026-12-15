@@ -143,6 +143,15 @@ createRoot(document.getElementById("root")!).render(
         <BrowserRouter>
           <LanguageProvider>
             <RouteSyncer />
+            {/* First thing in the tab order: with the floating navbar, the
+                footer columns and the section CTAs, a keyboard user otherwise
+                has to tab through dozens of links to reach the page body. */}
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-black"
+            >
+              Skip to content
+            </a>
             <Suspense fallback={<RouteLoading />}>
               <Routes>
                 <Route path="/" element={<Landing />} />

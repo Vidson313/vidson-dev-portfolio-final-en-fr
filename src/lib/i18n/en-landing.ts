@@ -403,6 +403,11 @@ export const enLanding = {
     desc: "The link you followed may be broken — or the page was moved.",
     home: "Back to home",
   },
+  meta: {
+    title: "Full Stack Developer & AI Engineer",
+    description:
+      "Independent full-stack developer and AI engineer. Custom web applications, e-commerce platforms, UI/UX design and AI-driven products — built end to end.",
+  },
 };
 
 export type EnLanding = typeof enLanding;

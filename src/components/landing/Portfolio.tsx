@@ -283,9 +283,17 @@ export default function Portfolio() {
                   >
                     {card.preview.kind === "image" ? (
                       <div className="relative h-full w-full">
+                        {/* The preview panel sits far below the fold, so this
+                            never holds LCP — deferring it keeps the 1.9 MB
+                            banner off the initial load. Intrinsic dimensions
+                            are declared so the panel reserves its box. */}
                         <img
                           src={card.preview.src}
                           alt={card.title}
+                          width={1408}
+                          height={768}
+                          loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-cover"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -293,6 +301,10 @@ export default function Portfolio() {
                           <img
                             src={card.preview.logo}
                             alt={`${card.title} — ${t("portfolio.logoAlt")}`}
+                            width={718}
+                            height={722}
+                            loading="lazy"
+                            decoding="async"
                             className="absolute bottom-3 start-3 h-14 w-auto drop-shadow-lg"
                           />
                         )}

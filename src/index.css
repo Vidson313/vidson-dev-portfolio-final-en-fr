@@ -205,6 +205,14 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* Keyboard focus has to be visible on every hand-built control, not just the
+     shadcn <Button> (which gets a ring from its own variant). `outline-ring/50`
+     above only sets a colour; without a style the outline never renders, which
+     is why Tab looked broken across the navbar and footer. */
+  *:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
   html {
     scroll-behavior: smooth;
   }

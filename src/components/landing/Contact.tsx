@@ -1,6 +1,7 @@
 import { api } from "@/convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -96,6 +97,10 @@ export default function Contact() {
   const inputClass =
     "h-12 rounded-xl border-white/10 bg-white/[0.04] text-white placeholder:text-zinc-500 focus-visible:border-orange-500/60 focus-visible:ring-orange-500/20";
 
+  /** A label above every field, not just a placeholder: a placeholder vanishes
+   *  on the first keystroke and gives screen readers nothing to announce. */
+  const labelClass = "text-xs font-medium uppercase tracking-[0.15em] text-zinc-400";
+
   return (
     <section id="contact" className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32">
       {/* blurred workspace backdrop */}
@@ -185,54 +190,84 @@ export default function Contact() {
               className="pointer-events-none absolute -left-[9999px] h-px w-px opacity-0"
             />
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="relative">
-                <UserRound className="absolute start-4 top-1/2 size-4 -translate-y-1/2 text-zinc-500" />
-                <Input
-                  name="name"
-                  placeholder={t("contact.name")}
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className={`${inputClass} ps-11`}
-                  disabled={isLoading}
-                />
+              <div className="space-y-2">
+                <Label htmlFor="contact-name" className={labelClass}>
+                  {t("contact.name")}
+                </Label>
+                <div className="relative">
+                  <UserRound className="absolute start-4 top-1/2 size-4 -translate-y-1/2 text-zinc-500" />
+                  <Input
+                    id="contact-name"
+                    name="name"
+                    placeholder={t("contact.name")}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className={`${inputClass} ps-11`}
+                    disabled={isLoading}
+                  />
+                </div>
               </div>
-              <div className="relative">
-                <span className="absolute start-4 top-1/2 -translate-y-1/2 font-mono text-sm text-zinc-500">
-                  @
-                </span>
-                <Input
-                  name="email"
-                  type="email"
-                  placeholder={t("contact.email")}
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className={`${inputClass} ps-10`}
-                  disabled={isLoading}
-                />
+              <div className="space-y-2">
+                <Label htmlFor="contact-email" className={labelClass}>
+                  {t("contact.email")}
+                </Label>
+                <div className="relative">
+                  <span className="absolute start-4 top-1/2 -translate-y-1/2 font-mono text-sm text-zinc-500">
+                    @
+                  </span>
+                  <Input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    placeholder={t("contact.email")}
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className={`${inputClass} ps-10`}
+                    disabled={isLoading}
+                  />
+                </div>
               </div>
             </div>
 
-            <Select value={service} onValueChange={setService} disabled={isLoading}>
-              <SelectTrigger className="h-12 rounded-xl border-white/10 bg-white/[0.04] text-white focus-visible:border-orange-500/60 focus-visible:ring-orange-500/20 data-[placeholder]:text-zinc-500">
-                <SelectValue placeholder={t("contact.service")} />
-              </SelectTrigger>
-              <SelectContent className="border-white/10 bg-zinc-950 text-white">
-                {dict.contact.services.map((s) => (
-                  <SelectItem key={s} value={s}>
-                    {s}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <div className="space-y-2">
+              <Label htmlFor="contact-service" className={labelClass}>
+                {t("contact.service")}
+              </Label>
+              <Select
+                value={service}
+                onValueChange={setService}
+                disabled={isLoading}
+              >
+                <SelectTrigger
+                  id="contact-service"
+                  className="h-12 w-full rounded-xl border-white/10 bg-white/[0.04] text-white focus-visible:border-orange-500/60 focus-visible:ring-orange-500/20 data-[placeholder]:text-zinc-500"
+                >
+                  <SelectValue placeholder={t("contact.service")} />
+                </SelectTrigger>
+                <SelectContent className="border-white/10 bg-zinc-950 text-white">
+                  {dict.contact.services.map((s) => (
+                    <SelectItem key={s} value={s}>
+                      {s}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
 
-            <Textarea
-              name="message"
-              placeholder={t("contact.message")}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              className="min-h-32 rounded-xl border-white/10 bg-white/[0.04] text-white placeholder:text-zinc-500 focus-visible:border-orange-500/60 focus-visible:ring-orange-500/20"
-              disabled={isLoading}
-            />
+            <div className="space-y-2">
+              <Label htmlFor="contact-message" className={labelClass}>
+                {t("contact.message")}
+              </Label>
+              <Textarea
+                id="contact-message"
+                name="message"
+                placeholder={t("contact.message")}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                className="min-h-32 rounded-xl border-white/10 bg-white/[0.04] text-white placeholder:text-zinc-500 focus-visible:border-orange-500/60 focus-visible:ring-orange-500/20"
+                disabled={isLoading}
+              />
+            </div>
 
             <div className="flex justify-center py-2">
               <RecaptchaV2

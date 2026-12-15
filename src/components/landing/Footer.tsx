@@ -1,16 +1,43 @@
-import { Github, Instagram, Linkedin, LogIn, Mail, MessageCircle, Send } from "lucide-react";
+import {
+  Github,
+  Instagram,
+  LogIn,
+  Mail,
+  MessageCircle,
+  Send,
+} from "lucide-react";
 import { useLocation, useNavigate } from "react-router";
 import { api } from "@/convex/_generated/api";
 import { useQuery } from "convex/react";
 import { useLang } from "@/lib/i18n";
 import { Brand } from "./Navbar";
 
+/**
+ * Only accounts that actually exist. A social icon whose href is the service's
+ * homepage reads as broken; an account that isn't live yet is simply absent.
+ */
 const SOCIALS = [
   { icon: Github, label: "GitHub", href: "https://github.com/Vidson313" },
-  { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com" },
-  { icon: Send, label: "Twitter / X", href: "https://x.com" },
-  { icon: Instagram, label: "Instagram", href: "https://instagram.com" },
+  {
+    icon: Instagram,
+    label: "Instagram",
+    href: "https://instagram.com/dev.vidson",
+  },
+  { icon: Send, label: "Telegram", href: "https://t.me/mhmdseraj" },
 ];
+
+const TELEGRAM_HREF = "https://t.me/mhmdseraj";
+
+/**
+ * WhatsApp deep link built from the same env var the contact form uses. Null
+ * when the number isn't configured, so the footer drops the row instead of
+ * linking to `wa.me/` with nobody behind it.
+ */
+function whatsappHref(): string | null {
+  const raw = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined)
+    ?.replace(/[^0-9]/g, "");
+  return raw ? `https://wa.me/${raw}` : null;
+}
 
 /**
  * Scroll targets for `footer.quickLinks`, in the same order. The two arrays are
@@ -37,6 +64,7 @@ export default function Footer() {
   // link would scroll nowhere.
   const testimonials = useQuery(api.testimonials.list, { limit: 1 });
   const hasTestimonials = (testimonials?.length ?? 0) > 0;
+  const whatsapp = whatsappHref();
 
   const handleTarget = (target: string) => {
     if (target === "/") {
@@ -134,25 +162,28 @@ export default function Footer() {
             <ul className="mt-4 flex flex-col gap-2.5 text-sm text-zinc-400">
               <li>
                 <a
-                  href="mailto:hello@vidson.dev"
+                  href="mailto:vidson313@gmail.com"
                   className="inline-flex items-center gap-2 transition-colors hover:text-orange-400"
                 >
                   <Mail className="size-3.5" /> {t("footer.contactEmail")}
                 </a>
               </li>
+              {whatsapp ? (
+                <li>
+                  <a
+                    href={whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-emerald-400"
+                  >
+                    <MessageCircle className="size-3.5" />{" "}
+                    {t("footer.contactWhatsapp")}
+                  </a>
+                </li>
+              ) : null}
               <li>
                 <a
-                  href="https://wa.me/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 transition-colors hover:text-emerald-400"
-                >
-                  <MessageCircle className="size-3.5" /> {t("footer.contactWhatsapp")}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://t.me/"
+                  href={TELEGRAM_HREF}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 transition-colors hover:text-sky-400"

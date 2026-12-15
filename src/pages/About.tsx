@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router";
 import { useLang } from "@/lib/i18n";
+import { useSeo } from "@/lib/seo";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -25,7 +26,14 @@ const fadeUp = {
 const TIMELINE_ICONS = [Briefcase, GraduationCap, Award, Sparkles];
 
 export default function About() {
-  const { t, dict, dir } = useLang();
+  const { t, dict, dir, lang } = useLang();
+
+  useSeo({
+    title: t("about.title"),
+    description: t("about.bio1"),
+    path: "/about",
+    lang,
+  });
 
   const rawWhatsapp = (
     import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined
@@ -43,6 +51,7 @@ export default function About() {
     <div className="min-h-screen bg-black text-foreground antialiased">
       <Navbar />
 
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
       {/* Hero */}
       <section className="relative overflow-hidden pb-16 pt-32 sm:pt-36">
         <div className="bg-grid-white absolute inset-0 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)]" />
@@ -63,7 +72,10 @@ export default function About() {
                 <div className="relative overflow-hidden rounded-2xl border border-white/10">
                   <img
                     src="/assets/profile.jpg"
-                    alt="VIDSON"
+                    alt={t("about2.imageAlt")}
+                    width={1024}
+                    height={1424}
+                    decoding="async"
                     className="aspect-square w-full object-cover"
                   />
                   <div className="bg-grid-brand absolute inset-0 opacity-40" />
@@ -280,6 +292,7 @@ export default function About() {
           </motion.div>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>
