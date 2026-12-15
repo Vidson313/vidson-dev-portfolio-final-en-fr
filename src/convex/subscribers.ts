@@ -118,6 +118,23 @@ function unsubscribeLink(base: string, email: string): string {
   return `${base.replace(/\/$/, "")}/unsubscribe?email=${encodeURIComponent(email)}`;
 }
 
+/**
+ * Public origin for the links inside outgoing email (unsubscribe, article URLs).
+ *
+ * SITE_URL is the setting that should carry this — set it on the deployment
+ * (`npx convex env set SITE_URL https://aminseraj.eu.cc`). The fallback exists
+ * only so a deployment that forgot the variable still links to a domain this
+ * project is served from: pointing it at a domain the site does not answer on
+ * sends the unsubscribe button to a stranger's site, which breaks the one link
+ * a recipient is entitled to use.
+ *
+ * Resolved per call rather than captured at module load, so the value is never
+ * frozen into a long-lived module instance.
+ */
+function siteOrigin(): string {
+  return process.env.SITE_URL ?? "https://aminseraj.eu.cc";
+}
+
 /** Send a branded welcome email to a new subscriber via the Resend API. */
 export const sendWelcome = action({
   args: { email: v.string() },
@@ -126,7 +143,7 @@ export const sendWelcome = action({
     if (!apiKey) return { sent: false, reason: "no_api_key" };
 
     const from = process.env.RESEND_EMAIL_FROM ?? "onboarding@resend.dev";
-    const base = process.env.SITE_URL ?? "https://vidson.dev";
+    const base = siteOrigin();
     const unsub = unsubscribeLink(base, email);
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -189,7 +206,7 @@ export const notifyNewPost = action({
 
     const subscribers = await ctx.runQuery(internal.subscribers.list);
     const from = process.env.RESEND_EMAIL_FROM ?? "onboarding@resend.dev";
-    const base = process.env.SITE_URL ?? "https://vidson.dev";
+    const base = siteOrigin();
     const link = `${base.replace(/\/$/, "")}/blog/${slug}`;
     const safeTitle = escapeHtml(title);
     const safeExcerpt = escapeHtml(excerpt);
