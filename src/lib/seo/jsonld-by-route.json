@@ -1,0 +1,1678 @@
+{
+  "/": {
+    "en": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://aminseraj.eu.cc/#person",
+            "name": "VIDSON.DEV",
+            "url": "https://aminseraj.eu.cc/",
+            "jobTitle": "Full Stack Developer & AI Engineer",
+            "description": "Independent full-stack developer and AI engineer building custom web applications, e-commerce platforms, UI/UX design and AI-driven products.",
+            "email": "vidson313@gmail.com",
+            "knowsAbout": [
+              "Full-stack web development",
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Node.js",
+              "Python",
+              "Artificial intelligence and NLP",
+              "UI/UX design",
+              "WordPress and WooCommerce",
+              "Electron desktop apps",
+              "API development",
+              "Brand identity"
+            ],
+            "knowsLanguage": [
+              "fa",
+              "en"
+            ],
+            "sameAs": [
+              "https://github.com/Vidson313",
+              "https://instagram.com/dev.vidson",
+              "https://t.me/mhmdseraj"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://aminseraj.eu.cc/#website",
+            "url": "https://aminseraj.eu.cc/",
+            "name": "VIDSON.DEV",
+            "description": "Portfolio and services of VIDSON.DEV, an independent full-stack developer and AI engineer: custom web applications, e-commerce, UI/UX design and AI products.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://aminseraj.eu.cc/#person"
+            }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://aminseraj.eu.cc/#service",
+            "name": "VIDSON.DEV",
+            "description": "Freelance full-stack development and AI engineering: custom web applications, WordPress e-commerce, UI/UX design, Windows desktop apps and NLP models. Fixed-price packages from $249, milestone-based payments.",
+            "url": "https://aminseraj.eu.cc/",
+            "provider": {
+              "@id": "https://aminseraj.eu.cc/#person"
+            },
+            "email": "vidson313@gmail.com",
+            "availableLanguage": [
+              "English",
+              "Persian"
+            ],
+            "priceRange": "From $249",
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Services and packages",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Landing Page",
+                    "serviceType": "Landing page design and development",
+                    "description": "A single responsive landing page with SEO basics, a contact form and one month of support.",
+                    "provider": {
+                      "@id": "https://aminseraj.eu.cc/#person"
+                    }
+                  },
+                  "price": "249",
+                  "priceCurrency": "USD"
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "E-Commerce & Corporate",
+                    "serviceType": "E-commerce and corporate website development",
+                    "description": "A custom WordPress theme with WooCommerce, a custom plugin, UI/UX design, payment gateway integration, a brand book and three months of support.",
+                    "provider": {
+                      "@id": "https://aminseraj.eu.cc/#person"
+                    }
+                  },
+                  "price": "999",
+                  "priceCurrency": "USD"
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Full Stack & AI Solutions",
+                    "serviceType": "Full-stack web application and AI development",
+                    "description": "A custom full-stack web application with AI and NLP integration, desktop apps, API development, branding and six months of priority support. Quoted per project.",
+                    "provider": {
+                      "@id": "https://aminseraj.eu.cc/#person"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://aminseraj.eu.cc/#faq",
+            "url": "https://aminseraj.eu.cc/",
+            "name": "Frequently Asked Questions",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://aminseraj.eu.cc/#website"
+            },
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How long does a landing page take to build?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A landing page typically takes 5–10 working days depending on content and features. E-commerce stores take 3–6 weeks, and full-stack applications are scoped per project."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you require full payment upfront?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Work is split into clear milestones and payments are staged — typically 40% to start, then progress payments and the final 10% on delivery."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I request changes after delivery?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Every package includes a support period (1–6 months) where small revisions and fixes are included. Larger scope changes are quoted separately."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What do you need from me to start an AI project?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A clear description of the problem, any sample data you have, and the desired outcome. I'll design the model, pipeline, and interface around your use case."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you offer discounts for startups?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Absolutely — I offer a 10% discount for early-stage startups and student projects. Just mention it when you send your brief."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How quickly do you reply to inquiries?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Within 24 hours on working days. Consultation requests are usually confirmed within the same day."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fa": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://aminseraj.eu.cc/#person",
+            "name": "VIDSON.DEV",
+            "url": "https://aminseraj.eu.cc/",
+            "jobTitle": "توسعه‌دهنده فول‌استک و مهندس هوش مصنوعی",
+            "description": "توسعه‌دهنده مستقل فول‌استک و مهندس هوش مصنوعی؛ سازنده وب‌اپلیکیشن‌های اختصاصی، فروشگاه‌های اینترنتی، رابط کاربری و محصولات مبتنی بر هوش مصنوعی.",
+            "email": "vidson313@gmail.com",
+            "knowsAbout": [
+              "توسعه وب فول‌استک",
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Node.js",
+              "Python",
+              "هوش مصنوعی و پردازش زبان طبیعی (NLP)",
+              "طراحی رابط کاربری (UI/UX)",
+              "وردپرس و ووکامرس",
+              "اپلیکیشن دسکتاپ با Electron",
+              "توسعه API",
+              "هویت برند"
+            ],
+            "knowsLanguage": [
+              "fa",
+              "en"
+            ],
+            "sameAs": [
+              "https://github.com/Vidson313",
+              "https://instagram.com/dev.vidson",
+              "https://t.me/mhmdseraj"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://aminseraj.eu.cc/fa/#website",
+            "url": "https://aminseraj.eu.cc/fa/",
+            "name": "VIDSON.DEV",
+            "description": "پورتفولیو و خدمات VIDSON.DEV، توسعه‌دهنده مستقل فول‌استک و مهندس هوش مصنوعی: وب‌اپلیکیشن اختصاصی، فروشگاه اینترنتی، طراحی رابط کاربری و محصولات هوش مصنوعی.",
+            "inLanguage": "fa-IR",
+            "publisher": {
+              "@id": "https://aminseraj.eu.cc/#person"
+            }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://aminseraj.eu.cc/fa/#service",
+            "name": "VIDSON.DEV",
+            "description": "خدمات توسعه فول‌استک و هوش مصنوعی به‌صورت پروژه‌ای: وب‌اپلیکیشن اختصاصی، فروشگاه اینترنتی وردپرس، طراحی رابط کاربری، اپلیکیشن دسکتاپ ویندوز و مدل‌های NLP. پکیج‌ها با قیمت ثابت از ۲۴۹ دلار و پرداخت مرحله‌ای.",
+            "url": "https://aminseraj.eu.cc/fa/",
+            "provider": {
+              "@id": "https://aminseraj.eu.cc/#person"
+            },
+            "email": "vidson313@gmail.com",
+            "availableLanguage": [
+              "فارسی",
+              "انگلیسی"
+            ],
+            "priceRange": "از ۲۴۹ دلار",
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "خدمات و پکیج‌ها",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "لندینگ پیج",
+                    "serviceType": "طراحی لندینگ پیج",
+                    "description": "یک صفحه فرود واکنش‌گرا با سئوی پایه، فرم تماس و یک ماه پشتیبانی.",
+                    "provider": {
+                      "@id": "https://aminseraj.eu.cc/#person"
+                    }
+                  },
+                  "price": "249",
+                  "priceCurrency": "USD"
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "فروشگاه اینترنتی و سایت شرکتی",
+                    "serviceType": "طراحی فروشگاه اینترنتی و سایت شرکتی",
+                    "description": "قالب اختصاصی وردپرس با ووکامرس، افزونه اختصاصی، طراحی رابط کاربری، درگاه پرداخت، کتاب برند و سه ماه پشتیبانی.",
+                    "provider": {
+                      "@id": "https://aminseraj.eu.cc/#person"
+                    }
+                  },
+                  "price": "999",
+                  "priceCurrency": "USD"
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "راهکارهای فول‌استک و هوش مصنوعی",
+                    "serviceType": "توسعه وب‌اپلیکیشن فول‌استک و هوش مصنوعی",
+                    "description": "وب‌اپلیکیشن اختصاصی با یکپارچه‌سازی هوش مصنوعی و NLP، اپلیکیشن دسکتاپ، توسعه API، برندینگ و شش ماه پشتیبانی ویژه. قیمت بر اساس پروژه.",
+                    "provider": {
+                      "@id": "https://aminseraj.eu.cc/#person"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://aminseraj.eu.cc/fa/#faq",
+            "url": "https://aminseraj.eu.cc/fa/",
+            "name": "پرسش‌های متداول",
+            "inLanguage": "fa-IR",
+            "isPartOf": {
+              "@id": "https://aminseraj.eu.cc/fa/#website"
+            },
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "ساخت لندینگ پیج چقدر زمان می‌برد؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "لندینگ پیج معمولاً بین ۵ تا ۱۰ روز کاری بسته به حجم محتوا و امکانات زمان می‌برد. فروشگاه‌های اینترنتی ۳ تا ۶ هفته و اپلیکیشن‌های فول‌استک بر اساس پروژه زمان‌بندی می‌شوند."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "آیا کل هزینه را پیش از شروع دریافت می‌کنید؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "خیر. کار به مراحل مشخص تقسیم می‌شود و پرداخت مرحله‌ای است — معمولاً ۴۰٪ در شروع، پرداخت‌های پیشرفت پروژه و ۱۰٪ پایانی پس از تحویل."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "آیا بعد از تحویل می‌توانم تغییرات بخواهم؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "بله. همه پکیج‌ها شامل دوره پشتیبانی (۱ تا ۶ ماه) هستند که در آن اصلاحات کوچک و رفع باگ رایگان انجام می‌شود. تغییرات بزرگ جداگانه قیمت‌گذاری می‌شوند."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "برای شروع پروژه هوش مصنوعی چه چیزی نیاز دارید؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "توضیح واضح از مسئله، داده نمونه در صورت وجود، و خروجی مورد انتظار. من مدل، مسیر داده و رابط کاربری را بر اساس نیاز شما طراحی می‌کنم."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "آیا برای استارتاپ‌ها تخفیف دارید؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "بله — برای استارتاپ‌های نوپا و پروژه‌های دانشجویی ۱۰٪ تخفیف دارم. کافیست هنگام ارسال بریف اشاره کنید."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "چقدر سریع به پیام‌ها پاسخ می‌دهید؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "در روزهای کاری حداکثر ظرف ۲۴ ساعت. درخواست‌های مشاوره معمولاً همان روز تأیید می‌شوند."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/about": {
+    "en": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ProfilePage",
+            "@id": "https://aminseraj.eu.cc/about#webpage",
+            "url": "https://aminseraj.eu.cc/about",
+            "name": "About VIDSON.DEV — Full-Stack Developer & AI Engineer",
+            "description": "Meet VIDSON.DEV: a full-stack developer and AI engineer with an M.Sc. in Artificial Intelligence, building web apps, desktop tools and NLP models.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://aminseraj.eu.cc/#website"
+            },
+            "mainEntity": {
+              "@id": "https://aminseraj.eu.cc/#person"
+            },
+            "breadcrumb": {
+              "@id": "https://aminseraj.eu.cc/about#breadcrumb"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://aminseraj.eu.cc/#person",
+            "name": "VIDSON.DEV",
+            "url": "https://aminseraj.eu.cc/",
+            "jobTitle": "Full Stack Developer & AI Engineer",
+            "description": "Independent full-stack developer and AI engineer building custom web applications, e-commerce platforms, UI/UX design and AI-driven products.",
+            "email": "vidson313@gmail.com",
+            "knowsAbout": [
+              "Full-stack web development",
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Node.js",
+              "Python",
+              "Artificial intelligence and NLP",
+              "UI/UX design",
+              "WordPress and WooCommerce",
+              "Electron desktop apps",
+              "API development",
+              "Brand identity"
+            ],
+            "knowsLanguage": [
+              "fa",
+              "en"
+            ],
+            "sameAs": [
+              "https://github.com/Vidson313",
+              "https://instagram.com/dev.vidson",
+              "https://t.me/mhmdseraj"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://aminseraj.eu.cc/#website",
+            "url": "https://aminseraj.eu.cc/",
+            "name": "VIDSON.DEV",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aminseraj.eu.cc/about#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://aminseraj.eu.cc/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "About",
+                "item": "https://aminseraj.eu.cc/about"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fa": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ProfilePage",
+            "@id": "https://aminseraj.eu.cc/fa/about#webpage",
+            "url": "https://aminseraj.eu.cc/fa/about",
+            "name": "درباره VIDSON.DEV؛ برنامه‌نویس فول‌استک و مهندس هوش مصنوعی",
+            "description": "با VIDSON.DEV آشنا شوید: برنامه‌نویس فول‌استک و مهندس هوش مصنوعی با کارشناسی ارشد هوش مصنوعی؛ سازنده وب‌اپ، اپلیکیشن دسکتاپ ویندوز و مدل‌های NLP.",
+            "inLanguage": "fa-IR",
+            "isPartOf": {
+              "@id": "https://aminseraj.eu.cc/fa/#website"
+            },
+            "mainEntity": {
+              "@id": "https://aminseraj.eu.cc/#person"
+            },
+            "breadcrumb": {
+              "@id": "https://aminseraj.eu.cc/fa/about#breadcrumb"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://aminseraj.eu.cc/#person",
+            "name": "VIDSON.DEV",
+            "url": "https://aminseraj.eu.cc/",
+            "jobTitle": "توسعه‌دهنده فول‌استک و مهندس هوش مصنوعی",
+            "description": "توسعه‌دهنده مستقل فول‌استک و مهندس هوش مصنوعی؛ سازنده وب‌اپلیکیشن‌های اختصاصی، فروشگاه‌های اینترنتی، رابط کاربری و محصولات مبتنی بر هوش مصنوعی.",
+            "email": "vidson313@gmail.com",
+            "knowsAbout": [
+              "توسعه وب فول‌استک",
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Node.js",
+              "Python",
+              "هوش مصنوعی و پردازش زبان طبیعی (NLP)",
+              "طراحی رابط کاربری (UI/UX)",
+              "وردپرس و ووکامرس",
+              "اپلیکیشن دسکتاپ با Electron",
+              "توسعه API",
+              "هویت برند"
+            ],
+            "knowsLanguage": [
+              "fa",
+              "en"
+            ],
+            "sameAs": [
+              "https://github.com/Vidson313",
+              "https://instagram.com/dev.vidson",
+              "https://t.me/mhmdseraj"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://aminseraj.eu.cc/fa/#website",
+            "url": "https://aminseraj.eu.cc/fa/",
+            "name": "VIDSON.DEV",
+            "inLanguage": "fa-IR"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aminseraj.eu.cc/fa/about#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "خانه",
+                "item": "https://aminseraj.eu.cc/fa/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "درباره من",
+                "item": "https://aminseraj.eu.cc/fa/about"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/projects": {
+    "en": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "@id": "https://aminseraj.eu.cc/projects#webpage",
+            "url": "https://aminseraj.eu.cc/projects",
+            "name": "Full-Stack Developer Portfolio: Web & AI Apps — VIDSON.DEV",
+            "description": "Explore five shipped projects: a zero-knowledge password manager, a Next.js marketplace with Stripe, an NLP emotion model and Windows desktop tools.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://aminseraj.eu.cc/#website"
+            },
+            "mainEntity": {
+              "@id": "https://aminseraj.eu.cc/projects#list"
+            },
+            "breadcrumb": {
+              "@id": "https://aminseraj.eu.cc/projects#breadcrumb"
+            }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://aminseraj.eu.cc/projects#list",
+            "name": "Selected projects",
+            "numberOfItems": 5,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "url": "https://aminseraj.eu.cc/projects/emotion-detection",
+                "name": "Text Emotion Detection Model"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "url": "https://aminseraj.eu.cc/projects/sorena-marketplace",
+                "name": "Sorena Marketplace"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "url": "https://aminseraj.eu.cc/projects/kelidban",
+                "name": "Kelidban — Zero-Knowledge Password Manager"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "url": "https://aminseraj.eu.cc/projects/local-saved-messages",
+                "name": "Local Saved Messages"
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "url": "https://aminseraj.eu.cc/projects/subcleaner",
+                "name": "SubCleaner"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://aminseraj.eu.cc/#website",
+            "url": "https://aminseraj.eu.cc/",
+            "name": "VIDSON.DEV",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aminseraj.eu.cc/projects#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://aminseraj.eu.cc/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Projects",
+                "item": "https://aminseraj.eu.cc/projects"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fa": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "@id": "https://aminseraj.eu.cc/fa/projects#webpage",
+            "url": "https://aminseraj.eu.cc/fa/projects",
+            "name": "نمونه کارها: وب‌اپ، هوش مصنوعی و ابزارهای دسکتاپ",
+            "description": "پنج پروژه واقعی: مدیر رمز عبور با رمزنگاری دانش‌صفر، مارکت‌پلیس Next.js با پرداخت Stripe، مدل تشخیص احساسات از متن و ابزارهای دسکتاپ ویندوز.",
+            "inLanguage": "fa-IR",
+            "isPartOf": {
+              "@id": "https://aminseraj.eu.cc/fa/#website"
+            },
+            "mainEntity": {
+              "@id": "https://aminseraj.eu.cc/fa/projects#list"
+            },
+            "breadcrumb": {
+              "@id": "https://aminseraj.eu.cc/fa/projects#breadcrumb"
+            }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://aminseraj.eu.cc/fa/projects#list",
+            "name": "پروژه‌های منتخب",
+            "numberOfItems": 5,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "url": "https://aminseraj.eu.cc/fa/projects/emotion-detection",
+                "name": "مدل تشخیص احساسات از متن"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "url": "https://aminseraj.eu.cc/fa/projects/sorena-marketplace",
+                "name": "مارکت‌پلیس سورنا"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "url": "https://aminseraj.eu.cc/fa/projects/kelidban",
+                "name": "کلیدبان — مدیریت رمز عبور با رمزنگاری دانش‌صفر"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "url": "https://aminseraj.eu.cc/fa/projects/local-saved-messages",
+                "name": "پیام‌های ذخیره‌شده محلی"
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "url": "https://aminseraj.eu.cc/fa/projects/subcleaner",
+                "name": "ساب‌کلینر"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://aminseraj.eu.cc/fa/#website",
+            "url": "https://aminseraj.eu.cc/fa/",
+            "name": "VIDSON.DEV",
+            "inLanguage": "fa-IR"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aminseraj.eu.cc/fa/projects#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "خانه",
+                "item": "https://aminseraj.eu.cc/fa/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "پروژه‌ها",
+                "item": "https://aminseraj.eu.cc/fa/projects"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/blog": {
+    "en": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Blog",
+            "@id": "https://aminseraj.eu.cc/blog#blog",
+            "url": "https://aminseraj.eu.cc/blog",
+            "name": "VIDSON.DEV Blog",
+            "description": "Practical notes on full-stack development, AI and privacy-first products, written by a freelance developer while shipping real projects for clients.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://aminseraj.eu.cc/#person"
+            },
+            "isPartOf": {
+              "@id": "https://aminseraj.eu.cc/#website"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://aminseraj.eu.cc/#person",
+            "name": "VIDSON.DEV",
+            "url": "https://aminseraj.eu.cc/",
+            "jobTitle": "Full Stack Developer & AI Engineer",
+            "description": "Independent full-stack developer and AI engineer building custom web applications, e-commerce platforms, UI/UX design and AI-driven products.",
+            "email": "vidson313@gmail.com",
+            "knowsAbout": [
+              "Full-stack web development",
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Node.js",
+              "Python",
+              "Artificial intelligence and NLP",
+              "UI/UX design",
+              "WordPress and WooCommerce",
+              "Electron desktop apps",
+              "API development",
+              "Brand identity"
+            ],
+            "knowsLanguage": [
+              "fa",
+              "en"
+            ],
+            "sameAs": [
+              "https://github.com/Vidson313",
+              "https://instagram.com/dev.vidson",
+              "https://t.me/mhmdseraj"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://aminseraj.eu.cc/#website",
+            "url": "https://aminseraj.eu.cc/",
+            "name": "VIDSON.DEV",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aminseraj.eu.cc/blog#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://aminseraj.eu.cc/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://aminseraj.eu.cc/blog"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fa": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Blog",
+            "@id": "https://aminseraj.eu.cc/fa/blog#blog",
+            "url": "https://aminseraj.eu.cc/fa/blog",
+            "name": "وبلاگ VIDSON.DEV",
+            "description": "یادداشت‌های کاربردی درباره توسعه فول‌استک، هوش مصنوعی و محصولاتی که حریم خصوصی را جدی می‌گیرند؛ نوشته‌شده در جریان ساخت پروژه‌های واقعی، با جزئیات فنی.",
+            "inLanguage": "fa-IR",
+            "publisher": {
+              "@id": "https://aminseraj.eu.cc/#person"
+            },
+            "isPartOf": {
+              "@id": "https://aminseraj.eu.cc/fa/#website"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://aminseraj.eu.cc/#person",
+            "name": "VIDSON.DEV",
+            "url": "https://aminseraj.eu.cc/",
+            "jobTitle": "توسعه‌دهنده فول‌استک و مهندس هوش مصنوعی",
+            "description": "توسعه‌دهنده مستقل فول‌استک و مهندس هوش مصنوعی؛ سازنده وب‌اپلیکیشن‌های اختصاصی، فروشگاه‌های اینترنتی، رابط کاربری و محصولات مبتنی بر هوش مصنوعی.",
+            "email": "vidson313@gmail.com",
+            "knowsAbout": [
+              "توسعه وب فول‌استک",
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Node.js",
+              "Python",
+              "هوش مصنوعی و پردازش زبان طبیعی (NLP)",
+              "طراحی رابط کاربری (UI/UX)",
+              "وردپرس و ووکامرس",
+              "اپلیکیشن دسکتاپ با Electron",
+              "توسعه API",
+              "هویت برند"
+            ],
+            "knowsLanguage": [
+              "fa",
+              "en"
+            ],
+            "sameAs": [
+              "https://github.com/Vidson313",
+              "https://instagram.com/dev.vidson",
+              "https://t.me/mhmdseraj"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://aminseraj.eu.cc/fa/#website",
+            "url": "https://aminseraj.eu.cc/fa/",
+            "name": "VIDSON.DEV",
+            "inLanguage": "fa-IR"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aminseraj.eu.cc/fa/blog#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "خانه",
+                "item": "https://aminseraj.eu.cc/fa/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "وبلاگ",
+                "item": "https://aminseraj.eu.cc/fa/blog"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/projects/emotion-detection": {
+    "en": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CreativeWork",
+            "@id": "https://aminseraj.eu.cc/projects/emotion-detection#project",
+            "name": "Text Emotion Detection Model",
+            "url": "https://aminseraj.eu.cc/projects/emotion-detection",
+            "description": "An NLP model that reads emotion from raw text using a stacking ensemble, built as part of an M.Sc. thesis on Emotion AI.",
+            "genre": "Machine learning model",
+            "keywords": "text emotion detection, emotion recognition, NLP, sentiment analysis, stacking ensemble, machine learning, Python",
+            "inLanguage": "en",
+            "author": {
+              "@id": "https://aminseraj.eu.cc/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://aminseraj.eu.cc/#person",
+            "name": "VIDSON.DEV",
+            "url": "https://aminseraj.eu.cc/",
+            "jobTitle": "Full Stack Developer & AI Engineer",
+            "description": "Independent full-stack developer and AI engineer building custom web applications, e-commerce platforms, UI/UX design and AI-driven products.",
+            "email": "vidson313@gmail.com",
+            "knowsAbout": [
+              "Full-stack web development",
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Node.js",
+              "Python",
+              "Artificial intelligence and NLP",
+              "UI/UX design",
+              "WordPress and WooCommerce",
+              "Electron desktop apps",
+              "API development",
+              "Brand identity"
+            ],
+            "knowsLanguage": [
+              "fa",
+              "en"
+            ],
+            "sameAs": [
+              "https://github.com/Vidson313",
+              "https://instagram.com/dev.vidson",
+              "https://t.me/mhmdseraj"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aminseraj.eu.cc/projects/emotion-detection#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://aminseraj.eu.cc/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Projects",
+                "item": "https://aminseraj.eu.cc/projects"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Text Emotion Detection Model",
+                "item": "https://aminseraj.eu.cc/projects/emotion-detection"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fa": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CreativeWork",
+            "@id": "https://aminseraj.eu.cc/fa/projects/emotion-detection#project",
+            "name": "مدل تشخیص احساسات از متن",
+            "url": "https://aminseraj.eu.cc/fa/projects/emotion-detection",
+            "description": "مدلی برای تشخیص احساسات از متن خام با ترکیب چند مدل یادگیری ماشین (Stacking Ensemble)؛ بخشی از پایان‌نامه کارشناسی ارشد هوش مصنوعی.",
+            "genre": "مدل یادگیری ماشین",
+            "keywords": "تشخیص احساسات از متن، تحلیل احساسات، NLP، یادگیری ماشین، Stacking Ensemble، پایتون",
+            "inLanguage": "fa-IR",
+            "author": {
+              "@id": "https://aminseraj.eu.cc/#person"
+            },
+            "alternateName": "Text Emotion Detection Model"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://aminseraj.eu.cc/#person",
+            "name": "VIDSON.DEV",
+            "url": "https://aminseraj.eu.cc/",
+            "jobTitle": "توسعه‌دهنده فول‌استک و مهندس هوش مصنوعی",
+            "description": "توسعه‌دهنده مستقل فول‌استک و مهندس هوش مصنوعی؛ سازنده وب‌اپلیکیشن‌های اختصاصی، فروشگاه‌های اینترنتی، رابط کاربری و محصولات مبتنی بر هوش مصنوعی.",
+            "email": "vidson313@gmail.com",
+            "knowsAbout": [
+              "توسعه وب فول‌استک",
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Node.js",
+              "Python",
+              "هوش مصنوعی و پردازش زبان طبیعی (NLP)",
+              "طراحی رابط کاربری (UI/UX)",
+              "وردپرس و ووکامرس",
+              "اپلیکیشن دسکتاپ با Electron",
+              "توسعه API",
+              "هویت برند"
+            ],
+            "knowsLanguage": [
+              "fa",
+              "en"
+            ],
+            "sameAs": [
+              "https://github.com/Vidson313",
+              "https://instagram.com/dev.vidson",
+              "https://t.me/mhmdseraj"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aminseraj.eu.cc/fa/projects/emotion-detection#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "خانه",
+                "item": "https://aminseraj.eu.cc/fa/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "پروژه‌ها",
+                "item": "https://aminseraj.eu.cc/fa/projects"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "مدل تشخیص احساسات از متن",
+                "item": "https://aminseraj.eu.cc/fa/projects/emotion-detection"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/projects/sorena-marketplace": {
+    "en": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://aminseraj.eu.cc/projects/sorena-marketplace#project",
+            "name": "Sorena Marketplace",
+            "url": "https://aminseraj.eu.cc/projects/sorena-marketplace",
+            "description": "A full digital marketplace with Stripe payments, role-based access control and an admin dashboard, built with Next.js 14, Supabase and PostgreSQL.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "featureList": [
+              "Stripe payments",
+              "Role-based access control",
+              "Admin dashboard",
+              "PostgreSQL row-level security"
+            ],
+            "keywords": "marketplace, e-commerce, Next.js 14, Supabase, PostgreSQL, row-level security, Stripe, TypeScript",
+            "inLanguage": "en",
+            "author": {
+              "@id": "https://aminseraj.eu.cc/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://aminseraj.eu.cc/#person",
+            "name": "VIDSON.DEV",
+            "url": "https://aminseraj.eu.cc/",
+            "jobTitle": "Full Stack Developer & AI Engineer",
+            "description": "Independent full-stack developer and AI engineer building custom web applications, e-commerce platforms, UI/UX design and AI-driven products.",
+            "email": "vidson313@gmail.com",
+            "knowsAbout": [
+              "Full-stack web development",
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Node.js",
+              "Python",
+              "Artificial intelligence and NLP",
+              "UI/UX design",
+              "WordPress and WooCommerce",
+              "Electron desktop apps",
+              "API development",
+              "Brand identity"
+            ],
+            "knowsLanguage": [
+              "fa",
+              "en"
+            ],
+            "sameAs": [
+              "https://github.com/Vidson313",
+              "https://instagram.com/dev.vidson",
+              "https://t.me/mhmdseraj"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aminseraj.eu.cc/projects/sorena-marketplace#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://aminseraj.eu.cc/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Projects",
+                "item": "https://aminseraj.eu.cc/projects"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Sorena Marketplace",
+                "item": "https://aminseraj.eu.cc/projects/sorena-marketplace"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fa": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://aminseraj.eu.cc/fa/projects/sorena-marketplace#project",
+            "name": "مارکت‌پلیس سورنا",
+            "url": "https://aminseraj.eu.cc/fa/projects/sorena-marketplace",
+            "description": "مارکت‌پلیس سورنا: فروشگاه اینترنتی کامل با پرداخت Stripe، دسترسی نقش‌محور و پنل مدیریت؛ ساخته‌شده با Next.js 14، Supabase و PostgreSQL.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "وب",
+            "featureList": [
+              "پرداخت با Stripe",
+              "دسترسی نقش‌محور",
+              "پنل مدیریت",
+              "امنیت سطح سطر در PostgreSQL"
+            ],
+            "keywords": "مارکت‌پلیس، فروشگاه اینترنتی، Next.js، Supabase، PostgreSQL، Stripe، دسترسی نقش‌محور",
+            "inLanguage": "fa-IR",
+            "author": {
+              "@id": "https://aminseraj.eu.cc/#person"
+            },
+            "alternateName": "Sorena Marketplace"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://aminseraj.eu.cc/#person",
+            "name": "VIDSON.DEV",
+            "url": "https://aminseraj.eu.cc/",
+            "jobTitle": "توسعه‌دهنده فول‌استک و مهندس هوش مصنوعی",
+            "description": "توسعه‌دهنده مستقل فول‌استک و مهندس هوش مصنوعی؛ سازنده وب‌اپلیکیشن‌های اختصاصی، فروشگاه‌های اینترنتی، رابط کاربری و محصولات مبتنی بر هوش مصنوعی.",
+            "email": "vidson313@gmail.com",
+            "knowsAbout": [
+              "توسعه وب فول‌استک",
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Node.js",
+              "Python",
+              "هوش مصنوعی و پردازش زبان طبیعی (NLP)",
+              "طراحی رابط کاربری (UI/UX)",
+              "وردپرس و ووکامرس",
+              "اپلیکیشن دسکتاپ با Electron",
+              "توسعه API",
+              "هویت برند"
+            ],
+            "knowsLanguage": [
+              "fa",
+              "en"
+            ],
+            "sameAs": [
+              "https://github.com/Vidson313",
+              "https://instagram.com/dev.vidson",
+              "https://t.me/mhmdseraj"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aminseraj.eu.cc/fa/projects/sorena-marketplace#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "خانه",
+                "item": "https://aminseraj.eu.cc/fa/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "پروژه‌ها",
+                "item": "https://aminseraj.eu.cc/fa/projects"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "مارکت‌پلیس سورنا",
+                "item": "https://aminseraj.eu.cc/fa/projects/sorena-marketplace"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/projects/kelidban": {
+    "en": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://aminseraj.eu.cc/projects/kelidban#project",
+            "name": "Kelidban",
+            "url": "https://aminseraj.eu.cc/projects/kelidban",
+            "description": "A Windows desktop password manager that encrypts the vault on the user's own device, so even the server cannot read it. Built with Electron, React and WebCrypto.",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "Windows",
+            "featureList": [
+              "Zero-knowledge vault encryption",
+              "Client-side key derivation",
+              "AES-GCM via WebCrypto",
+              "TOTP support",
+              "Sync through the user's own Google Drive"
+            ],
+            "keywords": "password manager, zero-knowledge, client-side encryption, Electron, React, WebCrypto, AES-GCM, TOTP, Google Drive API, Windows desktop app",
+            "inLanguage": "en",
+            "author": {
+              "@id": "https://aminseraj.eu.cc/#person"
+            },
+            "alternateName": "کلیدبان"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://aminseraj.eu.cc/#person",
+            "name": "VIDSON.DEV",
+            "url": "https://aminseraj.eu.cc/",
+            "jobTitle": "Full Stack Developer & AI Engineer",
+            "description": "Independent full-stack developer and AI engineer building custom web applications, e-commerce platforms, UI/UX design and AI-driven products.",
+            "email": "vidson313@gmail.com",
+            "knowsAbout": [
+              "Full-stack web development",
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Node.js",
+              "Python",
+              "Artificial intelligence and NLP",
+              "UI/UX design",
+              "WordPress and WooCommerce",
+              "Electron desktop apps",
+              "API development",
+              "Brand identity"
+            ],
+            "knowsLanguage": [
+              "fa",
+              "en"
+            ],
+            "sameAs": [
+              "https://github.com/Vidson313",
+              "https://instagram.com/dev.vidson",
+              "https://t.me/mhmdseraj"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aminseraj.eu.cc/projects/kelidban#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://aminseraj.eu.cc/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Projects",
+                "item": "https://aminseraj.eu.cc/projects"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Kelidban",
+                "item": "https://aminseraj.eu.cc/projects/kelidban"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fa": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://aminseraj.eu.cc/fa/projects/kelidban#project",
+            "name": "کلیدبان",
+            "url": "https://aminseraj.eu.cc/fa/projects/kelidban",
+            "description": "مدیر رمز عبور دسکتاپ ویندوز که خزانه رمزها را روی دستگاه خود کاربر رمزنگاری می‌کند؛ سرور حتی یک رمز را هم نمی‌تواند بخواند. ساخته‌شده با Electron، React و WebCrypto.",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "ویندوز",
+            "featureList": [
+              "رمزنگاری خزانه با معماری دانش‌صفر",
+              "استخراج کلید روی دستگاه کاربر",
+              "رمزنگاری AES-GCM با WebCrypto",
+              "پشتیبانی از TOTP",
+              "همگام‌سازی از طریق گوگل درایو خود کاربر"
+            ],
+            "keywords": "مدیر رمز عبور، رمزنگاری دانش‌صفر، Zero-Knowledge، رمزنگاری سمت کاربر، Electron، React، WebCrypto، AES-GCM، TOTP، Google Drive API",
+            "inLanguage": "fa-IR",
+            "author": {
+              "@id": "https://aminseraj.eu.cc/#person"
+            },
+            "alternateName": "Kelidban"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://aminseraj.eu.cc/#person",
+            "name": "VIDSON.DEV",
+            "url": "https://aminseraj.eu.cc/",
+            "jobTitle": "توسعه‌دهنده فول‌استک و مهندس هوش مصنوعی",
+            "description": "توسعه‌دهنده مستقل فول‌استک و مهندس هوش مصنوعی؛ سازنده وب‌اپلیکیشن‌های اختصاصی، فروشگاه‌های اینترنتی، رابط کاربری و محصولات مبتنی بر هوش مصنوعی.",
+            "email": "vidson313@gmail.com",
+            "knowsAbout": [
+              "توسعه وب فول‌استک",
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Node.js",
+              "Python",
+              "هوش مصنوعی و پردازش زبان طبیعی (NLP)",
+              "طراحی رابط کاربری (UI/UX)",
+              "وردپرس و ووکامرس",
+              "اپلیکیشن دسکتاپ با Electron",
+              "توسعه API",
+              "هویت برند"
+            ],
+            "knowsLanguage": [
+              "fa",
+              "en"
+            ],
+            "sameAs": [
+              "https://github.com/Vidson313",
+              "https://instagram.com/dev.vidson",
+              "https://t.me/mhmdseraj"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aminseraj.eu.cc/fa/projects/kelidban#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "خانه",
+                "item": "https://aminseraj.eu.cc/fa/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "پروژه‌ها",
+                "item": "https://aminseraj.eu.cc/fa/projects"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "کلیدبان",
+                "item": "https://aminseraj.eu.cc/fa/projects/kelidban"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/projects/local-saved-messages": {
+    "en": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://aminseraj.eu.cc/projects/local-saved-messages#project",
+            "name": "Local Saved Messages",
+            "url": "https://aminseraj.eu.cc/projects/local-saved-messages",
+            "description": "A self-hosted Next.js 15 app for real-time messaging and file sharing on your own network, built with Server-Sent Events.",
+            "applicationCategory": "CommunicationApplication",
+            "operatingSystem": "Web (self-hosted)",
+            "featureList": [
+              "Real-time messaging",
+              "File sharing",
+              "Runs on your own network",
+              "Server-Sent Events"
+            ],
+            "keywords": "self-hosted messaging, real-time chat, file sharing, Next.js 15, Server-Sent Events",
+            "inLanguage": "en",
+            "author": {
+              "@id": "https://aminseraj.eu.cc/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://aminseraj.eu.cc/#person",
+            "name": "VIDSON.DEV",
+            "url": "https://aminseraj.eu.cc/",
+            "jobTitle": "Full Stack Developer & AI Engineer",
+            "description": "Independent full-stack developer and AI engineer building custom web applications, e-commerce platforms, UI/UX design and AI-driven products.",
+            "email": "vidson313@gmail.com",
+            "knowsAbout": [
+              "Full-stack web development",
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Node.js",
+              "Python",
+              "Artificial intelligence and NLP",
+              "UI/UX design",
+              "WordPress and WooCommerce",
+              "Electron desktop apps",
+              "API development",
+              "Brand identity"
+            ],
+            "knowsLanguage": [
+              "fa",
+              "en"
+            ],
+            "sameAs": [
+              "https://github.com/Vidson313",
+              "https://instagram.com/dev.vidson",
+              "https://t.me/mhmdseraj"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aminseraj.eu.cc/projects/local-saved-messages#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://aminseraj.eu.cc/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Projects",
+                "item": "https://aminseraj.eu.cc/projects"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Local Saved Messages",
+                "item": "https://aminseraj.eu.cc/projects/local-saved-messages"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fa": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://aminseraj.eu.cc/fa/projects/local-saved-messages#project",
+            "name": "پیام‌های ذخیره‌شده محلی",
+            "url": "https://aminseraj.eu.cc/fa/projects/local-saved-messages",
+            "description": "اپلیکیشن خودمیزبان Next.js 15 برای پیام‌رسانی آنی و اشتراک فایل در شبکه خودتان، ساخته‌شده با Server-Sent Events.",
+            "applicationCategory": "CommunicationApplication",
+            "operatingSystem": "وب (خودمیزبان)",
+            "featureList": [
+              "پیام‌رسانی آنی",
+              "اشتراک فایل",
+              "اجرا روی شبکه خودتان",
+              "Server-Sent Events"
+            ],
+            "keywords": "پیام‌رسان شخصی، پیام‌رسانی آنی، اشتراک فایل، Next.js، Server-Sent Events، خودمیزبان",
+            "inLanguage": "fa-IR",
+            "author": {
+              "@id": "https://aminseraj.eu.cc/#person"
+            },
+            "alternateName": "Local Saved Messages"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://aminseraj.eu.cc/#person",
+            "name": "VIDSON.DEV",
+            "url": "https://aminseraj.eu.cc/",
+            "jobTitle": "توسعه‌دهنده فول‌استک و مهندس هوش مصنوعی",
+            "description": "توسعه‌دهنده مستقل فول‌استک و مهندس هوش مصنوعی؛ سازنده وب‌اپلیکیشن‌های اختصاصی، فروشگاه‌های اینترنتی، رابط کاربری و محصولات مبتنی بر هوش مصنوعی.",
+            "email": "vidson313@gmail.com",
+            "knowsAbout": [
+              "توسعه وب فول‌استک",
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Node.js",
+              "Python",
+              "هوش مصنوعی و پردازش زبان طبیعی (NLP)",
+              "طراحی رابط کاربری (UI/UX)",
+              "وردپرس و ووکامرس",
+              "اپلیکیشن دسکتاپ با Electron",
+              "توسعه API",
+              "هویت برند"
+            ],
+            "knowsLanguage": [
+              "fa",
+              "en"
+            ],
+            "sameAs": [
+              "https://github.com/Vidson313",
+              "https://instagram.com/dev.vidson",
+              "https://t.me/mhmdseraj"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aminseraj.eu.cc/fa/projects/local-saved-messages#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "خانه",
+                "item": "https://aminseraj.eu.cc/fa/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "پروژه‌ها",
+                "item": "https://aminseraj.eu.cc/fa/projects"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "پیام‌های ذخیره‌شده محلی",
+                "item": "https://aminseraj.eu.cc/fa/projects/local-saved-messages"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/projects/subcleaner": {
+    "en": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://aminseraj.eu.cc/projects/subcleaner#project",
+            "name": "SubCleaner",
+            "url": "https://aminseraj.eu.cc/projects/subcleaner",
+            "description": "A Windows tool that tests and grades V2Ray configs and keeps only fast, healthy servers. Built in Python with Xray-core and CustomTkinter.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Windows",
+            "featureList": [
+              "Tests V2Ray configs",
+              "Grades server health and speed",
+              "Keeps only healthy servers"
+            ],
+            "keywords": "V2Ray config tester, V2Ray, Xray-core, Windows utility, Python, CustomTkinter",
+            "inLanguage": "en",
+            "author": {
+              "@id": "https://aminseraj.eu.cc/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://aminseraj.eu.cc/#person",
+            "name": "VIDSON.DEV",
+            "url": "https://aminseraj.eu.cc/",
+            "jobTitle": "Full Stack Developer & AI Engineer",
+            "description": "Independent full-stack developer and AI engineer building custom web applications, e-commerce platforms, UI/UX design and AI-driven products.",
+            "email": "vidson313@gmail.com",
+            "knowsAbout": [
+              "Full-stack web development",
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Node.js",
+              "Python",
+              "Artificial intelligence and NLP",
+              "UI/UX design",
+              "WordPress and WooCommerce",
+              "Electron desktop apps",
+              "API development",
+              "Brand identity"
+            ],
+            "knowsLanguage": [
+              "fa",
+              "en"
+            ],
+            "sameAs": [
+              "https://github.com/Vidson313",
+              "https://instagram.com/dev.vidson",
+              "https://t.me/mhmdseraj"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aminseraj.eu.cc/projects/subcleaner#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://aminseraj.eu.cc/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Projects",
+                "item": "https://aminseraj.eu.cc/projects"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "SubCleaner",
+                "item": "https://aminseraj.eu.cc/projects/subcleaner"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fa": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://aminseraj.eu.cc/fa/projects/subcleaner#project",
+            "name": "ساب‌کلینر",
+            "url": "https://aminseraj.eu.cc/fa/projects/subcleaner",
+            "description": "ابزار ویندوزی که کانفیگ‌های V2Ray را تست و امتیازدهی می‌کند و فقط سرورهای سالم و پرسرعت را نگه می‌دارد. ساخته‌شده با Python، Xray-core و CustomTkinter.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "ویندوز",
+            "featureList": [
+              "تست کانفیگ‌های V2Ray",
+              "امتیازدهی سلامت و سرعت سرورها",
+              "نگه داشتن فقط سرورهای سالم"
+            ],
+            "keywords": "تست کانفیگ V2Ray، V2Ray، Xray-core، ابزار ویندوز، Python، CustomTkinter",
+            "inLanguage": "fa-IR",
+            "author": {
+              "@id": "https://aminseraj.eu.cc/#person"
+            },
+            "alternateName": "SubCleaner"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://aminseraj.eu.cc/#person",
+            "name": "VIDSON.DEV",
+            "url": "https://aminseraj.eu.cc/",
+            "jobTitle": "توسعه‌دهنده فول‌استک و مهندس هوش مصنوعی",
+            "description": "توسعه‌دهنده مستقل فول‌استک و مهندس هوش مصنوعی؛ سازنده وب‌اپلیکیشن‌های اختصاصی، فروشگاه‌های اینترنتی، رابط کاربری و محصولات مبتنی بر هوش مصنوعی.",
+            "email": "vidson313@gmail.com",
+            "knowsAbout": [
+              "توسعه وب فول‌استک",
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Node.js",
+              "Python",
+              "هوش مصنوعی و پردازش زبان طبیعی (NLP)",
+              "طراحی رابط کاربری (UI/UX)",
+              "وردپرس و ووکامرس",
+              "اپلیکیشن دسکتاپ با Electron",
+              "توسعه API",
+              "هویت برند"
+            ],
+            "knowsLanguage": [
+              "fa",
+              "en"
+            ],
+            "sameAs": [
+              "https://github.com/Vidson313",
+              "https://instagram.com/dev.vidson",
+              "https://t.me/mhmdseraj"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aminseraj.eu.cc/fa/projects/subcleaner#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "خانه",
+                "item": "https://aminseraj.eu.cc/fa/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "پروژه‌ها",
+                "item": "https://aminseraj.eu.cc/fa/projects"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "ساب‌کلینر",
+                "item": "https://aminseraj.eu.cc/fa/projects/subcleaner"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

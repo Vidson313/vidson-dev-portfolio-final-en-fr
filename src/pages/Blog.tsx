@@ -37,12 +37,7 @@ export default function Blog() {
 
   const [featured, ...rest] = posts ?? [];
 
-  useSeo({
-    title: t("blog.title"),
-    description: t("blog.subtitle"),
-    path: "/blog",
-    lang,
-  });
+  useSeo({ path: "/blog", lang });
 
   return (
     <div className="min-h-screen bg-black text-foreground antialiased">

@@ -7,10 +7,12 @@ import {
   type ReactNode,
 } from "react";
 import { AnimatePresence } from "framer-motion";
+import { useLocation } from "react-router";
 import {
   LanguageTransition,
   LANG_FADE_MS,
 } from "@/components/LanguageTransition";
+import { localizePath, stripLocale } from "@/lib/seo/urls";
 import { en, type Dict } from "./en";
 import { fa } from "./fa";
 
@@ -32,12 +34,41 @@ const LangContext = createContext<LangContextValue | null>(null);
  *  unhurried turn instead of a flicker. */
 const LANG_HOLD_MS = 950;
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(() => {
-    if (typeof window === "undefined") return "en";
-    const stored = window.localStorage.getItem("vidson-lang");
-    return stored === "fa" ? "fa" : "en";
-  });
+const STORAGE_KEY = "vidson-lang";
+
+function storedLang(): Lang {
+  if (typeof window === "undefined") return "en";
+  return window.localStorage.getItem(STORAGE_KEY) === "fa" ? "fa" : "en";
+}
+
+/**
+ * Language state for the app.
+ *
+ * On public pages the language *is* the URL: English lives at the root and
+ * Persian under /fa, and main.tsx mounts the router with that basename and
+ * passes `treeLang`. Switching language is then a real navigation to the same
+ * page in the other language (/about ↔ /fa/about), so every page has one
+ * address per language that crawlers and shared links can reach.
+ *
+ * The password-gated admin area has no localized URLs, so there the toggle
+ * keeps working as a stored preference. When `treeLang` is omitted (unit
+ * tests rendering a bare MemoryRouter) the stored preference is used as before.
+ */
+export function LanguageProvider({
+  children,
+  treeLang,
+}: {
+  children: ReactNode;
+  treeLang?: Lang;
+}) {
+  const location = useLocation();
+  const admin =
+    location.pathname === "/admin" || location.pathname.startsWith("/admin/");
+
+  /** Admin-only preference. Public pages take their language from the URL. */
+  const [adminLang, setAdminLang] = useState<Lang>(storedLang);
+  const lang: Lang = admin ? adminLang : (treeLang ?? storedLang());
+
   /** The language being switched *to*, or null when nothing is in flight. */
   const [switchingTo, setSwitchingTo] = useState<Lang | null>(null);
   const timers = useRef<number[]>([]);
@@ -46,8 +77,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
-    document.documentElement.lang = lang;
-    window.localStorage.setItem("vidson-lang", lang);
+    document.documentElement.lang = lang === "fa" ? "fa-IR" : "en";
+    window.localStorage.setItem(STORAGE_KEY, lang);
   }, [lang]);
 
   useEffect(
@@ -77,10 +108,19 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (appliedRef.current === next) return;
     appliedRef.current = next;
 
-    setLangState(next);
-    // Stay on the current page so a project or article keeps its identity
-    // across the switch. Admins keep their place entirely, since ejecting them
-    // mid-edit would lose work.
+    if (admin) {
+      setAdminLang(next);
+    } else {
+      // `location.pathname` is the logical path (the router strips the /fa
+      // basename), so localizing it gives the same page in the other language.
+      const target = `${localizePath(stripLocale(location.pathname), next)}${location.search}${location.hash}`;
+      const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (target !== current) {
+        // The curtain is fully opaque at this point, so the reload that swaps
+        // the language reads as a deliberate change rather than a glitch.
+        window.location.assign(target);
+      }
+    }
     window.scrollTo({ top: 0, behavior: "auto" });
 
     timers.current.push(
@@ -92,9 +132,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   };
 
   /**
-   * Swapping `dir` mid-page yanks every line of text to the opposite side,
-   * which is what made the old toggle feel broken. Raise the curtain first,
-   * flip the language while nothing is visible, and let it linger a beat so the
+   * Raise the curtain first, swap behind it, and let it linger a beat so the
    * switch reads as a deliberate reload rather than a glitch.
    */
   const switchLang = (next: Lang) => {

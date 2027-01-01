@@ -1,5 +1,6 @@
 import { api } from "@/convex/_generated/api";
 import { useLang } from "@/lib/i18n";
+import { useSeo } from "@/lib/seo";
 import {
   clearAdminToken,
   getAdminToken,
@@ -28,6 +29,13 @@ function loginErrorKey(message: string): string {
  */
 export default function AdminLogin() {
   const { t, lang } = useLang();
+  // The admin area is private: keep it out of search indexes entirely.
+  useSeo({
+    title: `${t("admin.login.title")} — VIDSON.DEV`,
+    description: t("admin.login.subtitle"),
+    lang,
+    noindex: true,
+  });
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const login = useMutation(api.admin.loginWithPassword);

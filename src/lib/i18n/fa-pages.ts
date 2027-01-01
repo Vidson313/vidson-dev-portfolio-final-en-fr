@@ -123,4 +123,8 @@ export const faPages: EnPages = {
     backHome: "بازگشت به خانه",
     backToBlog: "مطالعه وبلاگ",
   },
+  a11y: {
+    skipToContent: "پرش به محتوا",
+    loading: "در حال بارگذاری...",
+  },
 };

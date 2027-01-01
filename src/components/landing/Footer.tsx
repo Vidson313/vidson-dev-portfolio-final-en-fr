@@ -201,7 +201,7 @@ export default function Footer() {
             <p className="text-xs text-zinc-500">{t("footer.rights")}</p>
             <button
               type="button"
-              onClick={() => navigate("/admin/login")}
+              onClick={() => window.location.assign("/admin/login")}
               aria-label={t("nav.admin")}
               title={t("nav.admin")}
               className="flex size-7 items-center justify-center rounded-full border border-white/10 text-zinc-500 transition-all hover:border-orange-400/60 hover:text-orange-300"
