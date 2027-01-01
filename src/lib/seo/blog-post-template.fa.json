@@ -1,0 +1,107 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://aminseraj.eu.cc/fa/blog/{{SLUG}}#article",
+      "headline": "{{TITLE}}",
+      "description": "{{DESCRIPTION}}",
+      "url": "https://aminseraj.eu.cc/fa/blog/{{SLUG}}",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://aminseraj.eu.cc/fa/blog/{{SLUG}}"
+      },
+      "image": [
+        "{{IMAGE_URL}}"
+      ],
+      "datePublished": "{{DATE_PUBLISHED}}",
+      "dateModified": "{{DATE_MODIFIED}}",
+      "inLanguage": "fa-IR",
+      "author": {
+        "@id": "https://aminseraj.eu.cc/#person"
+      },
+      "publisher": {
+        "@id": "https://aminseraj.eu.cc/#person"
+      },
+      "isPartOf": {
+        "@id": "https://aminseraj.eu.cc/fa/blog#blog"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://aminseraj.eu.cc/#person",
+      "name": "VIDSON.DEV",
+      "url": "https://aminseraj.eu.cc/",
+      "jobTitle": "توسعه‌دهنده فول‌استک و مهندس هوش مصنوعی",
+      "description": "توسعه‌دهنده مستقل فول‌استک و مهندس هوش مصنوعی؛ سازنده وب‌اپلیکیشن‌های اختصاصی، فروشگاه‌های اینترنتی، رابط کاربری و محصولات مبتنی بر هوش مصنوعی.",
+      "email": "vidson313@gmail.com",
+      "knowsAbout": [
+        "توسعه وب فول‌استک",
+        "React",
+        "TypeScript",
+        "Next.js",
+        "Node.js",
+        "Python",
+        "هوش مصنوعی و پردازش زبان طبیعی (NLP)",
+        "طراحی رابط کاربری (UI/UX)",
+        "وردپرس و ووکامرس",
+        "اپلیکیشن دسکتاپ با Electron",
+        "توسعه API",
+        "هویت برند"
+      ],
+      "knowsLanguage": [
+        "fa",
+        "en"
+      ],
+      "sameAs": [
+        "https://github.com/Vidson313",
+        "https://instagram.com/dev.vidson",
+        "https://t.me/mhmdseraj"
+      ]
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://aminseraj.eu.cc/fa/blog#blog",
+      "url": "https://aminseraj.eu.cc/fa/blog",
+      "name": "وبلاگ VIDSON.DEV",
+      "inLanguage": "fa-IR",
+      "publisher": {
+        "@id": "https://aminseraj.eu.cc/#person"
+      },
+      "isPartOf": {
+        "@id": "https://aminseraj.eu.cc/fa/#website"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://aminseraj.eu.cc/fa/#website",
+      "url": "https://aminseraj.eu.cc/fa/",
+      "name": "VIDSON.DEV",
+      "inLanguage": "fa-IR"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aminseraj.eu.cc/fa/blog/{{SLUG}}#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://aminseraj.eu.cc/fa/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "وبلاگ",
+          "item": "https://aminseraj.eu.cc/fa/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "{{TITLE}}",
+          "item": "https://aminseraj.eu.cc/fa/blog/{{SLUG}}"
+        }
+      ]
+    }
+  ]
+}
