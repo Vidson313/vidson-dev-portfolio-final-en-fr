@@ -11,6 +11,7 @@ import Navbar from "@/components/landing/Navbar";
 import Packages from "@/components/landing/Packages";
 import Portfolio from "@/components/landing/Portfolio";
 import Process from "@/components/landing/Process";
+import ServiceCategories from "@/components/landing/ServiceCategories";
 import Skills from "@/components/landing/Skills";
 import StickyMobileCta from "@/components/landing/StickyMobileCta";
 import Testimonials from "@/components/landing/Testimonials";
@@ -72,6 +73,7 @@ export default function Landing() {
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
             <Expertise />
           </div>
+          <ServiceCategories />
           <Benefits />
           <Process />
           <Skills />
