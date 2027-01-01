@@ -138,8 +138,6 @@ createRoot(document.getElementById("root")!).render(
         </ToolbarErrorBoundary>
       )}
       <ConvexAuthProvider client={convex}>
-        {/* LanguageProvider sits inside the router: switching language sends the
-            visitor back to the home page, so it needs to be able to navigate. */}
         <BrowserRouter>
           <LanguageProvider>
             <RouteSyncer />
