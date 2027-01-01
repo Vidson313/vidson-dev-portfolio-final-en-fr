@@ -1,6 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import { RequireAdmin } from "@/components/RequireAdmin";
-import { LanguageProvider } from "@/lib/i18n";
+import { LanguageProvider, useLang } from "@/lib/i18n";
+import { isFaPath } from "@/lib/seo/urls";
 import { VlyToolbar } from "../vly-toolbar-readonly.tsx";
 import { ConvexAuthProvider } from "@convex-dev/auth/react";
 import { ConvexReactClient } from "convex/react";
@@ -35,12 +36,91 @@ const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
 // Simple loading fallback for route transitions
 function RouteLoading() {
+  const { t } = useLang();
   return (
     <div className="min-h-screen flex items-center justify-center">
-      <div className="animate-pulse text-muted-foreground">Loading...</div>
+      <div className="animate-pulse text-muted-foreground">
+        {t("a11y.loading")}
+      </div>
     </div>
   );
 }
+
+/** First thing in the tab order: with the floating navbar, the footer columns
+ *  and the section CTAs, a keyboard user otherwise has to tab through dozens of
+ *  links to reach the page body. */
+function SkipLink() {
+  const { t } = useLang();
+  return (
+    <a
+      href="#main-content"
+      className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-black"
+    >
+      {t("a11y.skipToContent")}
+    </a>
+  );
+}
+
+/**
+ * Public routes are shared by both language trees. The admin area only exists
+ * in the English tree: it is not localized, and its own language toggle is a
+ * stored preference rather than a URL.
+ */
+function AppRoutes({ fa }: { fa: boolean }) {
+  return (
+    <Routes>
+      <Route path="/" element={<Landing />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/projects" element={<Projects />} />
+      <Route path="/projects/:slug" element={<ProjectDetail />} />
+      <Route path="/blog" element={<Blog />} />
+      <Route path="/blog/:slug" element={<BlogPost />} />
+      <Route path="/unsubscribe" element={<Unsubscribe />} />
+      {!fa && (
+        <>
+          {/* Decommissioned client portal routes redirected cleanly to prevent 404s */}
+          <Route path="/auth" element={<Navigate to="/" replace />} />
+          <Route path="/dashboard" element={<Navigate to="/" replace />} />
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route
+            path="/admin"
+            element={
+              <RequireAdmin>
+                <AdminLayout />
+              </RequireAdmin>
+            }
+          >
+            <Route index element={<AdminDashboard />} />
+            <Route path="posts" element={<AdminPosts />} />
+            <Route path="posts/new" element={<AdminPostEditor />} />
+            <Route path="posts/:id/edit" element={<AdminPostEditor />} />
+            <Route path="projects" element={<AdminProjects />} />
+            <Route path="projects/new" element={<AdminProjectEditor />} />
+            <Route
+              path="projects/:id/edit"
+              element={<AdminProjectEditor />}
+            />
+            <Route path="testimonials" element={<AdminTestimonials />} />
+            <Route path="testimonials/new" element={<AdminTestimonialEditor />} />
+            <Route
+              path="testimonials/:id/edit"
+              element={<AdminTestimonialEditor />}
+            />
+            <Route path="requests" element={<AdminRequests />} />
+          </Route>
+        </>
+      )}
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
+
+/**
+ * English lives at the site root; Persian is a real /fa tree. The router strips
+ * the basename, so page components always see logical paths ("/about") while
+ * the address bar, canonical URLs and hreflang show the localized address.
+ */
+const faTree = isFaPath(window.location.pathname);
 
 /** Silent error boundary — if VlyToolbar crashes it renders nothing instead of
  *  crashing the whole app (e.g. hook errors in WebContainer environment). */
@@ -138,65 +218,12 @@ createRoot(document.getElementById("root")!).render(
         </ToolbarErrorBoundary>
       )}
       <ConvexAuthProvider client={convex}>
-        <BrowserRouter>
-          <LanguageProvider>
+        <BrowserRouter basename={faTree ? "/fa" : undefined}>
+          <LanguageProvider treeLang={faTree ? "fa" : "en"}>
             <RouteSyncer />
-            {/* First thing in the tab order: with the floating navbar, the
-                footer columns and the section CTAs, a keyboard user otherwise
-                has to tab through dozens of links to reach the page body. */}
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-black"
-            >
-              Skip to content
-            </a>
+            <SkipLink />
             <Suspense fallback={<RouteLoading />}>
-              <Routes>
-                <Route path="/" element={<Landing />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/projects" element={<Projects />} />
-                <Route path="/projects/:slug" element={<ProjectDetail />} />
-                <Route path="/blog" element={<Blog />} />
-                <Route path="/blog/:slug" element={<BlogPost />} />
-                <Route path="/unsubscribe" element={<Unsubscribe />} />
-                {/* Decommissioned client portal routes redirected cleanly to prevent 404s */}
-                <Route path="/auth" element={<Navigate to="/" replace />} />
-                <Route path="/dashboard" element={<Navigate to="/" replace />} />
-                <Route path="/admin/login" element={<AdminLogin />} />
-                <Route
-                  path="/admin"
-                  element={
-                    <RequireAdmin>
-                      <AdminLayout />
-                    </RequireAdmin>
-                  }
-                >
-                  <Route index element={<AdminDashboard />} />
-                  <Route path="posts" element={<AdminPosts />} />
-                  <Route path="posts/new" element={<AdminPostEditor />} />
-                  <Route path="posts/:id/edit" element={<AdminPostEditor />} />
-                  <Route path="projects" element={<AdminProjects />} />
-                  <Route path="projects/new" element={<AdminProjectEditor />} />
-                  <Route
-                    path="projects/:id/edit"
-                    element={<AdminProjectEditor />}
-                  />
-                  <Route
-                    path="testimonials"
-                    element={<AdminTestimonials />}
-                  />
-                  <Route
-                    path="testimonials/new"
-                    element={<AdminTestimonialEditor />}
-                  />
-                  <Route
-                    path="testimonials/:id/edit"
-                    element={<AdminTestimonialEditor />}
-                  />
-                  <Route path="requests" element={<AdminRequests />} />
-                </Route>
-                <Route path="*" element={<NotFound />} />
-              </Routes>
+              <AppRoutes fa={faTree} />
             </Suspense>
             <Toaster />
           </LanguageProvider>

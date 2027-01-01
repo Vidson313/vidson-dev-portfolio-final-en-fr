@@ -23,11 +23,13 @@ export default function Unsubscribe() {
 
   const [state, setState] = useState<"working" | "done" | "idle">("working");
 
+  // A utility page: kept out of the index and out of the sitemap.
   useSeo({
     title: t("unsubscribe.title"),
     description: t("unsubscribe.desc"),
     path: "/unsubscribe",
     lang,
+    noindex: true,
   });
 
   useEffect(() => {

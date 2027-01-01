@@ -1,6 +1,7 @@
 import { useAuth } from "@/hooks/use-auth";
 import { clearAdminToken } from "@/lib/admin-session";
 import { useLang, type Lang } from "@/lib/i18n";
+import { useSeo } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import {
@@ -95,8 +96,14 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 export default function AdminLayout() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { signOut } = useAuth();
+  // The admin area is private: keep it out of search indexes entirely.
+  useSeo({
+    title: `${t("admin.nav.overview")} — VIDSON.DEV Admin`,
+    lang,
+    noindex: true,
+  });
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 

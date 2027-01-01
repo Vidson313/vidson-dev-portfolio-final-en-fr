@@ -2,9 +2,17 @@ import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router";
 import { useLang } from "@/lib/i18n";
+import { brandTitle, useSeo } from "@/lib/seo";
 
 export default function NotFound() {
-  const { t, dir } = useLang();
+  const { t, dir, lang } = useLang();
+  // Soft 404: noindex and no canonical, so unknown URLs never compete in search.
+  useSeo({
+    title: brandTitle(t("notFound.title"), lang),
+    description: t("notFound.desc"),
+    lang,
+    noindex: true,
+  });
 
   return (
     <motion.div

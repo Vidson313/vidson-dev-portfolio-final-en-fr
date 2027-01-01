@@ -22,16 +22,11 @@ import { useSeo } from "@/lib/seo";
 
 export default function Landing() {
   const location = useLocation();
-  const { dict, lang } = useLang();
+  const { lang } = useLang();
 
-  // The home page is the one every crawler lands on first, so it gets explicit
-  // title/description rather than whatever the previous route left in <head>.
-  useSeo({
-    title: dict.meta.title,
-    description: dict.meta.description,
-    path: "/",
-    lang,
-  });
+  // Title, description and JSON-LD for the home page come from the route
+  // table in src/lib/seo/route-meta.ts, one set per language.
+  useSeo({ path: "/", lang });
 
   // When arriving with a hash (e.g. navigating from /about or the dashboard to
   // "/#packages"), scroll to that section once it has rendered.

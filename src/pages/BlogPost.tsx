@@ -3,7 +3,13 @@ import Footer from "@/components/landing/Footer";
 import Navbar from "@/components/landing/Navbar";
 import Newsletter from "@/components/landing/Newsletter";
 import { Button } from "@/components/ui/button";
-import { useSeo } from "@/lib/seo";
+import {
+  absoluteUrl,
+  brandTitle,
+  buildBlogPostingJsonLd,
+  truncate,
+  useSeo,
+} from "@/lib/seo";
 import { useQuery } from "convex/react";
 import { motion } from "framer-motion";
 import {
@@ -38,19 +44,38 @@ export default function BlogPost() {
 
   const post = useQuery(api.posts.getBySlug, { slug: slug ?? "" });
 
-  // Per-page SEO: pulls from the post's own SEO settings when present, with
-  // graceful fallbacks so every article gets useful meta + OG tags.
+  // Per-page SEO: the post's own SEO fields win, with the localized title and
+  // excerpt as fallbacks. Every article also gets BlogPosting structured data
+  // built from the pack template; a missing post is a soft 404 (noindex).
+  const fa = lang === "fa";
+  const postTitle = post
+    ? (post.seoTitle || (fa ? post.titleFa : post.title)).trim()
+    : "";
+  const postDescription = post
+    ? truncate(post.seoDescription || (fa ? post.excerptFa : post.excerpt))
+    : "";
+  const postImage = post ? post.ogImage || post.coverImage : undefined;
   useSeo({
-    title: post
-      ? post.seoTitle || (lang === "fa" ? post.titleFa : post.title)
-      : undefined,
-    description: post
-      ? post.seoDescription || (lang === "fa" ? post.excerptFa : post.excerpt)
-      : undefined,
-    image: post ? post.ogImage || post.coverImage : undefined,
-    path: post ? `/blog/${post.slug}` : undefined,
+    title: post ? brandTitle(postTitle, lang) : undefined,
+    description: post ? postDescription : undefined,
+    image: postImage,
+    path: post ? `/blog/${post.slug}` : `/blog/${slug ?? ""}`,
     type: "article",
     lang,
+    noindex: post === null,
+    jsonLd: post
+      ? buildBlogPostingJsonLd(
+          {
+            slug: post.slug,
+            title: postTitle,
+            description: postDescription,
+            image: postImage ? absoluteUrl(postImage) : undefined,
+            publishedAt: post.publishedAt,
+            updatedAt: post.updatedAt,
+          },
+          lang,
+        )
+      : null,
   });
 
   // Distinguish "still loading" from "not found" after a short grace period.

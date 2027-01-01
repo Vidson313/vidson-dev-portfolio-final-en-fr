@@ -29,12 +29,7 @@ export default function Projects() {
   // Farsi fields are optional on `projects`, so each one falls back to English.
   const fa = lang === "fa";
 
-  useSeo({
-    title: t("projects.title"),
-    description: t("projects.subtitle"),
-    path: "/projects",
-    lang,
-  });
+  useSeo({ path: "/projects", lang });
 
   return (
     <div className="min-h-screen bg-black text-foreground antialiased">

@@ -28,12 +28,8 @@ const TIMELINE_ICONS = [Briefcase, GraduationCap, Award, Sparkles];
 export default function About() {
   const { t, dict, dir, lang } = useLang();
 
-  useSeo({
-    title: t("about.title"),
-    description: t("about.bio1"),
-    path: "/about",
-    lang,
-  });
+  // Title, description and JSON-LD come from the route table (one set per language).
+  useSeo({ path: "/about", lang });
 
   const rawWhatsapp = (
     import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined
@@ -142,9 +138,15 @@ export default function About() {
             className="mt-16 grid gap-4 sm:grid-cols-3"
           >
             {[
-              { value: "5+", label: t("about.statsYears") },
-              { value: "30+", label: t("about.statsProjects") },
-              { value: "25+", label: t("about.statsClients") },
+              { value: lang === "fa" ? "۵+" : "5+", label: t("about.statsYears") },
+              {
+                value: lang === "fa" ? "۳۰+" : "30+",
+                label: t("about.statsProjects"),
+              },
+              {
+                value: lang === "fa" ? "۲۵+" : "25+",
+                label: t("about.statsClients"),
+              },
             ].map((stat) => (
               <div
                 key={stat.label}

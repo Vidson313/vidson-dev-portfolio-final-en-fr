@@ -121,6 +121,10 @@ export const enPages = {
     backHome: "Back to home",
     backToBlog: "Continue reading the blog",
   },
+  a11y: {
+    skipToContent: "Skip to content",
+    loading: "Loading...",
+  },
 };
 
 export type EnPages = typeof enPages;

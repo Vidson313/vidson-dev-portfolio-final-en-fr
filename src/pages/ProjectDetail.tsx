@@ -3,7 +3,7 @@ import Footer from "@/components/landing/Footer";
 import Navbar from "@/components/landing/Navbar";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/lib/i18n";
-import { useSeo } from "@/lib/seo";
+import { brandTitle, getRouteMeta, useSeo } from "@/lib/seo";
 import { useQuery } from "convex/react";
 import { motion } from "framer-motion";
 import {
@@ -82,19 +82,27 @@ export default function ProjectDetail() {
     ? (fa && project.outcomeFa) || project.outcome || project.results
     : "";
 
-  // Per-page SEO: the authored SEO fields are used as-is in English. On the
-  // Farsi page they are replaced by the localised title/tagline so a shared
-  // link never advertises English copy above Persian content.
+  // Per-page SEO. The five case studies in the route table get their tuned
+  // title/description per language; any project added later falls back to its
+  // authored SEO fields (English) or its localized title/tagline (Farsi). A
+  // missing project is a soft 404: noindex, no canonical.
+  const logicalPath = `/projects/${slug ?? ""}`;
+  const known = Boolean(getRouteMeta(logicalPath, lang));
+  const fallbackTitle = project
+    ? brandTitle(fa ? title : project.seoTitle || title, lang)
+    : undefined;
+  const fallbackDesc = project
+    ? fa
+      ? tagline
+      : project.seoDescription || tagline
+    : undefined;
   useSeo({
-    title: project
-      ? (fa ? title : project.seoTitle || title)
-      : undefined,
-    description: project
-      ? (fa ? tagline : project.seoDescription || tagline)
-      : undefined,
-    image: project ? project.ogImage || project.image : undefined,
-    path: project ? `/projects/${project.slug ?? project._id}` : undefined,
+    path: logicalPath,
     lang,
+    title: known ? undefined : fallbackTitle,
+    description: known ? undefined : fallbackDesc,
+    image: project ? project.ogImage || project.image : undefined,
+    noindex: project === null,
   });
 
   const cover = useImageSlots(project?.image ? [project.image] : []);
