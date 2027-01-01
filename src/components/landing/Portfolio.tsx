@@ -16,7 +16,7 @@ const fadeUp = {
 };
 
 /** How many projects the landing page shows before "view all". */
-const MAX_CARDS = 4;
+const MAX_CARDS = 3;
 
 type Preview =
   | { kind: "image"; src: string; logo?: string }

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Static public routes only. /projects/:slug and /blog/:slug are Convex-backed
-  and change without a deploy, so they are intentionally absent here; list them
-  from a build-time script (or a Convex HTTP action) once one exists.
+  Public routes plus the five portfolio case studies. The project entries are
+  listed explicitly because the sitemap is served as a static file; new projects
+  added from the admin panel need a line added here.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -24,5 +24,30 @@
     <loc>https://aminseraj.eu.cc/blog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aminseraj.eu.cc/projects/emotion-detection</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aminseraj.eu.cc/projects/sorena-marketplace</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aminseraj.eu.cc/projects/kelidban</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aminseraj.eu.cc/projects/local-saved-messages</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aminseraj.eu.cc/projects/subcleaner</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

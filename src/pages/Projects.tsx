@@ -98,6 +98,8 @@ export default function Projects() {
                         <img
                           src={project.image}
                           alt={(fa && project.titleFa) || project.title}
+                          width={1600}
+                          height={900}
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                           onError={(e) => {
                             (e.currentTarget as HTMLImageElement).style.display =
@@ -150,6 +152,18 @@ export default function Projects() {
                       <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">
                         {(fa && project.descriptionFa) || project.description}
                       </p>
+                      {project.technologies && project.technologies.length > 0 && (
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {project.technologies.slice(0, 3).map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] text-zinc-400"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      )}
                       <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-orange-300 opacity-0 transition-opacity group-hover:opacity-100">
                         {t("projects.visit")}
                         <ArrowUpRight className="size-3.5 rtl:rotate-180" />

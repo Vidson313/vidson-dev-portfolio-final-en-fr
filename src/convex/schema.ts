@@ -88,6 +88,18 @@ const schema = defineSchema(
       solution: v.optional(v.string()), // the approach taken
       features: v.optional(v.array(v.string())), // key features
       results: v.optional(v.string()), // final outcome
+      // Case-study fields written in the portfolio's own voice. The older
+      // `goal`/`challenges`/`solution`/`results` set came from the admin form's
+      // vocabulary; these are the three sections a detail page actually shows.
+      role: v.optional(v.string()), // what I did on the project, e.g. "Full-stack developer"
+      roleFa: v.optional(v.string()), // Farsi role (falls back to `role`)
+      problem: v.optional(v.string()), // "The problem"
+      problemFa: v.optional(v.string()), // Farsi problem (falls back to `problem`)
+      built: v.optional(v.array(v.string())), // "What I built" — one bullet each
+      builtFa: v.optional(v.array(v.string())), // Farsi bullets (falls back to `built`)
+      outcome: v.optional(v.string()), // "Outcome"
+      outcomeFa: v.optional(v.string()), // Farsi outcome (falls back to `outcome`)
+      year: v.optional(v.string()), // display year, e.g. "2024" — hidden when empty
       seoTitle: v.optional(v.string()), // meta title
       seoDescription: v.optional(v.string()), // meta description
       ogImage: v.optional(v.string()), // open graph image

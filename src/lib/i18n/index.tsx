@@ -6,7 +6,6 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { useNavigate } from "react-router";
 import { AnimatePresence } from "framer-motion";
 import {
   LanguageTransition,
@@ -34,7 +33,6 @@ const LangContext = createContext<LangContextValue | null>(null);
 const LANG_HOLD_MS = 950;
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const navigate = useNavigate();
   const [lang, setLangState] = useState<Lang>(() => {
     if (typeof window === "undefined") return "en";
     const stored = window.localStorage.getItem("vidson-lang");
@@ -80,16 +78,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     appliedRef.current = next;
 
     setLangState(next);
-    // The public site restarts from the top in the new language; admins keep
-    // their place, since ejecting them mid-edit would lose work. Read the path
-    // here rather than via useLocation: subscribing the provider to the router
-    // would re-render every consumer on every navigation.
-    if (
-      !window.location.pathname.startsWith("/admin") &&
-      window.location.pathname !== "/"
-    ) {
-      navigate("/");
-    }
+    // Stay on the current page so a project or article keeps its identity
+    // across the switch. Admins keep their place entirely, since ejecting them
+    // mid-edit would lose work.
     window.scrollTo({ top: 0, behavior: "auto" });
 
     timers.current.push(

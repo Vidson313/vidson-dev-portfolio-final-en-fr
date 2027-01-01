@@ -47,6 +47,15 @@ const EMPTY_FORM = {
   solution: "",
   features: "",
   results: "",
+  role: "",
+  roleFa: "",
+  problem: "",
+  problemFa: "",
+  built: "",
+  builtFa: "",
+  outcome: "",
+  outcomeFa: "",
+  year: "",
   demoUrl: "",
   repoUrl: "",
   seoTitle: "",
@@ -83,6 +92,15 @@ function toFormState(project: Project): FormState {
     solution: project.solution ?? "",
     features: (project.features ?? []).join("\n"),
     results: project.results ?? "",
+    role: project.role ?? "",
+    roleFa: project.roleFa ?? "",
+    problem: project.problem ?? "",
+    problemFa: project.problemFa ?? "",
+    built: (project.built ?? []).join("\n"),
+    builtFa: (project.builtFa ?? []).join("\n"),
+    outcome: project.outcome ?? "",
+    outcomeFa: project.outcomeFa ?? "",
+    year: project.year ?? "",
     // The schema calls the live-demo link `link`.
     demoUrl: project.link ?? "",
     repoUrl: project.repoUrl ?? "",
@@ -143,6 +161,15 @@ function ProjectForm({
       solution: form.solution.trim() || undefined,
       features: form.features.split("\n").map((s) => s.trim()).filter(Boolean),
       results: form.results.trim() || undefined,
+      role: form.role.trim() || undefined,
+      roleFa: form.roleFa.trim() || undefined,
+      problem: form.problem.trim() || undefined,
+      problemFa: form.problemFa.trim() || undefined,
+      built: form.built.split("\n").map((s) => s.trim()).filter(Boolean),
+      builtFa: form.builtFa.split("\n").map((s) => s.trim()).filter(Boolean),
+      outcome: form.outcome.trim() || undefined,
+      outcomeFa: form.outcomeFa.trim() || undefined,
+      year: form.year.trim() || undefined,
       link: form.demoUrl.trim() || undefined,
       repoUrl: form.repoUrl.trim() || undefined,
       seoTitle: form.seoTitle.trim() || undefined,
@@ -378,6 +405,55 @@ function ProjectForm({
               className={`${textareaClass} min-h-24`}
             />
           </div>
+        </div>
+      </EditorSection>
+
+      <EditorSection title={t("admin.projects.sections.study")}>
+        <p className="text-xs leading-relaxed text-zinc-500">
+          {t("admin.projects.studyHint")}
+        </p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {(
+            [
+              ["role", "role", inputClass, "min-h-0"],
+              ["roleFa", "roleFa", inputClass, "min-h-0"],
+              ["year", "year", inputClass, "min-h-0"],
+            ] as const
+          ).map(([field, key, klass, minH]) => (
+            <div key={field} className="flex flex-col gap-1.5">
+              <Label className="text-xs text-zinc-400">
+                {t(`admin.projects.fields.${key}`)}
+              </Label>
+              <Input
+                value={form[field]}
+                onChange={(e) => set(field, e.target.value)}
+                className={`${klass} ${minH}`}
+                dir={key.endsWith("Fa") ? "rtl" : undefined}
+              />
+            </div>
+          ))}
+          {(
+            [
+              ["problem", "problem", textareaClass],
+              ["problemFa", "problemFa", textareaClass],
+              ["built", "built", textareaClass],
+              ["builtFa", "builtFa", textareaClass],
+              ["outcome", "outcome", textareaClass],
+              ["outcomeFa", "outcomeFa", textareaClass],
+            ] as const
+          ).map(([field, key, klass]) => (
+            <div key={field} className="flex flex-col gap-1.5">
+              <Label className="text-xs text-zinc-400">
+                {t(`admin.projects.fields.${key}`)}
+              </Label>
+              <Textarea
+                value={form[field]}
+                onChange={(e) => set(field, e.target.value)}
+                className={klass}
+                dir={key.endsWith("Fa") ? "rtl" : undefined}
+              />
+            </div>
+          ))}
         </div>
       </EditorSection>
 

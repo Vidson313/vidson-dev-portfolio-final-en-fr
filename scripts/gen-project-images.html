@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Project placeholders</title>
+<style>
+  @font-face {
+    font-family: "Dana";
+    src: url("../public/assets/fonts/Dana-Regular.woff2") format("woff2");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "Dana";
+    src: url("../public/assets/fonts/Dana-Bold.woff2") format("woff2");
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: "Morabba";
+    src: url("../public/assets/fonts/Morabba-Bold.woff2") format("woff2");
+    font-weight: 700;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #050505;
+    font-family: "Dana", system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .card {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 70% 60% at 15% 0%, rgba(249, 115, 22, 0.16), transparent 70%),
+      linear-gradient(160deg, #101012 0%, #0a0a0b 55%, #060607 100%);
+  }
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, black, transparent);
+  }
+  .glow {
+    position: absolute;
+    left: -10%;
+    bottom: -35%;
+    width: 60%;
+    height: 70%;
+    background: radial-gradient(circle, rgba(249,115,22,0.22), transparent 70%);
+    filter: blur(40px);
+  }
+  .marks .m {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border-color: rgba(249,115,22,0.55);
+    border-style: solid;
+    border-width: 0;
+  }
+  .m.tl { top: 44px; left: 44px; border-top-width: 2px; border-left-width: 2px; }
+  .m.tr { top: 44px; right: 44px; border-top-width: 2px; border-right-width: 2px; }
+  .m.bl { bottom: 44px; left: 44px; border-bottom-width: 2px; border-left-width: 2px; }
+  .m.br { bottom: 44px; right: 44px; border-bottom-width: 2px; border-right-width: 2px; }
+  .inner {
+    position: relative;
+    height: 100%;
+    padding: 92px 92px 80px;
+    display: flex;
+    flex-direction: column;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .chip {
+    display: inline-block;
+    border-radius: 999px;
+    background: rgba(249, 115, 22, 0.14);
+    border: 1px solid rgba(249, 115, 22, 0.35);
+    color: #fdba74;
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    padding: 10px 26px;
+  }
+  .file {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 22px;
+    color: #71717a;
+  }
+  .body { margin-top: auto; margin-bottom: auto; }
+  .kicker {
+    font-size: 22px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #f97316;
+  }
+  h1 {
+    font-family: "Morabba", "Dana", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 84px;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: #fafafa;
+    margin-top: 20px;
+    max-width: 1100px;
+  }
+  .sub {
+    margin-top: 24px;
+    font-size: 30px;
+    color: #a1a1aa;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  .foot {
+    margin-top: 56px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 20px;
+    color: #52525b;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 999px; background: #f97316; }
+  .brand { color: #d4d4d8; letter-spacing: 0.16em; }
+  .rule { flex: 1; height: 1px; background: rgba(255,255,255,0.08); }
+</style>
+</head>
+<body>
+
+<div class="card" id="emotion-detection--cover" data-w="1600" data-h="900" style="width:1600px;height:900px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">AI / NLP</span>
+      <span class="file">cover.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>Text Emotion Detection Model</h1>
+      <p class="sub">cover</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/emotion-detection/cover.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="emotion-detection--shot-1" data-w="1600" data-h="1000" style="width:1600px;height:1000px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">AI / NLP</span>
+      <span class="file">shot-1.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>Text Emotion Detection Model</h1>
+      <p class="sub">shot-1</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/emotion-detection/shot-1.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="emotion-detection--shot-2" data-w="1600" data-h="1000" style="width:1600px;height:1000px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">AI / NLP</span>
+      <span class="file">shot-2.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>Text Emotion Detection Model</h1>
+      <p class="sub">shot-2</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/emotion-detection/shot-2.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="emotion-detection--shot-3" data-w="1600" data-h="1000" style="width:1600px;height:1000px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">AI / NLP</span>
+      <span class="file">shot-3.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>Text Emotion Detection Model</h1>
+      <p class="sub">shot-3</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/emotion-detection/shot-3.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="sorena-marketplace--cover" data-w="1600" data-h="900" style="width:1600px;height:900px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">E-commerce</span>
+      <span class="file">cover.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>Sorena Marketplace</h1>
+      <p class="sub">cover</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/sorena-marketplace/cover.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="sorena-marketplace--shot-1" data-w="1600" data-h="1000" style="width:1600px;height:1000px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">E-commerce</span>
+      <span class="file">shot-1.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>Sorena Marketplace</h1>
+      <p class="sub">shot-1</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/sorena-marketplace/shot-1.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="sorena-marketplace--shot-2" data-w="1600" data-h="1000" style="width:1600px;height:1000px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">E-commerce</span>
+      <span class="file">shot-2.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>Sorena Marketplace</h1>
+      <p class="sub">shot-2</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/sorena-marketplace/shot-2.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="sorena-marketplace--shot-3" data-w="1600" data-h="1000" style="width:1600px;height:1000px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">E-commerce</span>
+      <span class="file">shot-3.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>Sorena Marketplace</h1>
+      <p class="sub">shot-3</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/sorena-marketplace/shot-3.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="kelidban--cover" data-w="1600" data-h="900" style="width:1600px;height:900px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">Security</span>
+      <span class="file">cover.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>Kelidban</h1>
+      <p class="sub">cover</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/kelidban/cover.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="kelidban--shot-1" data-w="1600" data-h="1000" style="width:1600px;height:1000px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">Security</span>
+      <span class="file">shot-1.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>Kelidban</h1>
+      <p class="sub">shot-1</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/kelidban/shot-1.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="kelidban--shot-2" data-w="1600" data-h="1000" style="width:1600px;height:1000px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">Security</span>
+      <span class="file">shot-2.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>Kelidban</h1>
+      <p class="sub">shot-2</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/kelidban/shot-2.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="kelidban--shot-3" data-w="1600" data-h="1000" style="width:1600px;height:1000px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">Security</span>
+      <span class="file">shot-3.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>Kelidban</h1>
+      <p class="sub">shot-3</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/kelidban/shot-3.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="local-saved-messages--cover" data-w="1600" data-h="900" style="width:1600px;height:900px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">Realtime</span>
+      <span class="file">cover.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>Local Saved Messages</h1>
+      <p class="sub">cover</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/local-saved-messages/cover.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="local-saved-messages--shot-1" data-w="1600" data-h="1000" style="width:1600px;height:1000px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">Realtime</span>
+      <span class="file">shot-1.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>Local Saved Messages</h1>
+      <p class="sub">shot-1</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/local-saved-messages/shot-1.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="local-saved-messages--shot-2" data-w="1600" data-h="1000" style="width:1600px;height:1000px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">Realtime</span>
+      <span class="file">shot-2.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>Local Saved Messages</h1>
+      <p class="sub">shot-2</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/local-saved-messages/shot-2.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="local-saved-messages--shot-3" data-w="1600" data-h="1000" style="width:1600px;height:1000px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">Realtime</span>
+      <span class="file">shot-3.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>Local Saved Messages</h1>
+      <p class="sub">shot-3</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/local-saved-messages/shot-3.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="subcleaner--cover" data-w="1600" data-h="900" style="width:1600px;height:900px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">Desktop</span>
+      <span class="file">cover.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>SubCleaner</h1>
+      <p class="sub">cover</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/subcleaner/cover.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="subcleaner--shot-1" data-w="1600" data-h="1000" style="width:1600px;height:1000px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">Desktop</span>
+      <span class="file">shot-1.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>SubCleaner</h1>
+      <p class="sub">shot-1</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/subcleaner/shot-1.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="subcleaner--shot-2" data-w="1600" data-h="1000" style="width:1600px;height:1000px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">Desktop</span>
+      <span class="file">shot-2.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>SubCleaner</h1>
+      <p class="sub">shot-2</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/subcleaner/shot-2.png</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="subcleaner--shot-3" data-w="1600" data-h="1000" style="width:1600px;height:1000px">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="m tl"></span><span class="m tr"></span>
+    <span class="m bl"></span><span class="m br"></span>
+  </div>
+  <div class="inner">
+    <div class="row">
+      <span class="chip">Desktop</span>
+      <span class="file">shot-3.png</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Case study</p>
+      <h1>SubCleaner</h1>
+      <p class="sub">shot-3</p>
+    </div>
+    <div class="foot">
+      <span class="dot"></span>
+      <span class="brand">VIDSON.DEV</span>
+      <span class="rule"></span>
+      <span class="slug">/projects/subcleaner/shot-3.png</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

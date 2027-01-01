@@ -105,6 +105,15 @@ const projectFields = {
   solution: v.optional(v.string()),
   features: v.optional(v.array(v.string())),
   results: v.optional(v.string()),
+  role: v.optional(v.string()),
+  roleFa: v.optional(v.string()),
+  problem: v.optional(v.string()),
+  problemFa: v.optional(v.string()),
+  built: v.optional(v.array(v.string())),
+  builtFa: v.optional(v.array(v.string())),
+  outcome: v.optional(v.string()),
+  outcomeFa: v.optional(v.string()),
+  year: v.optional(v.string()),
   seoTitle: v.optional(v.string()),
   seoDescription: v.optional(v.string()),
   ogImage: v.optional(v.string()),
@@ -148,6 +157,15 @@ export const create = mutation({
       solution: args.solution?.trim() || undefined,
       features: args.features ?? [],
       results: args.results?.trim() || undefined,
+      role: args.role?.trim() || undefined,
+      roleFa: args.roleFa?.trim() || undefined,
+      problem: args.problem?.trim() || undefined,
+      problemFa: args.problemFa?.trim() || undefined,
+      built: args.built ?? [],
+      builtFa: args.builtFa ?? [],
+      outcome: args.outcome?.trim() || undefined,
+      outcomeFa: args.outcomeFa?.trim() || undefined,
+      year: args.year?.trim() || undefined,
       seoTitle: args.seoTitle?.trim() || undefined,
       seoDescription: args.seoDescription?.trim() || undefined,
       ogImage: args.ogImage?.trim() || undefined,
@@ -211,6 +229,15 @@ export const update = mutation({
     copyOptional("solution");
     copyOptional("features", false);
     copyOptional("results");
+    copyOptional("role");
+    copyOptional("roleFa");
+    copyOptional("problem");
+    copyOptional("problemFa");
+    copyOptional("built", false);
+    copyOptional("builtFa", false);
+    copyOptional("outcome");
+    copyOptional("outcomeFa");
+    copyOptional("year");
     copyOptional("seoTitle");
     copyOptional("seoDescription");
     copyOptional("ogImage");
